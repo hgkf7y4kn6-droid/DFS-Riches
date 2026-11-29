@@ -20634,7 +20634,7 @@
     },
     "12": {
       "classic_sunday": {
-        "saved_at": "2026-11-29T19:43:13+00:00",
+        "saved_at": "2026-11-29T20:03:24+00:00",
         "draft_group_id": 157066,
         "lineups": [
           {
@@ -20955,7 +20955,7 @@
             "proj_points": 141.69,
             "ceiling": 215.6,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 121.7
+            "ownership": 121.4
           }
         ]
       },
@@ -21430,7 +21430,7 @@
         "results_at": "2026-11-27T12:13:44+00:00"
       },
       "classic": {
-        "saved_at": "2026-11-29T19:43:40+00:00",
+        "saved_at": "2026-11-29T20:03:54+00:00",
         "draft_group_id": 157063,
         "lineups": [
           {
@@ -21753,7 +21753,7 @@
             "proj_points": 152.93,
             "ceiling": 233.6,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 97.9
+            "ownership": 97.8
           }
         ]
       },
@@ -23323,7 +23323,7 @@
         "results_at": "2026-11-28T12:13:54+00:00"
       },
       "classic_afternoon": {
-        "saved_at": "2026-11-29T19:43:38+00:00",
+        "saved_at": "2026-11-29T20:03:52+00:00",
         "draft_group_id": 157535,
         "lineups": [
           {
@@ -23370,9 +23370,9 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 5600,
-                "proj_points": 11.11,
-                "ceiling": 18.5,
-                "sleeper_proj": 11.97,
+                "proj_points": 11.17,
+                "ceiling": 18.6,
+                "sleeper_proj": 12.04,
                 "game_info": "NE @ LAC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45127014,
@@ -23476,8 +23476,8 @@
               }
             ],
             "salary": 49900,
-            "proj_points": 127.25,
-            "ceiling": 197.7
+            "proj_points": 127.31,
+            "ceiling": 197.8
           },
           {
             "metric": "tournament",
@@ -23523,9 +23523,9 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 5600,
-                "proj_points": 11.11,
-                "ceiling": 18.5,
-                "sleeper_proj": 11.97,
+                "proj_points": 11.17,
+                "ceiling": 18.6,
+                "sleeper_proj": 12.04,
                 "game_info": "NE @ LAC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45127014,
@@ -23629,8 +23629,8 @@
               }
             ],
             "salary": 49000,
-            "proj_points": 121.42,
-            "ceiling": 194.4,
+            "proj_points": 121.48,
+            "ceiling": 194.5,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
             "ownership": 142.8
           }
