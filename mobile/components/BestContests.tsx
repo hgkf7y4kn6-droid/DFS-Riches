@@ -475,8 +475,8 @@ function ContestRow({ contest: c, rank, pinned }: { contest: BestContest; rank: 
  * Triple Ups) -- for any mix of max-entries limits, entry fees and contest kinds: low rake,
  * a big share of the field paid, and a big first prize for the fee. Cash games are scored
  * against cash games on low rake and a bigger field, tournaments against tournaments
- * (app.contests.score_contests). Only slates that haven't started; the slate selected above (Sunday Main, Full Week, a
- * Showdown) is listed first. Tapping one opens it on DraftKings.
+ * (app.contests.score_contests). Only slates that haven't started; only the slate selected above (Sunday Main, Full Week, a
+ * Showdown) is listed. Tapping one opens it on DraftKings.
  */
 export default function BestContests({ slate }: { slate?: Slate | null }) {
   const { filters, loaded, update } = useFilters();
@@ -486,13 +486,13 @@ export default function BestContests({ slate }: { slate?: Slate | null }) {
   const exclude = [...hidden].sort();
   const dg = slate?.draft_group_id ?? null;
   const key = settled ? JSON.stringify([entries, fees, exclude, weights, dg, guaranteed, minGrade, sort]) : '';
-  const { data, error, loading } = useCachedFetch(cache, key, () => getBestContests({ entries, fees, exclude, weights, slate: dg, guaranteed, minGrade, sort }));
+  const { data, error, loading } = useCachedFetch(cache, key, () => getBestContests({ entries, fees, exclude, weights, slate: dg, onlySlate: true, guaranteed, minGrade, sort }));
   const onSlate = data?.selected_slate?.matching ?? 0;
   const slateNote =
     data?.selected_slate && slate
       ? onSlate
-        ? ` ${slate.label}: ${Math.min(onSlate, data.contests.length)} listed first.`
-        : ` No upcoming ${slate.label} contests match, so every remaining slate is shown.`
+        ? ` Showing ${slate.label} contests only.`
+        : ` No upcoming ${slate.label} contests match these filters.`
       : '';
   const w = data?.weights;
   const weighs = w
@@ -523,7 +523,9 @@ export default function BestContests({ slate }: { slate?: Slate | null }) {
           {data.contests.length ? (
             data.contests.map((c, i) => <ContestRow key={c.id} contest={c} rank={i + 1} pinned={c.on_selected_slate} />)
           ) : (
-            <Text className="home-empty-state">No upcoming contests match these filters.</Text>
+            <Text className="home-empty-state">
+              {slate ? `No upcoming ${slate.label} contests match these filters.` : 'No upcoming contests match these filters.'}
+            </Text>
           )}
         </>
       )}

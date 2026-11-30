@@ -202,7 +202,7 @@ async def test_selected_slate_first_and_started_slates_dropped(lobby):
     picked = await contests.best_contests(draft_group_id=2)
     assert [c["id"] for c in picked["contests"]] == [2, 3, 1]
     assert [c["on_selected_slate"] for c in picked["contests"]] == [True, True, False]
-    assert picked["selected_slate"] == {"draft_group_id": 2, "matching": 2}
+    assert picked["selected_slate"] == {"draft_group_id": 2, "matching": 2, "only": False}
 
 
 def test_collapsed_contest_opens_the_selected_slates_copy():
@@ -360,3 +360,18 @@ def test_the_biggest_double_ups_grade_b_even_at_the_lowest_payout_ratio():
     assert grade(3448, 0.870) == "B"
     assert grade(444, 0.901) == "B" and grade(333, 0.901) == "C"        # mid-size needs a high ratio to reach B
     assert grade(23, 0.912) == "D" and grade(23, 0.870) == "F"          # a small field is not rescued by a high ratio
+
+
+async def test_only_slate_lists_just_the_selected_slates_contests(lobby):
+    sunday_night = 1792372800000
+    lobby["lobby"] = {"Contests": [
+        _contest(1, 3, 100, 270, tmpl=10),
+        _contest(2, 3, 100, 255, tmpl=20, dg=2, sd=sunday_night),
+        _contest(3, 3, 100, 240, tmpl=30, dg=2, sd=sunday_night),
+    ], "DraftGroups": []}
+    lobby["payouts"] = {1: (20, 100.0), 2: (20, 100.0), 3: (20, 100.0)}
+    only = await contests.best_contests(draft_group_id=2, only_slate=True)
+    assert [c["id"] for c in only["contests"]] == [2, 3] and only["matching"] == 2
+    assert only["selected_slate"] == {"draft_group_id": 2, "matching": 2, "only": True}
+    none = await contests.best_contests(draft_group_id=99, only_slate=True)
+    assert none["contests"] == [] and none["selected_slate"]["matching"] == 0

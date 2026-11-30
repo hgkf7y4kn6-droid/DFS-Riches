@@ -397,7 +397,7 @@ interface BestContestsResponse {
   /** Contests matching the selection (copies collapsed), of which up to 15 are listed. */
   matching: number;
   /** The slate selected in the app and how many matching contests run on it (listed first); null when none is. */
-  selected_slate: { draft_group_id: number; matching: number } | null;
+  selected_slate: { draft_group_id: number; matching: number; only?: boolean } | null;
   /** The selected slate's contests first, then the rest; best first within each. Started slates are left out. */
   contests: BestContest[];
   updated_at: string;

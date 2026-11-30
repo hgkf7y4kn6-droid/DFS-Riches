@@ -453,13 +453,16 @@ def prioritize(scored: list[dict]) -> list[dict]:
 async def best_contests(entries: frozenset[str] = frozenset(), fees: frozenset[str] = frozenset(),
                         exclude: frozenset[str] = frozenset(), weights: dict[str, float] | None = None,
                         draft_group_id: int | None = None, guaranteed: str = "any", min_grade: str = "any",
-                        sort: str = "score") -> dict[str, Any]:
+                        sort: str = "score", only_slate: bool = False) -> dict[str, Any]:
     """The TOP_N best contests (score_contests, with the user's weights) across the chosen
     max-entries groups, fee groups and contest kinds, on slates that haven't started. With
-    draft_group_id (the slate picked in the app), that slate's contests come first."""
+    draft_group_id (the slate picked in the app), that slate's contests come first; with only_slate, only that
+    slate's contests are listed (and scored against each other) -- none when it has no upcoming contests."""
     # Graded before the filters, so a contest's grade doesn't change with the fee / entry / kind boxes ticked.
     rows = select(grade_contests(collapse_copies(
         await _with_payouts(upcoming((await _lobby())["contests"])), draft_group_id)), entries, fees, exclude, guaranteed, min_grade)
+    if only_slate and draft_group_id is not None:
+        rows = [r for r in rows if r["on_selected_slate"]]
     on_slate = sum(1 for r in rows if r["on_selected_slate"])
     return {
         "entry_groups": [{"id": gid, "label": label, "min": lo, "max": hi} for gid, label, lo, hi in ENTRY_GROUPS],
@@ -471,7 +474,8 @@ async def best_contests(entries: frozenset[str] = frozenset(), fees: frozenset[s
         "selected": {"entries": sorted(entries), "fees": sorted(fees), "excluded": sorted(exclude), "guaranteed": guaranteed,
                      "min_grade": min_grade, "sort": sort},
         "matching": len(rows),
-        "selected_slate": {"draft_group_id": draft_group_id, "matching": on_slate} if draft_group_id is not None else None,
+        "selected_slate": ({"draft_group_id": draft_group_id, "matching": on_slate, "only": only_slate}
+                           if draft_group_id is not None else None),
         "contests": prioritize((by_grade if sort == "grade" else list)(score_contests(rows, weights)))[:TOP_N],
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }

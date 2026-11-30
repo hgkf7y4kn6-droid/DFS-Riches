@@ -192,6 +192,8 @@ export function getBestContests(sel: {
   weights: Record<ContestFactor, number> | null;
   /** The selected slate's DraftKings draft group id: its contests are listed first. */
   slate?: number | null;
+  /** With a slate: list only that slate's contests (none when it has no upcoming ones). */
+  onlySlate?: boolean;
   /** Prize pool: only guaranteed contests ('yes'), only the ones that are not ('no'), or both (default). */
   guaranteed?: 'any' | 'yes' | 'no';
   /** Only contests graded at least this well ('B' = A or B); cash games are ungraded and drop out. */
@@ -205,6 +207,7 @@ export function getBestContests(sel: {
       .filter((k) => lists[k].length)
       .map((k) => `${k}=${encodeURIComponent(lists[k].join(','))}`),
     ...(sel.slate ? [`slate=${sel.slate}`] : []),
+    ...(sel.slate && sel.onlySlate ? ['only_slate=true'] : []),
     ...(sel.guaranteed && sel.guaranteed !== 'any' ? [`guaranteed=${sel.guaranteed}`] : []),
     ...(sel.minGrade && sel.minGrade !== 'any' ? [`min_grade=${sel.minGrade}`] : []),
     ...(sel.sort && sel.sort !== 'score' ? [`sort=${sel.sort}`] : []),
