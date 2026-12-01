@@ -381,6 +381,24 @@
         "first_kickoff": "2026-11-29T21:05:00+00:00",
         "last_kickoff": "2026-11-29T21:25:00+00:00"
       }
+    },
+    "13": {
+      "classic_sunday": {
+        "draft_group_id": 157298,
+        "label": "Classic - Sunday Main (11 games)",
+        "first_kickoff": "2026-12-06T18:00:00+00:00",
+        "last_kickoff": "2026-12-06T21:25:00+00:00"
+      },
+      "classic": {
+        "draft_group_id": 157397,
+        "label": "Full Week 13 Slate (14 games)"
+      },
+      "showdown": {
+        "THU_NIGHT": {
+          "draft_group_id": 157403,
+          "label": "Showdown - Thu Night (KC @ LAR)"
+        }
+      }
     }
   }
 }
