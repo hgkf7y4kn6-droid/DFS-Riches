@@ -397,6 +397,14 @@
         "THU_NIGHT": {
           "draft_group_id": 157403,
           "label": "Showdown - Thu Night (KC @ LAR)"
+        },
+        "MON_NIGHT": {
+          "draft_group_id": 157416,
+          "label": "Showdown - Mon Night (DAL @ SEA)"
+        },
+        "SUN_NIGHT": {
+          "draft_group_id": 157415,
+          "label": "Showdown - Sun Night (HOU @ PIT)"
         }
       },
       "classic_afternoon": {
