@@ -398,6 +398,12 @@
           "draft_group_id": 157403,
           "label": "Showdown - Thu Night (KC @ LAR)"
         }
+      },
+      "classic_afternoon": {
+        "draft_group_id": 157400,
+        "label": "Classic - Sunday Afternoon Only (4 games)",
+        "first_kickoff": "2026-12-06T21:05:00+00:00",
+        "last_kickoff": "2026-12-06T21:25:00+00:00"
       }
     }
   }
