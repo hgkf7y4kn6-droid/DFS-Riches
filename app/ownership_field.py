@@ -29,6 +29,8 @@ import math
 
 import numpy as np
 
+from app import site
+
 FIELD_DEFAULTS = {"stack": 1.5, "bring_back": 0.3, "rb_dst": 0.4, "dst_vs_qb": 0.3, "min_salary": 46000}
 CAP = 50000
 BATCHES = 20
@@ -128,7 +130,8 @@ class FieldModel:
                 srt = np.sort(lus, axis=1)
                 distinct = (np.diff(srt, axis=1) != 0).all(axis=1)
                 sal = self.salary[lus].sum(axis=1)
-                ok = distinct & (sal <= CAP) & (sal >= self.params["min_salary"])
+                scale = site.cap() / CAP        # FanDuel's cap is 20% higher: so is the field's minimum spend
+                ok = distinct & (sal <= site.cap()) & (sal >= self.params["min_salary"] * scale)
                 for row in srt[ok]:
                     accepted.append(tuple(int(x) for x in row))
                     counts[row] += 1

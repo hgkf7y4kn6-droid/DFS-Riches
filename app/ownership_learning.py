@@ -33,6 +33,7 @@ import numpy as np
 from scipy import optimize, special
 
 from app import ownership_model as om
+from app import site
 from app import ownership_store as store
 
 MIN_ACTUAL_PLAYERS = 20
@@ -192,6 +193,7 @@ def relearn() -> dict:
     beh_rows, slots_by_slate = [], {}
     field_slates = []
     slates_used = 0
+    fd_slates_used = 0
 
     for path in store.all_slate_files():
         try:
@@ -209,7 +211,11 @@ def relearn() -> dict:
         actual_by_c = {c: a for c, a in actual_by_c.items() if len(a) >= MIN_ACTUAL_PLAYERS}
         if not actual_by_c:
             continue
-        slates_used += 1
+        fd_file = f"_{site.FD_PREFIX}" in path.name        # a FanDuel slate (app.fd_store): grades its sources, nothing else
+        if fd_file:
+            fd_slates_used += 1
+        else:
+            slates_used += 1
         snap = _pre_lock_snapshot(data)
         roster = data.get("features", {}).get("roster", {})
         slate_tag = path.stem
@@ -221,6 +227,8 @@ def relearn() -> dict:
                         bucket.setdefault(who, []).append(e)
                         if kind == "source":
                             pair_err[(who, slate_tag, c, key)] = e
+            if fd_file:         # FanDuel fields are not DraftKings': they don't move the DraftKings models
+                continue
             ab = ((snap or {}).get("contests") or {}).get(c) or {}
             for key, (a, b) in ab.items():
                 if key not in actual:
@@ -266,7 +274,7 @@ def relearn() -> dict:
                 "rmse": round(math.sqrt(statistics.fmean(e * e for e in errs)), 4),
                 "sd": round(statistics.pstdev(errs), 4) if n > 1 else None}
 
-    learning: dict = {"generated_at": store.now_iso(), "slates_with_actuals": slates_used}
+    learning: dict = {"generated_at": store.now_iso(), "slates_with_actuals": slates_used, "fd_slates_with_actuals": fd_slates_used}
     learning["sources"] = {s: summarize(e) for s, e in src_err.items() if e}
     names = sorted(src_err)
     corr = {}

@@ -14,7 +14,7 @@ import asyncio
 from datetime import datetime
 
 from app import outside_sources, team_changes, ceiling, ceiling_model, dk_client, dst_model, game_model, injury_news, kicker_model, matching, news_overrides, player_model, nflverse_client, player_games, projections, roles, sleeper_client, vacated, weather
-from app import cache
+from app import cache, fd_scoring, fd_store, site as site_mod
 from app.cache import memoize_async
 from app.config import TTL_PLAYERS
 from app.models import Player, Slate, SlatePlayers, WeekSchedule
@@ -163,6 +163,26 @@ async def list_slates(season: int, week: int) -> tuple[WeekSchedule, list[Slate]
     return schedule, slates
 
 
+async def list_fd_slates(season: int, week: int) -> tuple[WeekSchedule, list[Slate]]:
+    """The week's uploaded FanDuel slates (app.fd_store): each covers the games its player list names."""
+    schedule = await get_week_schedule(season, week)
+    by_pair = {(g.away, g.home): g for g in schedule.games}
+    out: list[Slate] = []
+    for s in await fd_store.slates(season, week):
+        games = [by_pair[tuple(pair)] for pair in s["games"] if tuple(pair) in by_pair]
+        if games:
+            out.append(Slate(slate_id=s["slate_id"], label=f"FanDuel {s['label']} ({len(games)} games)", slate_type="classic",
+                             draft_group_id=None, games=sorted(games, key=lambda g: g.kickoff_utc), available=True, source="upload",
+                             site=site_mod.FD))
+    out.sort(key=lambda s: -len(s.games))
+    return schedule, out
+
+
+async def list_for(season: int, week: int, slate_id: str | None) -> tuple[WeekSchedule, list[Slate]]:
+    """The slates a slate id belongs to: the week's FanDuel uploads for an "fd_" id, DraftKings' otherwise."""
+    return await (list_fd_slates if site_mod.of_slate(slate_id) == site_mod.FD else list_slates)(season, week)
+
+
 async def _optional(coro, default, label: str | None = None, warnings: list[str] | None = None):
     """An input the slate can do without: its value, or `default` if it fails (noted in `warnings`)."""
     try:
@@ -184,14 +204,46 @@ def _recent_points(ctx, name: str, position: str, season: int, week: int) -> lis
     return [e[2] for e in sorted(entries) if (e[0], e[1]) < (season, week) and e[1] <= 18][-ceiling_model.HISTORY_GAMES:]
 
 
+FD_POINT_FIELDS = ("proj_points", "ceiling", "sleeper_proj", "role_adj", "dst_adj", "vacated_adj", "trend_l3", "trend_l6", "trend_l9",
+                   "trend_season")
+
+
+def _rescore_fanduel(players: list[Player], lines: dict, index) -> None:
+    """Move every DraftKings-scored number on a FanDuel slate's players to FanDuel's scoring (app.fd_scoring): each player's
+    projected stat line scored both ways gives his ratio (half PPR, -2 per fumble lost). A player without a line was
+    projected from FanDuel's own FPPG, so he keeps his numbers. The FanDuel salary and FPPG are already the row's."""
+    known: dict[str, list[float]] = {}
+    ratios: dict[int, float | None] = {}
+    for p in players:
+        sid = p.sleeper_player_id
+        line = lines.get(sid) if sid else None
+        r = fd_scoring.ratio(line.get("stats"), p.position) if line and line.get("stats") else None
+        ratios[id(p)] = r
+        if r is not None:
+            known.setdefault(p.position, []).append(r)
+    typical = {pos: sorted(v)[len(v) // 2] for pos, v in known.items()}      # his position's median, for a player with no line
+    for p in players:
+        r = ratios[id(p)]
+        p.fd_ratio = r if r is not None else typical.get(p.position, fd_scoring.POSITION_DEFAULT.get(p.position, 1.0))
+        if r is not None and r != 1.0:
+            for f in FD_POINT_FIELDS:
+                v = getattr(p, f)
+                if v is not None:
+                    setattr(p, f, round(v * r, 2))
+            p.proj_notes = p.proj_notes + [f"FanDuel scoring: half PPR, -2 per fumble lost (x{r:.2f})"]
+        p.outside_proj, p.outside_weight = None, 0.0
+        p.value_per_1k = round(p.proj_points / (p.salary / 1000.0), 2) if p.salary > 0 else 0.0
+
+
 @memoize_async(60)
 async def get_slate_players(season: int, week: int, slate_id: str) -> SlatePlayers:
-    _schedule, slates = await list_slates(season, week)
+    fd = site_mod.of_slate(slate_id) == site_mod.FD
+    _schedule, slates = await (list_fd_slates if fd else list_slates)(season, week)
     slate = next((s for s in slates if s.slate_id == slate_id), None)
     if slate is None:
         raise ValueError(f"Unknown slate_id: {slate_id}")
 
-    if not slate.available or slate.draft_group_id is None:
+    if not slate.available or (slate.draft_group_id is None and not fd):
         return SlatePlayers(slate=slate, players=[], unmatched_dk_names=[], match_count=0, total_count=0)
 
     warnings: list[str] = []
@@ -199,7 +251,7 @@ async def get_slate_players(season: int, week: int, slate_id: str) -> SlatePlaye
     # app.cache dedupes in-flight requests). The last three are optional and fall back to no adjustment.
     (raw, sleeper_points, index, player_trailing_index, team_dst_trailing_index, ceiling_ctx, projection_ctx,
      role_ctx, team_ctx, dst_rates) = await asyncio.gather(
-        dk_client.fetch_draftables(slate.draft_group_id),
+        (fd_store.get(season, week, slate_id) if fd else dk_client.fetch_draftables(slate.draft_group_id)),
         sleeper_client.get_projections(season, week),
         _get_sleeper_index(),
         nflverse_client.get_player_trailing_index(season),
@@ -219,7 +271,7 @@ async def get_slate_players(season: int, week: int, slate_id: str) -> SlatePlaye
     for source in sorted({name for key in stale for prefix, name in _STALE_SOURCES if key.startswith(prefix)}):
         warnings.append(f"{source} could not be refreshed just now: showing the last saved copy, which may be out of date.")
     slate_teams = {t for g in slate.games for t in (g.away, g.home)}
-    rows = [r for r in dk_client.parse_draftables(raw, slate.slate_type) if r["team"] in slate_teams]
+    rows = [r for r in (raw["rows"] if fd else dk_client.parse_draftables(raw, slate.slate_type)) if r["team"] in slate_teams]
 
     team_wx = weather.team_weather(_schedule)
 
@@ -375,7 +427,7 @@ async def get_slate_players(season: int, week: int, slate_id: str) -> SlatePlaye
     injury_news.apply_play_chance(players, reports, {t: g.kickoff_utc for g in slate.games for t in (g.away, g.home)})
     vacated.redistribute(players, {sid: ln.get("stats") or {} for sid, ln in projection_ctx.lines.items()})
     vacated.top_up(players, (role_ctx or {}).get("hist"), week, team_changes.traded_away(season, week))
-    if slate.slate_type == "classic":
+    if slate.slate_type == "classic" and not fd:
         if_played = (injury_news.load().get("if_played") or {}).get("factor", 1.0)
         outside_sources.apply_to_players(
             players, season, week, slate.slate_id,
@@ -395,6 +447,8 @@ async def get_slate_players(season: int, week: int, slate_id: str) -> SlatePlaye
                 p.ceiling, p.ceiling_notes = (round(ceil * 1.5, 1), notes + ["Captain x1.50"]) if captain else (ceil, notes)
 
     await _assign_roles(players, season, week)
+    if fd:
+        _rescore_fanduel(players, projection_ctx.lines, index)
     players.sort(key=lambda p: p.salary, reverse=True)
 
     return SlatePlayers(

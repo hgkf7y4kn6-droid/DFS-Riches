@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import statistics
 
-from app import advanced_env, lineup_builder, shootout_leverage
+from app import advanced_env, lineup_builder, shootout_leverage, site
 from app import nflverse_client as nc
 from app import trenches
 from app import usage as usage_mod
@@ -929,7 +929,7 @@ def salary_breakdown(lineup: list[dict]) -> dict:
     by_pos: dict[str, list[int]] = {}
     for p in lineup:
         by_pos.setdefault(p["position"], []).append(p["salary"])
-    return {"total": total, "remaining": SALARY_CAP - total,
+    return {"total": total, "remaining": site.cap() - total,
             "by_position": {k: {"total": sum(v), "avg": round(sum(v) / len(v)), "share": round(sum(v) / total, 3)} for k, v in by_pos.items()}}
 
 
@@ -1022,7 +1022,7 @@ def evaluate(lu: list[dict], kind: str, games_by_team: dict, has_own: bool, cash
             "raw": {"projection": sum(p["final"] for p in lu), "ceiling": sum(p["ceiling"] for p in lu),
                     "floor": sum(p["floor"] for p in lu), "value": sum(p["final"] for p in lu) / (sal["total"] / 1000),
                     "correlation": corr["score"], "leverage": len(lev), "ownership": -len(chalk) if own_total is None else -own_total,
-                    "salary_eff": sal["total"] / SALARY_CAP, "env": g.get("env_score") or 0,
+                    "salary_eff": sal["total"] / site.cap(), "env": g.get("env_score") or 0,
                     "opportunity": sum(p.get("proj_opps") or 0 for p in lu),
                     "stability": -sum(1 for p in lu if p.get("uncertainty_label") == "High")}}
 

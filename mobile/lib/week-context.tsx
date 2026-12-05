@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useAccountSync, useSyncedDoc } from '@/lib/account-sync';
 import { getNflState, getOptimal, getSlatePlayers, getWeek } from '@/lib/api';
 import { emptyLineup, restoreSlots } from '@/lib/lineups';
+import { useSite } from '@/lib/site-context';
 import { MAX_LINEUPS } from '@/constants/config';
 
 interface Loadable<T> {
@@ -94,6 +95,8 @@ export function WeekProvider({ children }: { children: ReactNode }) {
   const [offlineSince, setOfflineSince] = useState<string | null>(null);
   // Optimal lineups are Pro: free accounts don't fetch them (the server would answer 402).
   const optimalLocked = useAccountSync().locked('optimal');
+  const { site } = useSite();
+  const weekCacheKey = site === 'fd' ? `${WEEK_CACHE_KEY}:fd` : WEEK_CACHE_KEY;
 
   useEffect(() => {
     AsyncStorage.getItem(SAVED_KEY)
@@ -132,16 +135,16 @@ export function WeekProvider({ children }: { children: ReactNode }) {
       setCurrent({ season: nowSzn, week: nowWk });
       const szn = chosen?.season ?? nowSzn;
       const wk = chosen?.week ?? nowWk;
-      const data = await getWeek(szn, wk);
+      const data = await getWeek(szn, wk, site);
       setSeason(szn);
       setWeek(wk);
       setWeekData({ data, loading: false, error: null });
       setOfflineSince(null);
       setSelectedId((cur) => (cur && data.slates.some((s) => s.slate_id === cur) ? cur : defaultSlate(data.slates)?.slate_id ?? null));
-      AsyncStorage.setItem(WEEK_CACHE_KEY, JSON.stringify({ season: szn, week: wk, savedAt: new Date().toISOString(), data })).catch(() => {});
+      AsyncStorage.setItem(weekCacheKey, JSON.stringify({ season: szn, week: wk, savedAt: new Date().toISOString(), data })).catch(() => {});
     } catch (e) {
       // Offline (or the server is down): the last week this device loaded, marked as such.
-      const cached = await AsyncStorage.getItem(WEEK_CACHE_KEY)
+      const cached = await AsyncStorage.getItem(weekCacheKey)
         .then((raw) => (raw ? (JSON.parse(raw) as { season: number; week: number; savedAt: string; data: WeekData }) : null))
         .catch(() => null);
       if (cached && (!chosen || (chosen.season === cached.season && chosen.week === cached.week))) {
@@ -154,7 +157,7 @@ export function WeekProvider({ children }: { children: ReactNode }) {
         setWeekData((s) => ({ ...s, loading: false, error: message(e) }));
       }
     }
-  }, [chosen]);
+  }, [chosen, site, weekCacheKey]);
 
   useEffect(() => {
     load();

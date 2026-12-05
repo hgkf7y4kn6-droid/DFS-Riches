@@ -17,7 +17,9 @@ from collections import Counter
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
-SALARY_CAP = 50000
+from app import site
+
+SALARY_CAP = 50000        # DraftKings; app.site.cap() is the current request's site's
 ELIGIBLE_STATUSES = {"Healthy", "Q"}
 ROLE_POSITIONS = {"QB", "RB", "WR", "TE"}
 MIN_ROLE_PROJ = 3.0   # a QB/RB/WR/TE projected under this has no real role this week
@@ -93,7 +95,7 @@ def optimize(players: list, slate_type: str, metric: str, *, hindsight: bool = F
         return None
     values = [_value(p, metric) or 0.0 for p in pool]
     salary = [_attr(p, "salary") for p in pool]
-    rows, lows, highs = [salary], [0], [SALARY_CAP]
+    rows, lows, highs = [salary], [0], [site.cap()]
 
     def add(indicator, lo, hi):
         rows.append([1.0 if f else 0.0 for f in indicator])
@@ -114,6 +116,9 @@ def optimize(players: list, slate_type: str, metric: str, *, hindsight: bool = F
             add([x == position for x in pos], lo, hi)
         for game in {_attr(p, "game_info") for p in pool}:
             add([_attr(p, "game_info") == game for p in pool], 0, 8)
+        if (per_team := site.max_per_team()) is not None:         # FanDuel: at most four from one team
+            for team in {_attr(p, "team") for p in pool}:
+                add([_attr(p, "team") == team for p in pool], 0, per_team)
         if max_punts is not None:
             add([x != "DST" and _attr(p, "salary") < PUNT_SALARY for p, x in zip(pool, pos)], 0, max_punts)
 

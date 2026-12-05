@@ -54,7 +54,7 @@ import time
 from datetime import datetime, timezone
 
 from app import advanced_env, breakdown as breakdown_module, game_model, injury_news
-from app import consensus, dfs_strategy, fd_scoring, outside_sources, ownership_report, projections, prop_pricer, sources, usage, weather
+from app import consensus, dfs_strategy, outside_sources, site, ownership_report, projections, prop_pricer, sources, usage, weather
 from app import slates as slates_module
 from app.cache import _cache_path
 from app.sleeper_client import get_nfl_state
@@ -112,7 +112,7 @@ def _pct_rank(values: list[float], v: float) -> float:
 
 
 # -------------------------------------------------------------- per player
-def _player_rows(players, indexes, accuracy, weights, vs_expectation, game_of=None, team_weather=None):
+def _player_rows(players, indexes, accuracy, weights, vs_expectation, game_of=None, team_weather=None, fd=False):
     game_of = game_of or {}
     team_weather = team_weather or {}
     rows = []
@@ -123,6 +123,8 @@ def _player_rows(players, indexes, accuracy, weights, vs_expectation, game_of=No
         w, w_note = weights[pos]
         c = consensus.consensus_for(indexes, p.name, p.team, pos, w, w_note)
         base = c.weighted if c.weighted is not None and "weighted" in w_note else c.mean
+        if fd and base is not None:                  # the sources' numbers are DraftKings-scored: move them to FanDuel's
+            base = base * (p.fd_ratio or 1.0)
         adjustments: list[dict] = []
         final = None
         if p.injury not in PLAYABLE:
@@ -211,12 +213,11 @@ def _player_rows(players, indexes, accuracy, weights, vs_expectation, game_of=No
             "consensus": c.mean, "weighted": c.weighted, "median_src": c.median, "low": c.low, "high": c.high,
             "sd": c.sd, "n_sources": c.n, "by_source": c.by_source, "missing": c.missing,
             "final": final, "adjustments": adjustments, "floor": floor, "median": median, "ceiling": ceil,
-            "app_ceiling": p.ceiling, "fd_ratio": fd_scoring.ratio(c.line, pos),
-            "value": round(final / (p.salary / 1000), 2) if final and p.salary else None,
+            "app_ceiling": p.ceiling, "value": round(final / (p.salary / 1000), 2) if final and p.salary else None,
             "ownership": None, "uncertainty": unc, "uncertainty_reasons": unc_reasons, "line": c.line,
             "role": getattr(p, "role", None), "snap_pct": getattr(p, "snap_pct", None),
             "usage_trend": getattr(p, "usage_trend", None), "team_share": getattr(p, "team_share", None),
-            "props": _props(c.line, pos, final),
+            "props": None if fd else _props(c.line, pos, final),
             "opp_cb_out": getattr(p, "opp_cb_out", None),
             "play_chance": getattr(p, "play_chance", None), "practice": getattr(p, "practice", None),
         })
@@ -266,7 +267,7 @@ def _popularity(pool: list[dict]) -> None:
 def _card(r: dict, reason: str) -> dict:
     keys = ("id", "name", "position", "team", "opponent", "salary", "final", "consensus", "floor", "ceiling",
             "value", "ownership", "popularity", "popularity_source", "uncertainty_label", "injury", "n_sources",
-            "role", "snap_pct", "usage_trend", "team_share", "fd_ratio")
+            "role", "snap_pct", "usage_trend", "team_share")
     return {**{k: r.get(k) for k in keys}, "reason": reason}
 
 
@@ -391,10 +392,13 @@ async def _showdown_players(season: int, week: int, slate_list: list, ctx: dict)
 async def build(season: int, week: int, slate_id: str | None = None, contest: str = "gpp",
                 contest_size: int | None = None) -> dict:
     t0 = time.time()
-    _schedule, slate_list = await slates_module.list_slates(season, week)
+    fd = site.of_slate(slate_id) == site.FD
+    site.set_for_slate(slate_id)
+    _schedule, slate_list = await (slates_module.list_fd_slates if fd else slates_module.list_slates)(season, week)
     classic = [s for s in slate_list if s.slate_type == "classic" and s.available]
     if not classic:
-        return {"available": False, "reason": "No DraftKings Classic slate with salaries for this week yet.",
+        return {"available": False, "reason": ("No FanDuel slate has been uploaded for this week yet." if fd
+                                               else "No DraftKings Classic slate with salaries for this week yet."),
                 "slates": [], "season": season, "week": week}
     slate = next((s for s in classic if s.slate_id == slate_id), classic[0])
     current = await _is_current(season, week)
@@ -420,12 +424,12 @@ async def build(season: int, week: int, slate_id: str | None = None, contest: st
     weights = {pos: consensus.position_weights(accuracy, pos, list(indexes)) for pos in POSITIONS}
 
     game_of = {t: f"{g.away}@{g.home}" for g in slate.games for t in (g.away, g.home)}
-    rows = _player_rows(sp.players, indexes, accuracy, weights, vs_exp, game_of, weather.team_weather(slate))
+    rows = _player_rows(sp.players, indexes, accuracy, weights, vs_exp, game_of, weather.team_weather(slate), fd=fd)
     ctx = dfs_strategy.team_context(slate)
     for r in rows:
         r["implied"] = (ctx.get(r["team"]) or {}).get("implied")
     showdowns = await _showdown_players(season, week, slate_list, ctx)
-    if slate.slate_type == "classic":
+    if slate.slate_type == "classic" and not fd:
         try:
             await outside_sources.ensure_ownership(season, week, slate.slate_id)
         except Exception:                 # outside ownership is an extra input: never take the model down
@@ -514,7 +518,7 @@ async def build(season: int, week: int, slate_id: str | None = None, contest: st
             "id", "name", "position", "team", "opponent", "salary", "injury", "consensus", "median_src", "low", "high", "sd",
             "n_sources", "by_source", "missing", "final", "adjustments", "floor", "median", "ceiling", "app_ceiling", "value",
             "ownership", "popularity", "uncertainty", "uncertainty_label", "uncertainty_reasons", "role", "snap_pct",
-            "usage_trend", "team_share", "props", "opp_cb_out", "fd_ratio")}
+            "usage_trend", "team_share", "props", "opp_cb_out")}
             for r in table],
         "no_source_players": no_source,
         "lineups": strategy["lineups"],

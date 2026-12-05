@@ -17,7 +17,8 @@ from app import projections
 
 REC_PTS = 0.5                    # FanDuel half PPR (DraftKings 1.0)
 FUMBLE_LOST_PTS = -2.0           # DraftKings -1.0
-RATIO_BOUNDS = (0.4, 1.15)       # a sanity band on how far FanDuel can sit from DraftKings for one player
+RATIO_BOUNDS = (0.4, 1.15)
+POSITION_DEFAULT = {"QB": 0.99, "RB": 0.93, "WR": 0.86, "TE": 0.85, "DST": 1.0}    # typical ratio, when a slate has no lines to measure       # a sanity band on how far FanDuel can sit from DraftKings for one player
 
 
 def fd_points_from_line(stats: dict, position: str) -> float:

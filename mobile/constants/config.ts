@@ -10,6 +10,8 @@ export const API_BASE_URL = (
 
 /** DraftKings Classic and Showdown salary cap. */
 export const SALARY_CAP = 50000;
+/** FanDuel Classic salary cap (four players per team at most: the server's builder enforces it). */
+export const FD_SALARY_CAP = 60000;
 /** Lineups the builder can hold per slate (same as the website). */
 export const MAX_LINEUPS = 5;
 

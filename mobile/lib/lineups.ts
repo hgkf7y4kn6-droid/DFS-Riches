@@ -1,6 +1,12 @@
 // Lineup-building rules, ported from the website's static/lineups.js so the
 // app and the site build lineups the same way.
-import { SALARY_CAP } from '@/constants/config';
+import { FD_SALARY_CAP, SALARY_CAP } from '@/constants/config';
+
+/** The salary cap of the site being shown (set by the site chooser, lib/site-context.tsx). */
+let siteCap = SALARY_CAP;
+export function setSiteCap(site: 'dk' | 'fd') {
+  siteCap = site === 'fd' ? FD_SALARY_CAP : SALARY_CAP;
+}
 
 // Slot order matters: position slots come before FLEX so a tap fills the
 // natural slot first and only spills into FLEX once those are full.
@@ -93,7 +99,7 @@ export function fromOptimal(lineup: OptimalLineup, slateType: SlateType, pool: P
 export function fitChecker(slots: BuilderLineup, slateType: SlateType, pool: Player[]) {
   const defs = template(slateType);
   const filled = slots.filter((p): p is Player => p != null);
-  const remaining = SALARY_CAP - filled.reduce((s, p) => s + p.salary, 0);
+  const remaining = siteCap - filled.reduce((s, p) => s + p.salary, 0);
   const open = defs.map((_, i) => i).filter((i) => !slots[i]);
   const available = pool.filter((p) => !filled.some((f) => samePerson(f, p))).sort((a, b) => a.salary - b.salary);
   const cheapest: Record<number, Player[]> = {};
@@ -127,11 +133,11 @@ export function summarize(slots: BuilderLineup, slateType: SlateType): LineupSum
   const proj = filled.reduce((s, p) => s + (p.proj_points || 0), 0);
   const ceiling = filled.reduce((s, p) => s + (p.ceiling || 0), 0);
   const open = slots.length - filled.length;
-  const remaining = SALARY_CAP - salary;
+  const remaining = siteCap - salary;
 
   const errors: string[] = [];
   if (open > 0) errors.push(`${open} open slot${open === 1 ? '' : 's'}`);
-  if (remaining < 0) errors.push(`Over the $50,000 cap by $${(-remaining).toLocaleString('en-US')}`);
+  if (remaining < 0) errors.push(`Over the $${siteCap.toLocaleString('en-US')} cap by $${(-remaining).toLocaleString('en-US')}`);
   if (open === 0) {
     if (slateType === 'showdown') {
       if (new Set(filled.map((p) => p.team)).size < 2) errors.push('Needs players from both teams');
@@ -181,7 +187,7 @@ export function slotFitChecker(slots: BuilderLineup, slateType: SlateType, pool:
   const defs = template(slateType);
   const others = slots.map((p, i) => (i === index ? null : p));
   const filled = others.filter((p): p is Player => p != null);
-  const remaining = SALARY_CAP - filled.reduce((s, p) => s + p.salary, 0);
+  const remaining = siteCap - filled.reduce((s, p) => s + p.salary, 0);
   const open = defs.map((_, i) => i).filter((i) => i !== index && !others[i]);
   const available = pool.filter((p) => !filled.some((f) => samePerson(f, p))).sort((a, b) => a.salary - b.salary);
   const cheapest: Record<number, Player[]> = {};

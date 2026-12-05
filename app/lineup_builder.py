@@ -23,7 +23,8 @@ Pool players are dicts with id, name, position, team, opponent, salary, game.
 """
 from __future__ import annotations
 
-from app.optimizer import SALARY_CAP, _solve, classic_order
+from app import site
+from app.optimizer import _solve, classic_order
 
 POSITION_RANGE = {"QB": (1, 1), "RB": (2, 3), "WR": (3, 4), "TE": (1, 2), "DST": (1, 1)}
 OFFENSE = ("QB", "RB", "WR", "TE")
@@ -33,7 +34,7 @@ def build(pool: list[dict], values: list[float], *, prior: list[set] = (), min_u
           stack: tuple[int, int] | None = None, stack_game: str | None = None,
           bring_back_pos: tuple[str, ...] = ("RB", "WR", "TE"), qb_ids: set | None = None, naked_qb: bool = False,
           counts: dict[str, int] | None = None, force: set | None = None, at_least: list[tuple[set, int]] = (),
-          min_salary: int = 0, max_salary: int = SALARY_CAP, one_rb_per_team: bool = False) -> list[dict] | None:
+          min_salary: int = 0, max_salary: int | None = None, one_rb_per_team: bool = False) -> list[dict] | None:
     n = len(pool)
     if n == 0:
         return None
@@ -44,7 +45,8 @@ def build(pool: list[dict], values: list[float], *, prior: list[set] = (), min_u
         lows.append(lo)
         highs.append(hi)
 
-    add([p["salary"] for p in pool], min_salary, max_salary)
+    cap = site.cap()
+    add([p["salary"] for p in pool], round(min_salary * cap / 50_000), cap if max_salary is None else max_salary)
     add([1] * n, 9, 9)
     for pos, (lo, hi) in POSITION_RANGE.items():
         if counts and pos in counts:
@@ -52,6 +54,9 @@ def build(pool: list[dict], values: list[float], *, prior: list[set] = (), min_u
         add([1 if p["position"] == pos else 0 for p in pool], lo, hi)
     for game in {p["game"] for p in pool}:
         add([1 if p["game"] == game else 0 for p in pool], 0, 8)
+    if (per_team := site.max_per_team()) is not None:             # FanDuel: at most four from one team
+        for team in {p["team"] for p in pool}:
+            add([1 if p["team"] == team else 0 for p in pool], 0, per_team)
     if one_rb_per_team:
         for team in {p["team"] for p in pool if p["position"] == "RB"}:
             add([1 if (p["team"] == team and p["position"] == "RB") else 0 for p in pool], 0, 1)

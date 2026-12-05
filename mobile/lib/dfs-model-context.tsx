@@ -1,7 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
 import { getDfsModel } from '@/lib/api';
-import { toFanDuel } from '@/lib/fd-model';
 import { useSite } from '@/lib/site-context';
 import { useWeek } from '@/lib/week-context';
 
@@ -23,16 +22,22 @@ const DfsModelContext = createContext<DfsModelContextValue | null>(null);
  * refresh refetches the current slate.
  */
 export function DfsModelProvider({ children }: { children: ReactNode }) {
-  const { season, week } = useWeek();
-  const [slateId, setSlateId] = useState<string | null>(null);
+  const { season, week, weekData } = useWeek();
+  const { site } = useSite();
+  const [chosenSlate, setSlateId] = useState<string | null>(null);
+  // A slate belongs to one site: a FanDuel slate is "fd_..."; on FanDuel with none uploaded there is nothing to build.
+  const fdSlates = weekData.data?.slates ?? [];
+  const slateId =
+    site === 'fd'
+      ? chosenSlate?.startsWith('fd_') ? chosenSlate : fdSlates.find((s) => s.available && s.slate_id.startsWith('fd_'))?.slate_id ?? null
+      : chosenSlate?.startsWith('fd_') ? null : chosenSlate;
+  const noSlate = site === 'fd' && !slateId;
   const [models, setModels] = useState<Record<string, DfsModel>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [refreshing, setRefreshing] = useState<Record<string, number>>({});
 
-  const key = season && week ? `${season}:${week}:${slateId ?? 'default'}` : '';
-  const { site } = useSite();
-  const dkModel = key ? models[key] ?? null : null;
-  const model = useMemo(() => (dkModel && site === 'fd' ? toFanDuel(dkModel) : dkModel), [dkModel, site]);
+  const key = season && week && !noSlate ? `${season}:${week}:${site}:${slateId ?? 'default'}` : '';
+  const model = key ? models[key] ?? null : null;
   const error = key ? errors[key] ?? null : null;
   const loading = Boolean(key) && ((!model && !error) || Boolean(refreshing[key]));
 

@@ -180,7 +180,7 @@ interface WeekSchedule {
 // -------------------------------------------------------------------- slates
 
 type SlateType = 'classic' | 'showdown';
-type SlateSource = 'live' | 'override' | 'unavailable';
+type SlateSource = 'live' | 'override' | 'unavailable' | 'upload';
 
 interface Slate {
   /** e.g. "classic", "classic_sunday", "showdown_thu_night", "showdown_sun_morning". */
@@ -192,6 +192,8 @@ interface Slate {
   games: Game[];
   available: boolean;
   source: SlateSource;
+  /** "fd": an uploaded FanDuel slate (Pro; app.fd_store). */
+  site?: 'dk' | 'fd';
 }
 
 interface WeekData {
@@ -702,8 +704,6 @@ interface DfsPlayer {
   ceiling: number | null;
   /** Points per $1k of salary. */
   value: number | null;
-  /** His projected line scored FanDuel's way over DraftKings' (app.fd_scoring); null without a stat line. */
-  fd_ratio?: number | null;
   /** Expected roster %, 0-100. */
   ownership: number | null;
   popularity?: string;
@@ -1469,4 +1469,48 @@ interface Recap {
   note?: string;
   games_final?: number;
   games_total?: number;
+}
+
+
+// ------------------------------------------------------------- FanDuel (Pro): /api/fd/*, app.fd_store, app.fd_sources
+interface FdSlateList {
+  season: number;
+  week: number;
+  slates: { slate_id: string; label: string; uploaded_at: string; players: number; games: number }[];
+}
+interface FdSlateUpload {
+  slate_id: string;
+  label: string;
+  players: number;
+  games: number;
+  persisted: boolean;
+  uploaded_at: string;
+}
+/** One source's FanDuel record: mean miss and bias in points of ownership over the players graded, and its share of the weighted index on a slate. */
+interface FdSource {
+  source: string;
+  n: number;
+  mae: number | null;
+  bias: number | null;
+  grade: 'A' | 'B' | 'C' | 'D' | null;
+  scored: boolean;
+  on_slate: { players: number; contests: string[]; uploaded_at: string; weight: number } | null;
+}
+interface FdSources {
+  season: number;
+  week: number;
+  slate_id: string;
+  sources: FdSource[];
+  min_graded: number;
+  actual_uploaded: boolean;
+  actual_players: number;
+  slates_graded: number;
+}
+interface FdOwnershipUpload {
+  added: number;
+  matched: number;
+  entries: number;
+  unmatched: string[];
+  persisted: boolean | null;
+  sources: FdSources;
 }

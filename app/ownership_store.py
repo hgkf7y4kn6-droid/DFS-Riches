@@ -141,6 +141,43 @@ def parse_lines(text: str) -> list[dict]:
     return out
 
 
+_NAME_HEADS = ("player", "playername", "name", "fullname")
+_PCT_HEADS = ("drafted", "ownership", "own", "roster", "rostered", "projown", "pown", "projectedownership", "pct", "percent")
+
+
+def parse_table(text: str) -> list[dict]:
+    """Ownership from a CSV / TSV with a header (a source's export, or FanDuel's contest download with its Player and
+    %Drafted columns), or "Name, pct" lines (parse_lines). Returns [{"name", "team", "pct", "reasoning"}]."""
+    text = (text or "").lstrip("\ufeff")
+    first = next((ln for ln in text.splitlines() if ln.strip()), "")
+    delim = "\t" if first.count("\t") > first.count(",") else ","
+    rows = list(csv.reader(io.StringIO(text[:30_000_000]), delimiter=delim))
+    for hi, head in enumerate(rows[:5]):
+        norm = [re.sub(r"[^a-z]", "", h.lower()) for h in head]
+        ni = next((i for i, h in enumerate(norm) if h in _NAME_HEADS), None)
+        pi = next((i for i, h in enumerate(norm) if i != ni and h in _PCT_HEADS), None)
+        if pi is None:
+            pi = next((i for i, h in enumerate(norm) if i != ni and ("drafted" in h or "ownership" in h or h.startswith("own"))), None)
+        ti = next((i for i, h in enumerate(norm) if h in ("team", "tm")), None)
+        if ni is None or pi is None:
+            continue
+        out: dict[str, dict] = {}
+        for r in rows[hi + 1:]:
+            if len(r) <= max(ni, pi) or not r[ni].strip():
+                continue
+            raw = r[pi].strip().rstrip("%").replace(",", "")
+            try:
+                pct = float(raw)
+            except ValueError:
+                continue
+            if not 0 <= pct <= 100:
+                continue
+            out[r[ni].strip()] = {"name": r[ni].strip(), "team": (r[ti].strip().upper() if ti is not None and len(r) > ti else ""),
+                                  "pct": pct, "reasoning": ""}
+        return list(out.values())[:MAX_ENTRIES]
+    return parse_lines(text)
+
+
 LINEUP_SLOT_RE = re.compile(r"(?:^|\s)(QB|RB|WR|TE|FLEX|DST|CPT)\s+")
 
 
@@ -197,7 +234,8 @@ def resolve(players: list[dict], name: str, team: str = "", slot: str = "") -> d
         if slot and p.get("roster_slot", "") and p["roster_slot"] != slot:
             continue
         if p["position"] == "DST":
-            if name.upper() == p["team"] or want == normalize_name(p["name"]) or want in normalize_name(p["name"]).split():
+            if (name.upper() == p["team"] or want == normalize_name(p["name"]) or want in normalize_name(p["name"]).split()
+                    or normalize_name(p["name"]) in want.split()):
                 cands.append(p)
         elif resolve_alias(normalize_name(p["name"])) == want:
             cands.append(p)

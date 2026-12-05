@@ -48,6 +48,7 @@ import numpy as np
 from scipy import optimize, special
 
 from app import ownership_store as store
+from app import site
 
 N_SIMS = 10_000
 CAP = 50_000
@@ -263,11 +264,11 @@ def _simulate_chunk(pool: Pool, cfg: dict, rng: np.random.Generator, S: int) -> 
     sal_k = pool.salary / 1000
 
     lo = np.zeros(S)
-    hi = np.full(S, 12.0)          # points per $1k: high enough that any lineup fits
+    hi = np.full(S, 12.0)          # points per $1k: high enough that any lineup fits (FanDuel's cap is 20% higher)
     for _ in range(15):
         mid = (lo + hi) / 2
         picks = _pick(scores - mid[:, None] * sal_k[None, :], pool)
-        fits = (picks * pool.salary[None, :]).sum(axis=1) <= CAP
+        fits = (picks * pool.salary[None, :]).sum(axis=1) <= site.cap()
         hi = np.where(fits, mid, hi)
         lo = np.where(fits, lo, mid)
     picks = _pick(scores - hi[:, None] * sal_k[None, :], pool)

@@ -116,6 +116,7 @@ class Player(BaseModel):
     outside_proj: float | None = None  # The Fantasy Footballers' projection (app.outside_sources), scaled like ours if Questionable
     outside_weight: float = 0.0       # the share of it already blended into proj_points (0 where the model has been the more accurate)
     outside_notes: list[str] = []     # outside sources' calls on him (Sharp Football), informational
+    fd_ratio: float | None = None     # FanDuel slates: FanDuel points / DraftKings points for his projected line (app.fd_scoring)
     practice: str | None = None       # Questionable: this week's practice log from the team's report, e.g. "Wed DNP · Thu LP · Fri FP"
 
 
@@ -127,7 +128,8 @@ class Slate(BaseModel):
     draft_group_id: int | None = None
     games: list[Game]
     available: bool
-    source: str                # "live" | "override" | "unavailable"
+    source: str                # "live" | "override" | "unavailable"; a FanDuel slate: "upload"
+    site: str = "dk"           # "dk" | "fd" (a FanDuel slate is one a Pro user uploaded: app.fd_store)
 
 
 class SlatePlayers(BaseModel):

@@ -21,7 +21,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-from app import cash_model
+from app import cash_model, site
 from app import nflverse_client as nc
 from app import salary_log
 from app import slates as slates_module
@@ -262,7 +262,23 @@ def _response(status: str, entry: dict | None, slate_type: str = "classic") -> d
     }
 
 
+async def _fanduel_optimal(season: int, week: int, slate_id: str) -> dict:
+    """An uploaded FanDuel slate's projected optimal lineups (FanDuel's $60,000 cap and four-per-team limit). Built live from
+    the slate's current numbers; not saved or scored like the DraftKings slates' are."""
+    _schedule, slate_list = await slates_module.list_fd_slates(season, week)
+    slate = next((s for s in slate_list if s.slate_id == slate_id), None)
+    if slate is None:
+        raise ValueError(f"Unknown slate_id: {slate_id}")
+    players = (await slates_module.get_slate_players(season, week, slate_id)).players
+    lineups = build_lineups(players, "classic", saved=None, started=set(), own=await _ownership(season, week, slate))
+    return {"status": "live", "saved_at": None, "results_at": None, "lineups": _relabel(lineups), "hindsight": None,
+            "locked_players": 0, "games_started": 0, "site": "fd"}
+
+
 async def get_optimal(season: int, week: int, slate_id: str, now: datetime | None = None) -> dict:
+    site.set_for_slate(slate_id)
+    if site.of_slate(slate_id) == site.FD:
+        return await _fanduel_optimal(season, week, slate_id)
     now = now or datetime.now(timezone.utc)
     _schedule, slate_list = await slates_module.list_slates(season, week)
     slate = next((s for s in slate_list if s.slate_id == slate_id), None)

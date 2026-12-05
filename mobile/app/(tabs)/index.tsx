@@ -32,12 +32,14 @@ import { useChooseSlate } from '@/lib/slate-choice';
 import { stats } from '@/lib/submissions';
 import { useSubmissions } from '@/lib/submissions-context';
 import { formatCurrency } from '@/lib/utils';
+import { useSite } from '@/lib/site-context';
 import { useWeek } from '@/lib/week-context';
 
 export default function Home() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const { week, weekData, refresh, selectedSlate } = useWeek();
+  const { site } = useSite();
   const choose = useChooseSlate();
   const { startHereHidden } = useOnboarding();
   const { submissions } = useSubmissions();
@@ -163,7 +165,7 @@ export default function Home() {
         ) : null}
 
         {/* Free contests that pay cash: opens itself when there are any */}
-        <FreeContests />
+        {site === 'dk' ? <FreeContests /> : null}
 
         {data ? (
           <>
@@ -209,13 +211,15 @@ export default function Home() {
           onPress={() => router.push('/results')}
         />
 
-        {/* Best contests: lowest-rake GPPs by max entries and entry fee */}
-        <ExpandableCard
-          title={HOME_SECTIONS.contests.title}
-          subtitle={HOME_SECTIONS.contests.subtitle}
-          defaultExpanded={HOME_SECTIONS.contests.defaultExpanded}>
-          <BestContests slate={selectedSlate} />
-        </ExpandableCard>
+        {/* Best contests: lowest-rake GPPs by max entries and entry fee (DraftKings' lobby) */}
+        {site === 'dk' ? (
+          <ExpandableCard
+            title={HOME_SECTIONS.contests.title}
+            subtitle={HOME_SECTIONS.contests.subtitle}
+            defaultExpanded={HOME_SECTIONS.contests.defaultExpanded}>
+            <BestContests slate={selectedSlate} />
+          </ExpandableCard>
+        ) : null}
 
         {/* Profit / loss by contest type */}
         <ExpandableCard

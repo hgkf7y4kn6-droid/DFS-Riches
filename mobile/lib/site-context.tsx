@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { useAccountSync } from '@/lib/account-sync';
+import { setSiteCap } from '@/lib/lineups';
 
 const SITE_KEY = 'dfsriches:site:v1';
 
@@ -34,7 +35,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(SITE_KEY, s).catch(() => {});
   }, []);
 
-  const value = useMemo(() => ({ site: canSwitch ? chosen : ('dk' as Site), canSwitch, setSite }), [canSwitch, chosen, setSite]);
+  const value = useMemo(() => {
+    const site: Site = canSwitch ? chosen : 'dk';
+    setSiteCap(site); // before the lineup builder renders with it
+    return { site, canSwitch, setSite };
+  }, [canSwitch, chosen, setSite]);
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
 

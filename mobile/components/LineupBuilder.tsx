@@ -23,6 +23,7 @@ import BuildForMe from '@/components/BuildForMe';
 import { dkUploadCsv, shareDkUpload } from '@/lib/dk-export';
 import { formatCurrency, formatEt, formatPoints, salariesPendingText } from '@/lib/utils';
 import { evenWeights, type Factor, setWeight, totalWeight, type Weights, weightedRank } from '@/lib/weighted-sort';
+import { useSite } from '@/lib/site-context';
 import { type LineupScope, useLineups, useWeek } from '@/lib/week-context';
 
 type SortKey = 'proj' | 'floor' | 'ceiling' | 'value' | 'salary' | 'own' | 'lev' | 'env' | 'touch' | 'l3' | 'l6' | 'l9' | 'matchup';
@@ -86,6 +87,7 @@ export interface BuildField {
  */
 export default function LineupBuilder({ scope = '', field }: { scope?: LineupScope; field?: BuildField } = {}) {
   const { selectedSlate, players, weekData } = useWeek();
+  const { site } = useSite();
   const { lineups, activeLineup, setActiveLineup, setLineup, addLineup, replaceLineups, deleteLineup, saveLineups, savedAt, unsaved } = useLineups(scope);
   const [buildOpen, setBuildOpen] = useState(false);
   // Late swap: a logged entry's lineup open for editing (scope "edit").
@@ -523,6 +525,7 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
               {locked('optimal') ? 'Build for me · Pro' : summary.filled < BUILD_MIN_PICKS ? `Build for me · pick ${BUILD_MIN_PICKS - summary.filled} more` : 'Build for me'}
             </Text>
           </Pressable>
+          {site === 'dk' ? (
           <Pressable
             className="btn-outline flex-1 justify-center"
             onPress={() => {
@@ -535,6 +538,7 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
             accessibilityRole="button">
             <Text className="btn-outline-text text-center">Export for DraftKings</Text>
           </Pressable>
+          ) : null}
         </View>
       ) : null}
       <BuildForMe

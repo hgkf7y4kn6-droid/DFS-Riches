@@ -18,7 +18,7 @@ from __future__ import annotations
 import asyncio
 
 from app import nflverse_client as nc
-from app import dk_client, ownership_store, slates
+from app import dk_client, fd_store, ownership_store, site, slates
 
 MIN_PLAYERS = 0.6
 FPTS_TOLERANCE = 0.6       # our box-score DK points vs DraftKings' (stat corrections, rounding)
@@ -27,14 +27,19 @@ FPTS_TOLERANCE = 0.6       # our box-score DK points vs DraftKings' (stat correc
 async def players_for(season: int, week: int, slate_id: str) -> tuple[list[dict], dict]:
     """(resolver rows {key, name, team, position, roster_slot, salary}, slate) for one slate, straight from
     DraftKings' draftables (cached) -- matching names needs no projections."""
-    _schedule, sl = await slates.list_slates(season, week)
+    _schedule, sl = await slates.list_for(season, week, slate_id)
     slate = next((s for s in sl if s.slate_id == slate_id), None)
     if slate is None:
         raise ValueError(f"Unknown slate_id: {slate_id}")
     out = []
-    if slate.available and slate.draft_group_id is not None:
+    fd = slate.site == site.FD
+    if slate.available and (slate.draft_group_id is not None or fd):
         teams = {t for g in slate.games for t in (g.away, g.home)}
-        for r in dk_client.parse_draftables(await dk_client.fetch_draftables(slate.draft_group_id), slate.slate_type):
+        if fd:
+            drafted = (await fd_store.get(season, week, slate_id) or {}).get("rows", [])
+        else:
+            drafted = dk_client.parse_draftables(await dk_client.fetch_draftables(slate.draft_group_id), slate.slate_type)
+        for r in drafted:
             if r["team"] not in teams:
                 continue
             key = ownership_store.player_key(r["name"], r["team"], r["position"])

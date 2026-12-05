@@ -132,8 +132,28 @@ export function getNflState() {
 }
 
 /** Schedule + slates for a week in one round trip. */
-export function getWeek(season: number, week: number) {
-  return getJson<WeekData>(`/api/week?${q(season, week)}`);
+export function getWeek(season: number, week: number, site: 'dk' | 'fd' = 'dk') {
+  return getJson<WeekData>(`/api/week?${q(season, week)}${site === 'fd' ? '&site=fd' : ''}`);
+}
+
+/** The week's uploaded FanDuel slates (Pro). */
+export function getFdSlates(season: number, week: number) {
+  return getJson<FdSlateList>(`/api/fd/slates?${q(season, week)}`);
+}
+
+/** Upload FanDuel's "Download players list" CSV for a slate (Pro). */
+export function postFdSlate(body: { season: number; week: number; label: string; text: string }) {
+  return postJson<FdSlateUpload>('/api/fd/slates', body);
+}
+
+/** Upload ownership for a FanDuel slate (Pro): a named source's projection, or the contest's actual ownership. */
+export function postFdOwnership(body: { season: number; week: number; slate_id: string; kind: 'source' | 'actual'; contest: string; source?: string; text: string }) {
+  return postJson<FdOwnershipUpload>('/api/fd/ownership', body);
+}
+
+/** Every FanDuel ownership source's accuracy record, and its weight on this slate (Pro). */
+export function getFdSources(season: number, week: number, slateId: string) {
+  return getJson<FdSources>(`/api/fd/sources?${q(season, week)}&slate_id=${encodeURIComponent(slateId)}`);
 }
 
 export function getSlatePlayers(season: number, week: number, slateId: string) {

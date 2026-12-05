@@ -42,6 +42,7 @@ from app import dfs_model
 from app import accounts, beat_news, contests, guard, matchups, news_overrides, outside_sources, ownership_learning, ownership_report, ownership_store, play_rankings, player_games
 from app import game_detail as game_detail_module
 from app import optimal as optimal_module
+from app import fd_client, fd_sources, fd_store, site
 from app import slates
 from app import team_units
 from app.cache import memoize_async
@@ -383,21 +384,21 @@ async def api_schedule(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEE
 
 
 @app.get("/api/slates")
-async def api_slates(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
+async def api_slates(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK, site: Annotated[str, Query(pattern="^(dk|fd)$")] = "dk"):
     try:
-        _schedule, slate_list = await slates.list_slates(season, week)
+        _schedule, slate_list = await (slates.list_fd_slates if site == "fd" else slates.list_slates)(season, week)
     except Exception as exc:
         raise _upstream_failure("Could not list slates", exc) from exc
     return slate_list
 
 
 @app.get("/api/week", response_model=WeekData)
-async def api_week(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
+async def api_week(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK, site: Annotated[str, Query(pattern="^(dk|fd)$")] = "dk"):
     """Combines /api/schedule and /api/slates into one response, since both
     already come from the same list_slates() call -- lets the frontend's
     initial load skip a redundant round trip."""
     try:
-        schedule, slate_list = await slates.list_slates(season, week)
+        schedule, slate_list = await (slates.list_fd_slates if site == "fd" else slates.list_slates)(season, week)
     except Exception as exc:
         raise _upstream_failure("Could not load week", exc) from exc
     return WeekData(schedule=schedule, slates=slate_list)
@@ -440,7 +441,8 @@ async def api_build(request: Request, slate_id: str, body: dict = Body(...)):
     if len(locked) < BUILD_MIN_PICKS:
         raise HTTPException(status_code=400, detail=f"Pick at least {BUILD_MIN_PICKS} players first: the model builds around them.")
     try:
-        _, slate_list = await slates.list_slates(season, week)
+        site.set_for_slate(slate_id)
+        _, slate_list = await slates.list_for(season, week, slate_id)
         slate = next((s for s in slate_list if s.slate_id == slate_id), None)
         if slate is None or not slate.available:
             raise HTTPException(status_code=404, detail="That slate has no salaries yet.")
@@ -598,7 +600,8 @@ async def api_plays(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK, 
 
 def _model_version() -> tuple:
     """The DFS model's cache key: changes with new ownership information or breaking news (app.news_overrides)."""
-    return ownership_store.data_version() + news_overrides.data_version() + outside_sources.data_version()
+    return (ownership_store.data_version() + news_overrides.data_version() + outside_sources.data_version()
+            + fd_store.data_version())
 
 
 async def _user(authorization: str | None) -> str:
@@ -848,7 +851,7 @@ async def _slate_ownership(season: int, week: int, slate_id: str, version: tuple
     """Posterior ownership for one slate's players, by DraftKings id. Runs the
     DFS Model (memoized) so both pages show the same numbers: Classic slates
     use the large-field GPP posterior, Showdown slates their CPT/FLEX posteriors."""
-    _schedule, slate_list = await slates.list_slates(season, week)
+    _schedule, slate_list = await slates.list_for(season, week, slate_id)
     slate = next((s for s in slate_list if s.slate_id == slate_id), None)
     if slate is None:
         raise HTTPException(status_code=404, detail=f"Unknown slate_id: {slate_id}")
@@ -873,7 +876,7 @@ async def _slate_ownership(season: int, week: int, slate_id: str, version: tuple
 async def _slate_leverage(season: int, week: int, slate_id: str, version: tuple) -> dict:
     """Leverage for one slate's players by DraftKings id: Classic slates the large-field GPP leverage, Showdown slates
     Captain and Flex leverage on their own ids (app.slate_leverage)."""
-    _schedule, slate_list = await slates.list_slates(season, week)
+    _schedule, slate_list = await slates.list_for(season, week, slate_id)
     slate = next((s for s in slate_list if s.slate_id == slate_id), None)
     if slate is None:
         raise HTTPException(status_code=404, detail=f"Unknown slate_id: {slate_id}")
@@ -949,7 +952,7 @@ AUTO_SLATE = "auto"        # an actual-ownership upload's slate, detected from i
 
 def _slate_args(body: dict) -> tuple[int, int, str]:
     season, week, slate_id = int(body["season"]), int(body["week"]), str(body["slate_id"])
-    if not (2000 <= season <= 2100 and 1 <= week <= 22 and re.fullmatch(r"[a-z_]{1,40}", slate_id)):
+    if not (2000 <= season <= 2100 and 1 <= week <= 22 and re.fullmatch(r"[a-z0-9_]{1,40}", slate_id)):
         raise ValueError("Invalid season, week or slate_id")
     return season, week, slate_id
 
@@ -987,6 +990,102 @@ async def api_ownership_source(body: dict = Body(...), authorization: Annotated[
                                                 entries, players, source=source)
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ------------------------------------------------------------- FanDuel (Pro): uploaded slates and ownership
+async def _require_fd(request: Request, authorization: str | None) -> str:
+    """A signed-in account with the FanDuel (Pro) feature: the one who uploads."""
+    user_id = await _user(authorization)
+    await _require_feature(request, "fanduel")
+    return user_id
+
+
+def _fd_slate_id(body: dict) -> tuple[int, int, str]:
+    season, week, slate_id = _slate_args(body)
+    if site.of_slate(slate_id) != site.FD:
+        raise ValueError("That isn't a FanDuel slate")
+    return season, week, slate_id
+
+
+@app.get("/api/fd/slates")
+async def api_fd_slates(request: Request, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
+    """The week's uploaded FanDuel slates (Pro): label, players and when each was uploaded."""
+    await _require_feature(request, "fanduel")
+    return {"season": season, "week": week, "slates": [
+        {"slate_id": s["slate_id"], "label": s["label"], "uploaded_at": s["uploaded_at"], "players": len(s["rows"]),
+         "games": len(s["games"])} for s in await fd_store.slates(season, week)]}
+
+
+@app.post("/api/fd/slates")
+async def api_fd_slate_upload(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
+    """Upload FanDuel's player list for a slate (Pro): {season, week, label, text}. The CSV is FanDuel's "Download players
+    list" from a contest. Uploading the same label again replaces that slate's salaries and injury tags."""
+    user_id = await _require_fd(request, authorization)
+    try:
+        season, week = int(body["season"]), int(body["week"])
+        if not (2000 <= season <= 2100 and 1 <= week <= 22):
+            raise ValueError("Invalid season or week")
+        parsed = fd_client.parse_players_csv(str(body.get("text") or "")[:3_000_000])
+        schedule = await slates.get_week_schedule(season, week)
+        pairs = {(g.away, g.home) for g in schedule.games}
+        games = [g for g in parsed["games"] if g in pairs]
+        if not games:
+            raise ValueError(f"None of that file's games are on the Week {week} schedule: check the season and week")
+        rows = [r for r in parsed["rows"] if r["team"] in {t for g in games for t in g}]
+    except (KeyError, ValueError, TypeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    entry = await fd_store.save(season, week, str(body.get("label") or ("Main" if len(games) >= 8 else f"{len(games)} games")),
+                                games, rows, user_id)
+    slates.get_slate_players.cache_clear()
+    return {"slate_id": entry["slate_id"], "label": entry["label"], "players": len(rows), "games": len(games),
+            "persisted": entry["persisted"], "uploaded_at": entry["uploaded_at"]}
+
+
+@app.post("/api/fd/ownership")
+async def api_fd_ownership(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
+    """Ownership for an uploaded FanDuel slate (Pro): {season, week, slate_id, kind: "source" | "actual", contest, source, text}.
+    "source": a named source's projected roster ownership (before lock); it is graded against the slate's actual ownership
+    and weighted by that record the next time it is uploaded. "actual": the contest's ownership after lock (FanDuel's
+    contest download, or "Name, pct" lines): it grades every source on the slate. Text is a CSV with a header (Player and an
+    ownership / %Drafted column) or "Name, pct" lines."""
+    user_id = await _require_fd(request, authorization)
+    try:
+        season, week, slate_id = _fd_slate_id(body)
+        kind = str(body.get("kind") or "source")
+        if kind not in ("source", "actual"):
+            raise ValueError("kind must be source or actual")
+        contest = str(body.get("contest") or "gpp")
+        entries = ownership_store.parse_table(str(body.get("text") or ""))
+        if not entries:
+            raise ValueError("No ownership found: use a CSV with a Player column and an ownership or %Drafted column, or 'Name, pct' lines")
+        source = fd_sources.tag(str(body.get("source") or ""))
+        if kind == "source" and source == fd_sources.PREFIX.strip() + " ":
+            raise ValueError("Name the source")
+        players = await _resolver_players(season, week, slate_id)
+        result = ownership_store.add_observations(
+            season, week, slate_id, kind, contest, entries, players, platform="FanDuel",
+            source=source if kind == "source" else "fd_contest", user_id=user_id)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    result["matched"] = result["added"]
+    result["entries"] = len(entries)
+    if kind == "actual":
+        result = await _save_actual(result, season, week, slate_id, contest)
+    else:
+        batch_obs = [o for o in ownership_store.load(season, week, slate_id)["observations"] if o.get("batch") == result.get("batch")]
+        result["persisted"] = await asyncio.to_thread(ownership_persist.save_upload, season, week, slate_id, contest,
+                                                      result.get("batch", ""), result.get("timestamp", ""), None, batch_obs)
+    result["sources"] = fd_sources.report(season, week, slate_id)
+    return result
+
+
+@app.get("/api/fd/sources")
+async def api_fd_sources(request: Request, slate_id: str, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
+    """Every FanDuel ownership source's accuracy record (Pro), and the weights of those uploaded to this slate."""
+    await _require_feature(request, "fanduel")
+    if site.of_slate(slate_id) != site.FD:
+        raise HTTPException(status_code=400, detail="That isn't a FanDuel slate")
+    return fd_sources.report(season, week, slate_id)
 
 
 @app.post("/api/ownership/crowd")

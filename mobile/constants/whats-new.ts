@@ -10,6 +10,13 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.107',
+    title: "What's new",
+    items: [
+      "Pro: FanDuel slates. Upload a FanDuel contest's player list in Settings and switch the site to FD (the week chip at the top) to see that slate's projections, leverage, plays and lineups on FanDuel's salaries, $60,000 cap, four-per-team limit and scoring. Upload a source's projected ownership and the contest's actual ownership too: each source is graded on how far it missed, and the next time it's uploaded it's weighted by its record.",
+    ],
+  },
+  {
     version: '1.1.106',
     title: "What's new",
     items: [
