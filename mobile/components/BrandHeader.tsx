@@ -3,10 +3,13 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 
+import { ProSheet } from '@/components/ProLock';
 import SlatePill, { useSlateSummary } from '@/components/SlatePill';
 import WeekPicker from '@/components/WeekPicker';
 import icons from '@/constants/icons';
 import { useThemeColors } from '@/constants/theme';
+import { useAccountSync } from '@/lib/account-sync';
+import { useSite } from '@/lib/site-context';
 import { formatEt } from '@/lib/utils';
 import { useWeek } from '@/lib/week-context';
 
@@ -35,6 +38,9 @@ export default function BrandHeader({ title, term, slate = false, modelSlates, s
   const { offlineSince, refresh, season, week, current } = useWeek();
   const { current: slateNow } = useSlateSummary(slate || 'week', modelSlates);
   const [open, setOpen] = useState(false);
+  const [proOpen, setProOpen] = useState(false);
+  const { site, setSite } = useSite();
+  const { locked } = useAccountSync();
   const viewingCurrent = !current || (current.season === season && current.week === week);
   const weekText = season && week ? `${current && season !== current.season ? `${season} ` : ''}Wk ${week}` : null;
   const slateText = slate ? slateNow?.title : null;
@@ -55,6 +61,10 @@ export default function BrandHeader({ title, term, slate = false, modelSlates, s
               <View>
                 <Text className={`brand-chip-week ${viewingCurrent ? '' : 'text-accent-ink'}`} numberOfLines={1}>
                   {weekText}
+                  <Text className="brand-chip-site" accessibilityLabel={site === 'fd' ? 'FanDuel' : 'DraftKings'}>
+                    {'  '}
+                    {site === 'fd' ? 'FD' : 'DK'}
+                  </Text>
                 </Text>
                 {slateText ? (
                   <Text className="brand-chip-slate" numberOfLines={1}>
@@ -72,6 +82,22 @@ export default function BrandHeader({ title, term, slate = false, modelSlates, s
             <Text className="brand-panel-label">Week</Text>
             <View className="h-10 flex-row items-center">
               <WeekPicker />
+            </View>
+          </View>
+          <View className="brand-panel-row">
+            <Text className="brand-panel-label">Site</Text>
+            <View className="flex-row gap-2" accessibilityRole="radiogroup">
+              {(['dk', 'fd'] as const).map((s) => (
+                <Pressable
+                  key={s}
+                  className={`filter-chip ${site === s ? 'filter-chip-active' : ''}`}
+                  onPress={() => (s === 'fd' && locked('fanduel') ? setProOpen(true) : setSite(s))}
+                  accessibilityRole="radio"
+                  aria-checked={site === s}
+                  accessibilityLabel={s === 'fd' ? 'FanDuel (Pro)' : 'DraftKings'}>
+                  <Text className="filter-chip-text">{s === 'fd' ? `FanDuel${locked('fanduel') ? ' · Pro' : ''}` : 'DraftKings'}</Text>
+                </Pressable>
+              ))}
             </View>
           </View>
           {slate ? (
@@ -103,6 +129,7 @@ export default function BrandHeader({ title, term, slate = false, modelSlates, s
           {term ? <Text className="brand-term">{term}</Text> : null}
         </View>
       </View>
+      <ProSheet feature="fanduel" visible={proOpen} onClose={() => setProOpen(false)} />
       {/* Offline: the week's data is the copy saved on this device. */}
       {offlineSince ? (
         <Pressable className="offline-banner" onPress={refresh} accessibilityRole="button" accessibilityLabel="Offline. Try again">

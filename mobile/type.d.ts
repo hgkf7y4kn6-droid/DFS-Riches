@@ -702,6 +702,8 @@ interface DfsPlayer {
   ceiling: number | null;
   /** Points per $1k of salary. */
   value: number | null;
+  /** His projected line scored FanDuel's way over DraftKings' (app.fd_scoring); null without a stat line. */
+  fd_ratio?: number | null;
   /** Expected roster %, 0-100. */
   ownership: number | null;
   popularity?: string;
@@ -1240,7 +1242,7 @@ interface AccountData {
 }
 
 type Plan = 'free' | 'pro' | 'admin';
-type ProFeature = 'optimal' | 'ownership' | 'leverage' | 'multiple_lineups' | 'big_picture' | 'alerts' | 'props' | 'competition';
+type ProFeature = 'optimal' | 'ownership' | 'leverage' | 'multiple_lineups' | 'big_picture' | 'alerts' | 'props' | 'competition' | 'fanduel';
 
 // ------------------------------------------------------------- Weekly Pro Picks (/api/pro-picks, app.competition)
 type PickPosition = 'QB' | 'RB' | 'WR' | 'TE' | 'DST';

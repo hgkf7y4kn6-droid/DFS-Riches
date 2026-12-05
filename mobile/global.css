@@ -214,6 +214,9 @@
   .brand-chip-week {
     @apply text-sm font-sans-bold text-foreground;
   }
+  .brand-chip-site {
+    @apply text-xs font-sans-extrabold text-accent-ink;
+  }
   .brand-chip-slate {
     @apply text-xs font-sans-medium text-muted-foreground;
   }

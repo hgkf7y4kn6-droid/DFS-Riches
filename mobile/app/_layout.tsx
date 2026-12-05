@@ -27,6 +27,7 @@ import { ProPicksProvider } from '@/lib/pro-picks-context';
 import { LeverageProvider } from '@/lib/leverage-context';
 import { MatchupsProvider } from '@/lib/matchups-context';
 import { PoolTagsProvider } from '@/lib/pool-tags-context';
+import { SiteProvider } from '@/lib/site-context';
 import { SubmissionsProvider } from '@/lib/submissions-context';
 import { WeekProvider } from '@/lib/week-context';
 import { useColorScheme } from '@/lib/color-scheme';
@@ -68,6 +69,7 @@ export default function RootLayout() {
             <AnalyticsTracking />
             <PrefsProvider>
               <SubmissionsProvider>
+                <SiteProvider>
                 <WeekProvider>
                   <DfsModelProvider>
                     <LeverageProvider>
@@ -94,6 +96,7 @@ export default function RootLayout() {
                     </LeverageProvider>
                   </DfsModelProvider>
                 </WeekProvider>
+                </SiteProvider>
               </SubmissionsProvider>
             </PrefsProvider>
           </AccountSyncProvider>

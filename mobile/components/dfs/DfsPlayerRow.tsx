@@ -82,7 +82,7 @@ export default function DfsPlayerRow({
           <UsageTrendNote trend={p.usage_trend} open={trendOpen} />
         </View>
         <View className="items-end">
-          <Text className="dfs-salary">{formatCurrency(p.salary)}</Text>
+          <Text className="dfs-salary">{p.salary > 0 ? formatCurrency(p.salary) : '—'}</Text>
           <Text className="t-value" accessibilityLabel={`${METRIC_LABEL[metric]}: ${lead?.value || 'none'}`}>
             {lead?.value || '-'}
             <Text className="t-label"> {METRIC_LABEL[metric]}</Text>

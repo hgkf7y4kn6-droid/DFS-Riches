@@ -1,6 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { getDfsModel } from '@/lib/api';
+import { toFanDuel } from '@/lib/fd-model';
+import { useSite } from '@/lib/site-context';
 import { useWeek } from '@/lib/week-context';
 
 interface DfsModelContextValue {
@@ -28,7 +30,9 @@ export function DfsModelProvider({ children }: { children: ReactNode }) {
   const [refreshing, setRefreshing] = useState<Record<string, number>>({});
 
   const key = season && week ? `${season}:${week}:${slateId ?? 'default'}` : '';
-  const model = key ? models[key] ?? null : null;
+  const { site } = useSite();
+  const dkModel = key ? models[key] ?? null : null;
+  const model = useMemo(() => (dkModel && site === 'fd' ? toFanDuel(dkModel) : dkModel), [dkModel, site]);
   const error = key ? errors[key] ?? null : null;
   const loading = Boolean(key) && ((!model && !error) || Boolean(refreshing[key]));
 

@@ -10,6 +10,13 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.106',
+    title: "What's new",
+    items: [
+      "Pro: switch the app between DraftKings and FanDuel from the week chip at the top (a DK / FD tag sits next to the week). FanDuel mode re-scores every player's projection and ceiling with FanDuel's rules (half PPR, -2 per fumble lost). FanDuel salaries and ownership aren't connected yet, so salary and value show a dash.",
+    ],
+  },
+  {
     version: '1.1.61',
     title: "What's new",
     items: [
