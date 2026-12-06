@@ -25008,7 +25008,7 @@
         ]
       },
       "classic": {
-        "saved_at": "2026-12-06T20:03:35+00:00",
+        "saved_at": "2026-12-06T23:58:11+00:00",
         "draft_group_id": 157397,
         "lineups": [
           {
@@ -25023,9 +25023,9 @@
                 "opponent": "DAL",
                 "roster_slot": "",
                 "salary": 5700,
-                "proj_points": 21.58,
+                "proj_points": 21.59,
                 "ceiling": 29.8,
-                "sleeper_proj": 19.29,
+                "sleeper_proj": 19.34,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157255,
@@ -25096,7 +25096,8 @@
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157739,
-                "dk_fppg": 9.9
+                "dk_fppg": 9.9,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -25112,7 +25113,8 @@
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157835,
-                "dk_fppg": 1.9
+                "dk_fppg": 1.9,
+                "locked": true
               },
               {
                 "slot": "TE",
@@ -25139,9 +25141,9 @@
                 "opponent": "DAL",
                 "roster_slot": "",
                 "salary": 5700,
-                "proj_points": 18.25,
+                "proj_points": 18.19,
                 "ceiling": 30.0,
-                "sleeper_proj": 16.5,
+                "sleeper_proj": 16.44,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157383,
@@ -25165,7 +25167,7 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 154.85,
+            "proj_points": 154.8,
             "ceiling": 247.3
           },
           {
@@ -25214,9 +25216,9 @@
                 "opponent": "DAL",
                 "roster_slot": "",
                 "salary": 5700,
-                "proj_points": 18.25,
+                "proj_points": 18.19,
                 "ceiling": 30.0,
-                "sleeper_proj": 16.5,
+                "sleeper_proj": 16.44,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157383,
@@ -25304,7 +25306,8 @@
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157835,
-                "dk_fppg": 1.9
+                "dk_fppg": 1.9,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -25320,14 +25323,15 @@
                 "game_info": "MIA @ DEN",
                 "injury": "Healthy",
                 "dk_draftable_id": 45158541,
-                "dk_fppg": 7.5
+                "dk_fppg": 7.5,
+                "locked": true
               }
             ],
             "salary": 50000,
-            "proj_points": 148.95,
+            "proj_points": 148.89,
             "ceiling": 233.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 67.6
+            "ownership": 70.8
           }
         ]
       },
@@ -25960,7 +25964,7 @@
         ]
       },
       "showdown_sun_night": {
-        "saved_at": "2026-12-06T19:43:44+00:00",
+        "saved_at": "2026-12-06T23:58:29+00:00",
         "draft_group_id": 157415,
         "lineups": [
           {
@@ -25975,8 +25979,8 @@
                 "opponent": "PIT",
                 "roster_slot": "CPT",
                 "salary": 15600,
-                "proj_points": 20.72,
-                "ceiling": 34.3,
+                "proj_points": 19.83,
+                "ceiling": 32.8,
                 "sleeper_proj": 21.87,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
@@ -25991,9 +25995,9 @@
                 "opponent": "HOU",
                 "roster_slot": "FLEX",
                 "salary": 9200,
-                "proj_points": 12.72,
+                "proj_points": 12.73,
                 "ceiling": 21.4,
-                "sleeper_proj": 12.98,
+                "sleeper_proj": 12.99,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208468,
@@ -26007,9 +26011,9 @@
                 "opponent": "HOU",
                 "roster_slot": "FLEX",
                 "salary": 8600,
-                "proj_points": 11.83,
+                "proj_points": 11.84,
                 "ceiling": 20.9,
-                "sleeper_proj": 11.68,
+                "sleeper_proj": 11.67,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208469,
@@ -26065,8 +26069,8 @@
               }
             ],
             "salary": 49200,
-            "proj_points": 69.6,
-            "ceiling": 123.7
+            "proj_points": 68.73,
+            "ceiling": 122.2
           },
           {
             "metric": "ceiling",
@@ -26080,8 +26084,8 @@
                 "opponent": "PIT",
                 "roster_slot": "CPT",
                 "salary": 15600,
-                "proj_points": 20.72,
-                "ceiling": 34.3,
+                "proj_points": 19.83,
+                "ceiling": 32.8,
                 "sleeper_proj": 21.87,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
@@ -26096,9 +26100,9 @@
                 "opponent": "HOU",
                 "roster_slot": "FLEX",
                 "salary": 9200,
-                "proj_points": 12.72,
+                "proj_points": 12.73,
                 "ceiling": 21.4,
-                "sleeper_proj": 12.98,
+                "sleeper_proj": 12.99,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208468,
@@ -26112,9 +26116,9 @@
                 "opponent": "HOU",
                 "roster_slot": "FLEX",
                 "salary": 8600,
-                "proj_points": 11.83,
+                "proj_points": 11.84,
                 "ceiling": 20.9,
-                "sleeper_proj": 11.68,
+                "sleeper_proj": 11.67,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208469,
@@ -26145,7 +26149,7 @@
                 "roster_slot": "FLEX",
                 "salary": 5400,
                 "proj_points": 6.15,
-                "ceiling": 17.3,
+                "ceiling": 17.2,
                 "sleeper_proj": null,
                 "game_info": "HOU @ PIT",
                 "injury": "Healthy",
@@ -26170,13 +26174,13 @@
               }
             ],
             "salary": 49600,
-            "proj_points": 67.14,
-            "ceiling": 126.3
+            "proj_points": 66.27,
+            "ceiling": 124.7
           }
         ]
       },
       "showdown_mon_night": {
-        "saved_at": "2026-12-06T19:43:44+00:00",
+        "saved_at": "2026-12-06T23:58:29+00:00",
         "draft_group_id": 157416,
         "lineups": [
           {
@@ -26191,9 +26195,9 @@
                 "opponent": "DAL",
                 "roster_slot": "CPT",
                 "salary": 14100,
-                "proj_points": 32.37,
+                "proj_points": 32.38,
                 "ceiling": 44.7,
-                "sleeper_proj": 28.93,
+                "sleeper_proj": 29.01,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208630,
@@ -26207,9 +26211,9 @@
                 "opponent": "DAL",
                 "roster_slot": "FLEX",
                 "salary": 11600,
-                "proj_points": 26.57,
-                "ceiling": 40.4,
-                "sleeper_proj": 26.71,
+                "proj_points": 26.61,
+                "ceiling": 40.5,
+                "sleeper_proj": 26.73,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208572,
@@ -26225,7 +26229,7 @@
                 "salary": 9000,
                 "proj_points": 14.52,
                 "ceiling": 23.0,
-                "sleeper_proj": 14.23,
+                "sleeper_proj": 14.24,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208576,
@@ -26239,9 +26243,9 @@
                 "opponent": "DAL",
                 "roster_slot": "FLEX",
                 "salary": 7600,
-                "proj_points": 18.25,
+                "proj_points": 18.19,
                 "ceiling": 30.0,
-                "sleeper_proj": 16.5,
+                "sleeper_proj": 16.44,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208578,
@@ -26257,7 +26261,7 @@
                 "salary": 4400,
                 "proj_points": 9.68,
                 "ceiling": 16.7,
-                "sleeper_proj": 8.18,
+                "sleeper_proj": 8.19,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208589,
@@ -26281,8 +26285,8 @@
               }
             ],
             "salary": 49500,
-            "proj_points": 107.61,
-            "ceiling": 166.8
+            "proj_points": 107.6,
+            "ceiling": 166.9
           },
           {
             "metric": "ceiling",
@@ -26296,9 +26300,9 @@
                 "opponent": "DAL",
                 "roster_slot": "CPT",
                 "salary": 11400,
-                "proj_points": 27.37,
+                "proj_points": 27.28,
                 "ceiling": 45.0,
-                "sleeper_proj": 24.75,
+                "sleeper_proj": 24.66,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208633,
@@ -26312,9 +26316,9 @@
                 "opponent": "DAL",
                 "roster_slot": "FLEX",
                 "salary": 11600,
-                "proj_points": 26.57,
-                "ceiling": 40.4,
-                "sleeper_proj": 26.71,
+                "proj_points": 26.61,
+                "ceiling": 40.5,
+                "sleeper_proj": 26.73,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208572,
@@ -26330,7 +26334,7 @@
                 "salary": 10400,
                 "proj_points": 15.86,
                 "ceiling": 24.4,
-                "sleeper_proj": 16.68,
+                "sleeper_proj": 16.69,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208574,
@@ -26344,9 +26348,9 @@
                 "opponent": "DAL",
                 "roster_slot": "FLEX",
                 "salary": 9400,
-                "proj_points": 21.58,
+                "proj_points": 21.59,
                 "ceiling": 29.8,
-                "sleeper_proj": 19.29,
+                "sleeper_proj": 19.34,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208575,
@@ -26362,7 +26366,7 @@
                 "salary": 4400,
                 "proj_points": 9.68,
                 "ceiling": 16.7,
-                "sleeper_proj": 8.18,
+                "sleeper_proj": 8.19,
                 "game_info": "DAL @ SEA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45208589,
@@ -26386,8 +26390,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 107.28,
-            "ceiling": 168.3
+            "proj_points": 107.24,
+            "ceiling": 168.4
           }
         ]
       }
