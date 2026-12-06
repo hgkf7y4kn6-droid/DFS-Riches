@@ -85,7 +85,11 @@ def test_retired_pages_open_the_app_and_nothing_serves_without_a_web_build(clien
 def test_api_rejects_out_of_range_weeks(client, monkeypatch):
     async def master(authorization):
         return "user_master"
-    monkeypatch.setattr(main, "_require_master", master)
+
+    async def is_master(user_id):
+        return True
+    monkeypatch.setattr(main, "_user", master)
+    monkeypatch.setattr(main.accounts, "is_master", is_master)
     assert client.get("/api/week?season=2026&week=0").status_code == 422
     assert client.get("/api/breakdown?season=1800&week=3").status_code == 422
     assert client.post("/api/ownership/source", json={"season": 2026, "week": 3, "slate_id": "../etc",

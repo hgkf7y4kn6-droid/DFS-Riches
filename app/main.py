@@ -981,18 +981,35 @@ async def _upload_slate(season: int, week: int, slate_id: str, detect) -> tuple[
 
 
 @app.post("/api/ownership/source")
-async def api_ownership_source(body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
-    """Ownership projections pasted from a named source: {season, week, slate_id, contest, source, text}."""
-    await _require_master(authorization)
+async def api_ownership_source(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
+    """Expected ownership from a named source, before lock: {season, week, slate_id, contest, source, text}. Masters, and
+    Hall of Fame members (whose source is stored as "Member · name"). Text is a CSV with a Player and an ownership column, or
+    "Name, pct" lines. Once the slate's actual ownership is uploaded the source is graded, and weighted by that record."""
+    user_id = await _user(authorization)
+    master = await accounts.is_master(user_id)
+    if not master:
+        await _require_feature(request, "uploads")
     try:
         season, week, slate_id = _slate_args(body)
         source = str(body.get("source") or "").strip()
         if not source:
             raise HTTPException(status_code=400, detail="Name the source")
+        if site.of_slate(slate_id) == site.FD:
+            raise ValueError("Use the FanDuel upload for a FanDuel slate")
         players = await _resolver_players(season, week, slate_id)
-        entries = ownership_store.parse_lines(str(body.get("text") or "")[:60000])
-        return ownership_store.add_observations(season, week, slate_id, "source", str(body.get("contest") or "gpp"),
-                                                entries, players, source=source)
+        entries = ownership_store.parse_table(str(body.get("text") or "")[:300_000])
+        if not entries:
+            raise ValueError("No ownership found: use a CSV with a Player and an ownership column, or 'Name, pct' lines")
+        result = ownership_store.add_observations(season, week, slate_id, "source", str(body.get("contest") or "gpp"),
+                                                  entries, players, source=source if master else fd_sources.member_tag(source),
+                                                  user_id=user_id)
+        result["entries"] = len(entries)
+        batch_obs = [o for o in ownership_store.load(season, week, slate_id)["observations"] if o.get("batch") == result.get("batch")]
+        result["persisted"] = await asyncio.to_thread(ownership_persist.save_upload, season, week, slate_id,
+                                                      str(body.get("contest") or "gpp"), result.get("batch", ""),
+                                                      result.get("timestamp", ""), None, batch_obs)
+        result["sources"] = fd_sources.report(season, week, slate_id)
+        return result
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -1082,6 +1099,15 @@ async def api_fd_ownership(request: Request, body: dict = Body(...), authorizati
                                                       result.get("batch", ""), result.get("timestamp", ""), None, batch_obs)
     result["sources"] = fd_sources.report(season, week, slate_id)
     return result
+
+
+@app.get("/api/ownership/sources")
+async def api_ownership_sources(request: Request, slate_id: str, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
+    """Every ownership source's accuracy record on this slate's site (Hall of Fame), and the weights of those uploaded to it."""
+    await _require_feature(request, "uploads")
+    if not re.fullmatch(r"[a-z0-9_]{1,40}", slate_id):
+        raise HTTPException(status_code=400, detail="Invalid slate_id")
+    return fd_sources.report(season, week, slate_id)
 
 
 @app.get("/api/fd/sources")

@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AccountCard from '@/components/AccountCard';
 import MatchupModeToggle from '@/components/MatchupModeToggle';
 import FanDuelCard from '@/components/FanDuelCard';
-import OwnershipUploadCard from '@/components/OwnershipUploadCard';
+import OwnershipCard from '@/components/OwnershipCard';
 import NewsOverrideCard from '@/components/NewsOverrideCard';
 import PrefsEditor from '@/components/PrefsEditor';
 import BackLink from '@/components/BackLink';
@@ -129,7 +129,7 @@ export default function SettingsScreen() {
         <Text className="settings-group-title">Uploads and news</Text>
         <NewsOverrideCard />
         <FanDuelCard />
-        <OwnershipUploadCard />
+        <OwnershipCard />
 
         <Text className="settings-group-title">Your game</Text>
         <PrefsEditor />

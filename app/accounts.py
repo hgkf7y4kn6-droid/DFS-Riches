@@ -214,13 +214,13 @@ RANK = {plan: i for i, plan in enumerate(PLANS)}
 PLAN_LABEL = {"free": "Free", "pro": "Pro", "hof": "Hall of Fame", "admin": "Admin"}
 # The plan a feature needs when it's locked. Pro features are everything not listed; these came after Pro was set and are
 # Hall of Fame only: uploading FanDuel slates and ownership, and entering player news.
-FEATURE_TIER = {"fanduel": "hof", "news": "hof"}
+FEATURE_TIER = {"fanduel": "hof", "news": "hof", "uploads": "hof"}
 # Pro features. Free: projections, slates, the builder, one saved lineup.
-PRO_FEATURES = ("optimal", "ownership", "leverage", "multiple_lineups", "big_picture", "alerts", "props", "fanduel", "news")
+PRO_FEATURES = ("optimal", "ownership", "leverage", "multiple_lineups", "big_picture", "alerts", "props", "fanduel", "news", "uploads")
 # Locked for free accounts now: the projected optimal lineups (and "Build for me", which makes them), and
 # player props (prop medians and ladder chances, app.prop_pricer), and the FanDuel view (app.fd_scoring), and
-# entering player news (app.news_overrides).
-DEFAULT_GATED = ("optimal", "props", "fanduel", "news")
+# entering player news (app.news_overrides), and uploading expected ownership (app.ownership_store).
+DEFAULT_GATED = ("optimal", "props", "fanduel", "news", "uploads")
 
 
 def gated_features() -> tuple[str, ...]:

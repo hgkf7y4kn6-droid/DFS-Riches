@@ -9,6 +9,7 @@ import ListHeading from '@/components/ListHeading';
 import OwnershipList from '@/components/plays/OwnershipList';
 import OwnershipModelNote from '@/components/plays/OwnershipModelNote';
 import ActualOwnershipCard from '@/components/plays/ActualOwnershipCard';
+import OwnershipUploadLink from '@/components/OwnershipUploadLink';
 import LeverageCard from '@/components/plays/LeverageCard';
 import PlayRankingCard from '@/components/plays/PlayRankingCard';
 import ProLock from '@/components/ProLock';
@@ -159,6 +160,7 @@ export default function PlaysScreen({ contest }: { contest: PlayContest }) {
             <ListHeading title={copy.ownTitle} subtitle={copy.ownSubtitle} />
             <ProLock feature="ownership" minHeight={240}>
               <OwnershipModelNote models={ready.ownership_models} players={ready.players} field={contest === 'cash' ? 'cash' : 'large_gpp'} />
+              <OwnershipUploadLink />
               <ActualOwnershipCard plays={ready} />
               <OwnershipList players={ready.players} columns={columns} pool={pool} />
             </ProLock>

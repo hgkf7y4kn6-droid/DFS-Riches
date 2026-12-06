@@ -71,9 +71,15 @@ def test_shared_ownership_uploads_need_a_master_account(client, monkeypatch):
         return False
     monkeypatch.setattr(accounts, "verify", verify)
     monkeypatch.setattr(accounts, "is_master", not_master)
-    for ep in ("source", "crowd", "actual"):
+    for ep in ("crowd", "actual"):
         r = client.post(f"/api/ownership/{ep}", json=body, headers={**ip, "authorization": "Bearer t"})
         assert r.status_code == 403
+    # expected ownership is also open to Hall of Fame members: a plain account is turned away by its plan, not its role
+    async def locked(request, feature):
+        assert feature == "uploads"
+        raise main.HTTPException(status_code=402, detail="Hall of Fame")
+    monkeypatch.setattr(main, "_require_feature", locked)
+    assert client.post("/api/ownership/source", json=body, headers={**ip, "authorization": "Bearer t"}).status_code == 402
 
 
 def test_proxy_headers_can_be_distrusted(monkeypatch):

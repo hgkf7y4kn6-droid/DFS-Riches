@@ -151,6 +151,16 @@ export function postFdOwnership(body: { season: number; week: number; slate_id: 
   return postJson<FdOwnershipUpload>('/api/fd/ownership', body);
 }
 
+/** Expected ownership from a named source for a DraftKings slate, before lock (Hall of Fame members and masters). */
+export function postOwnershipSource(body: { season: number; week: number; slate_id: string; contest: string; source: string; text: string }) {
+  return postJson<FdOwnershipUpload>('/api/ownership/source', body);
+}
+
+/** Every ownership source's accuracy record on a slate's site, and its weight on that slate (Hall of Fame). */
+export function getOwnershipSources(season: number, week: number, slateId: string) {
+  return getJson<FdSources>(`/api/ownership/sources?${q(season, week)}&slate_id=${encodeURIComponent(slateId)}`);
+}
+
 /** Every FanDuel ownership source's accuracy record, and its weight on this slate (Hall of Fame). */
 export function getFdSources(season: number, week: number, slateId: string) {
   return getJson<FdSources>(`/api/fd/sources?${q(season, week)}&slate_id=${encodeURIComponent(slateId)}`);

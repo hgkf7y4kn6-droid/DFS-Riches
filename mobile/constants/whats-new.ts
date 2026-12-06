@@ -10,6 +10,13 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.110',
+    title: "What's new",
+    items: [
+      "Hall of Fame: Settings now has one Ownership uploads card, in the order it happens. Before lock, add a source's expected ownership percentages for a DraftKings or FanDuel slate; after lock, add the contest's actual ownership. Each source is graded on how far it missed and weighted by that record the next time you upload it. The Cash and Tournament ownership lists link straight to it.",
+    ],
+  },
+  {
     version: '1.1.109',
     title: "What's new",
     items: [

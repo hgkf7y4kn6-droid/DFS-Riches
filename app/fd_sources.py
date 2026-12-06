@@ -10,9 +10,11 @@ never mixes with the same site's DraftKings numbers, and FanDuel slates feed no 
 from __future__ import annotations
 
 from app import ownership_model as om
+from app import site
 from app import ownership_store as store
 
 PREFIX = "FD · "
+MEMBER = "Member · "          # a DraftKings source uploaded by a Hall of Fame member (masters' sources carry their own names)
 MIN_GRADED = 20
 GRADES = ((0.02, "A"), (0.03, "B"), (0.045, "C"))          # mean error, as a share of the field
 
@@ -20,6 +22,12 @@ GRADES = ((0.02, "A"), (0.03, "B"), (0.045, "C"))          # mean error, as a sh
 def tag(source: str) -> str:
     s = (source or "").strip()
     return s if s.startswith(PREFIX) else PREFIX + s
+
+
+def member_tag(source: str) -> str:
+    """A member's DraftKings source name: marked, so nobody can borrow the record of a master's source by reusing its name."""
+    s = (source or "").strip()
+    return s if s.startswith(MEMBER) else MEMBER + s
 
 
 def grade(stats: dict | None) -> dict:
@@ -33,13 +41,15 @@ def grade(stats: dict | None) -> dict:
 
 
 def report(season: int, week: int, slate_id: str) -> dict:
-    """Every FanDuel source's record, and for those uploaded to this slate their share of the weighted index."""
+    """Every source's record on this slate's site, and for those uploaded to this slate their share of the weighted index."""
+    fd = site.of_slate(slate_id) == site.FD
+    mine = (lambda name: name.startswith(PREFIX)) if fd else (lambda name: not name.startswith(PREFIX))
     learning = store.load_learning()
-    records = {name: grade(st) for name, st in (learning.get("sources") or {}).items() if name.startswith(PREFIX)}
+    records = {name: grade(st) for name, st in (learning.get("sources") or {}).items() if mine(name)}
     data = store.load(season, week, slate_id)
     last: dict[str, dict] = {}
     for o in data["observations"]:
-        if o["kind"] == "source" and (o.get("source") or "").startswith(PREFIX):
+        if o["kind"] == "source" and o.get("source") and mine(o["source"]):
             cur = last.setdefault(o["source"], {"players": set(), "contests": set(), "timestamp": o["timestamp"]})
             cur["players"].add(o["key"])
             cur["contests"].add(o["contest"])
@@ -55,9 +65,9 @@ def report(season: int, week: int, slate_id: str) -> dict:
     for name in sorted(set(records) | set(last), key=lambda n: (-(records.get(n) or {}).get("n", 0), n)):
         rec = records.get(name) or grade(None)
         up = last.get(name)
-        out.append({"source": name[len(PREFIX):], **rec,
+        out.append({"source": name[len(PREFIX):] if fd else name, **rec,
                     "on_slate": {"players": len(up["players"]), "contests": sorted(up["contests"]), "uploaded_at": up["timestamp"],
                                  "weight": round(weights[name] / total, 3)} if up else None})
     return {"season": season, "week": week, "slate_id": slate_id, "sources": out, "min_graded": MIN_GRADED,
             "actual_uploaded": bool(actual), "actual_players": len({o["key"] for o in actual}),
-            "slates_graded": learning.get("fd_slates_with_actuals", 0)}
+            "slates_graded": learning.get("fd_slates_with_actuals" if fd else "slates_with_actuals", 0)}

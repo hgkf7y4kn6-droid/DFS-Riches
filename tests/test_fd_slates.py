@@ -212,3 +212,28 @@ def test_ownership_upload_matches_players_and_reports_source_grades(api):
     # a DraftKings slate isn't accepted here, and a source needs a name
     assert api.post("/api/fd/ownership", json={"season": 2026, "week": 13, "slate_id": "classic_sunday", "text": text}).status_code == 400
     assert api.post("/api/fd/ownership", json={"season": 2026, "week": 13, "slate_id": "fd_main", "text": text}).status_code == 400
+
+
+def test_a_hall_of_fame_member_uploads_expected_draftkings_ownership_under_a_member_name(api, monkeypatch):
+    async def member(authorization):
+        return "user_member"
+
+    async def not_master(user_id):
+        return False
+
+    async def feature(request, name):
+        assert name == "uploads"
+    monkeypatch.setattr(main, "_user", member)
+    monkeypatch.setattr(main.accounts, "is_master", not_master)
+    monkeypatch.setattr(main, "_require_feature", feature)
+    players = _players()
+    text = "Player,Own%\n" + "\n".join(f"{p['name']},{5 + i}" for i, p in enumerate(players))
+    body = {"season": 2026, "week": 13, "slate_id": "classic_sunday", "source": "Labs", "text": text}
+    r = api.post("/api/ownership/source", json=body)
+    assert r.status_code == 200 and r.json()["added"] == 40
+    assert [s["source"] for s in r.json()["sources"]["sources"]] == ["Member · Labs"]
+    assert {o["source"] for o in ownership_store.load(2026, 13, "classic_sunday")["observations"]} == {"Member · Labs"}
+    # a FanDuel slate goes through the FanDuel upload instead
+    assert api.post("/api/ownership/source", json={**body, "slate_id": "fd_main"}).status_code == 400
+    sources = api.get("/api/ownership/sources", params={"season": 2026, "week": 13, "slate_id": "classic_sunday"}).json()
+    assert sources["sources"][0]["source"] == "Member · Labs" and sources["sources"][0]["on_slate"]["players"] == 40

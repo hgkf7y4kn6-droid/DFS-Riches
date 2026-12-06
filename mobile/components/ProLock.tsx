@@ -15,10 +15,11 @@ const FEATURE_LABEL: Record<ProFeature, string> = {
   competition: 'Weekly Pro Picks',
   fanduel: 'The FanDuel view',
   news: 'Player news',
+  uploads: 'Ownership uploads',
 };
 
 /** The features only Hall of Fame members have (server: app.accounts.FEATURE_TIER). */
-const HOF_FEATURES = new Set<ProFeature>(['fanduel', 'news']);
+const HOF_FEATURES = new Set<ProFeature>(['fanduel', 'news', 'uploads']);
 
 /**
  * The sheet behind "Unlock": what the tier adds. A Pro feature opens the Pro sheet; a Hall of Fame feature the Hall of Fame
@@ -36,7 +37,7 @@ export function ProSheet({ feature, visible, onClose }: { feature: ProFeature; v
             <>
               <Text className="intro-text">Hall of Fame is the top tier. Everything in Pro, plus:</Text>
               <Text className="intro-text">• A FanDuel view: upload a FanDuel slate and get its projections, leverage, plays and lineups on FanDuel&apos;s rules</Text>
-              <Text className="intro-text">• Ownership imports: upload sources&apos; projected ownership and contests&apos; actual ownership; each source is graded and weighted</Text>
+              <Text className="intro-text">• Ownership uploads: add a source&apos;s expected ownership before lock and a contest&apos;s actual ownership after; each source is graded and weighted the next time you upload it</Text>
               <Text className="intro-text">• Player news: enter a coach&apos;s ruling and every projection updates</Text>
               <Text className="intro-text mt-2">Pro includes:</Text>
             </>
