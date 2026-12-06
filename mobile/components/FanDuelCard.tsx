@@ -28,7 +28,7 @@ async function readFile(types: string[]): Promise<{ name: string; text: string }
 }
 
 /**
- * Pro: FanDuel's data comes from uploads. Upload a contest's player list (FanDuel's "Download players list") and the slate
+ * Hall of Fame: FanDuel's data comes from uploads. Upload a contest's player list (FanDuel's "Download players list") and the slate
  * appears under the FD site with FanDuel salaries, scoring, leverage, plays and lineups. Upload a source's projected roster
  * ownership before lock and the contest's actual ownership after: each source is graded on how far it missed, and the next
  * time it's uploaded it's weighted by that record (app.fd_sources).
@@ -106,7 +106,7 @@ export default function FanDuelCard() {
 
   return (
     <View className="account-card">
-      <Text className="account-title">FanDuel (Pro)</Text>
+      <Text className="account-title">FanDuel (Hall of Fame)</Text>
       <Text className="account-text">
         FanDuel has no public salary feed, so its slates come from uploads. In a FanDuel contest, choose &quot;Download players list&quot; and upload the
         file here: switch the site to FD (the week chip at the top) to see that slate&apos;s projections, leverage, plays and lineups on FanDuel&apos;s

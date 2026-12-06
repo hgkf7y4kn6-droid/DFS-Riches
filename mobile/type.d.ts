@@ -1234,14 +1234,16 @@ interface AccountData {
   /** Where the data lives: Neon Postgres, Clerk metadata, or not configured on the server. */
   storage: 'neon' | 'clerk' | 'none';
   data: Partial<Record<SyncKey, SyncedDoc>>;
-  /** free / pro / admin (masters); app.accounts.plan. */
+  /** free / pro / hof (Hall of Fame) / admin (masters); app.accounts.plan. */
   plan?: Plan;
   /** Pro features are locked for free accounts (billing is on). */
   pro_gating?: boolean;
   pro_features?: ProFeature[];
+  /** The plan each locked feature needs (default pro): fanduel and news are Hall of Fame. */
+  feature_tiers?: Partial<Record<ProFeature, Plan>>;
 }
 
-type Plan = 'free' | 'pro' | 'admin';
+type Plan = 'free' | 'pro' | 'hof' | 'admin';
 type ProFeature = 'optimal' | 'ownership' | 'leverage' | 'multiple_lineups' | 'big_picture' | 'alerts' | 'props' | 'competition' | 'fanduel' | 'news';
 
 // ------------------------------------------------------------- Weekly Pro Picks (/api/pro-picks, app.competition)

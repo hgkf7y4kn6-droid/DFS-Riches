@@ -30,7 +30,7 @@ import { usePoolTags } from '@/lib/pool-tags-context';
 import { useWeek } from '@/lib/week-context';
 import { useColorScheme } from '@/lib/color-scheme';
 
-const PLAN_LABEL: Record<Plan, string> = { free: 'Free', pro: 'Pro', admin: 'Admin' };
+const PLAN_LABEL: Record<Plan, string> = { free: 'Free', pro: 'Pro', hof: 'Hall of Fame', admin: 'Admin' };
 
 /** The National Council on Problem Gambling's help line and site (1-800-GAMBLER). */
 const HELP_URL = 'https://www.ncpgambling.org/help-treatment/';
@@ -120,8 +120,8 @@ export default function SettingsScreen() {
         <View className="settings-group mt-2">
           <Row
             label="Plan"
-            value={`${PLAN_LABEL[plan]}${plan === 'free' ? ' · see what Pro adds ›' : ''}`}
-            onPress={plan === 'free' ? () => setProOpen(true) : undefined}
+            value={`${PLAN_LABEL[plan]}${plan === 'free' ? ' · see what Pro adds ›' : plan === 'pro' ? ' · see what Hall of Fame adds ›' : ''}`}
+            onPress={plan === 'free' || plan === 'pro' ? () => setProOpen(true) : undefined}
           />
           <Row label="Appearance" value={`${scheme === 'dark' ? 'Dark' : 'Light'} (follows your device)`} last />
         </View>
@@ -227,7 +227,7 @@ export default function SettingsScreen() {
         </View>
       </ScrollView>
       <FeedbackSheet visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
-      <ProSheet feature="ownership" visible={proOpen} onClose={() => setProOpen(false)} />
+      <ProSheet feature={plan === 'pro' ? 'fanduel' : 'ownership'} visible={proOpen} onClose={() => setProOpen(false)} />
     </SafeAreaView>
   );
 }

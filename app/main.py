@@ -102,6 +102,10 @@ async def _founding_pro() -> None:
             log.info("founding Pro: %s", await accounts.grant_founding_pro())
         except Exception as exc:
             log.warning("founding Pro grant failed: %s", exc)
+        try:
+            log.info("Hall of Fame: %s", await accounts.grant_hall_of_fame())
+        except Exception as exc:
+            log.warning("Hall of Fame grant failed: %s", exc)
     asyncio.ensure_future(run())
 
 
@@ -623,7 +627,8 @@ async def _entitled(request: Request, feature: str) -> bool:
 async def _require_feature(request: Request, feature: str) -> None:
     """A Pro feature: with PRO_GATING on, free accounts get a 402."""
     if not await _entitled(request, feature):
-        raise HTTPException(status_code=402, detail="This is a Riches Analytics Pro feature.")
+        tier = accounts.PLAN_LABEL[accounts.required_plan(feature)]
+        raise HTTPException(status_code=402, detail=f"This is a Riches Analytics {tier} feature.")
 
 
 async def _require_master(authorization: str | None) -> str:
@@ -651,7 +656,7 @@ async def _picks_caller(authorization: str | None) -> tuple[str, bool]:
     """(user id, whether the account is Pro or admin). The competition is for Pro accounts whatever PRO_GATING says."""
     user_id = await _user(authorization)
     claims = await accounts.verify_claims(authorization)
-    return user_id, await accounts.plan(user_id, claims) in ("pro", "admin")
+    return user_id, await accounts.plan(user_id, claims) in ("pro", "hof", "admin")
 
 
 def _pick_player(p) -> dict:
@@ -994,7 +999,7 @@ async def api_ownership_source(body: dict = Body(...), authorization: Annotated[
 
 # ------------------------------------------------------------- FanDuel (Pro): uploaded slates and ownership
 async def _require_fd(request: Request, authorization: str | None) -> str:
-    """A signed-in account with the FanDuel (Pro) feature: the one who uploads."""
+    """A signed-in account with the FanDuel feature (Hall of Fame): the one who uploads."""
     user_id = await _user(authorization)
     await _require_feature(request, "fanduel")
     return user_id
@@ -1009,7 +1014,7 @@ def _fd_slate_id(body: dict) -> tuple[int, int, str]:
 
 @app.get("/api/fd/slates")
 async def api_fd_slates(request: Request, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
-    """The week's uploaded FanDuel slates (Pro): label, players and when each was uploaded."""
+    """The week's uploaded FanDuel slates (Hall of Fame): label, players and when each was uploaded."""
     await _require_feature(request, "fanduel")
     return {"season": season, "week": week, "slates": [
         {"slate_id": s["slate_id"], "label": s["label"], "uploaded_at": s["uploaded_at"], "players": len(s["rows"]),
@@ -1018,7 +1023,7 @@ async def api_fd_slates(request: Request, season: Season = DEFAULT_SEASON, week:
 
 @app.post("/api/fd/slates")
 async def api_fd_slate_upload(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
-    """Upload FanDuel's player list for a slate (Pro): {season, week, label, text}. The CSV is FanDuel's "Download players
+    """Upload FanDuel's player list for a slate (Hall of Fame): {season, week, label, text}. The CSV is FanDuel's "Download players
     list" from a contest. Uploading the same label again replaces that slate's salaries and injury tags."""
     user_id = await _require_fd(request, authorization)
     try:
@@ -1043,7 +1048,7 @@ async def api_fd_slate_upload(request: Request, body: dict = Body(...), authoriz
 
 @app.post("/api/fd/ownership")
 async def api_fd_ownership(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
-    """Ownership for an uploaded FanDuel slate (Pro): {season, week, slate_id, kind: "source" | "actual", contest, source, text}.
+    """Ownership for an uploaded FanDuel slate (Hall of Fame): {season, week, slate_id, kind: "source" | "actual", contest, source, text}.
     "source": a named source's projected roster ownership (before lock); it is graded against the slate's actual ownership
     and weighted by that record the next time it is uploaded. "actual": the contest's ownership after lock (FanDuel's
     contest download, or "Name, pct" lines): it grades every source on the slate. Text is a CSV with a header (Player and an
@@ -1081,7 +1086,7 @@ async def api_fd_ownership(request: Request, body: dict = Body(...), authorizati
 
 @app.get("/api/fd/sources")
 async def api_fd_sources(request: Request, slate_id: str, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
-    """Every FanDuel ownership source's accuracy record (Pro), and the weights of those uploaded to this slate."""
+    """Every FanDuel ownership source's accuracy record (Hall of Fame), and the weights of those uploaded to this slate."""
     await _require_feature(request, "fanduel")
     if site.of_slate(slate_id) != site.FD:
         raise HTTPException(status_code=400, detail="That isn't a FanDuel slate")
@@ -1341,7 +1346,7 @@ async def _big_picture_lookahead(report: dict | None) -> dict | None:
     return {"season": season, "week": week, "games": bp_writer.lookahead(odds_module.summarize(history))}
 
 
-NEWS_PER_USER_WEEK = 25       # entries one Pro account can add to a week (masters are not limited)
+NEWS_PER_USER_WEEK = 25       # entries one Hall of Fame account can add to a week (masters are not limited)
 
 
 @app.get("/api/news-overrides")
@@ -1367,7 +1372,7 @@ def _news_changed() -> None:
 
 @app.post("/api/news-overrides")
 async def api_news_override_add(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
-    """Pro accounts (and masters): {season, week, name, team (optional when the name is on one team's DraftKings roster),
+    """Hall of Fame accounts (and masters): {season, week, name, team (optional when the name is on one team's DraftKings roster),
     status (OUT | D | Q | PLAYING), note}. The name is matched to the week's DraftKings players; a player who isn't on one
     (a lineman, a defender) needs his team and counts only toward the game model's starters out. It applies to everyone's
     projections right away; its author or a master can remove it."""

@@ -208,7 +208,13 @@ async def is_master(user_id: str) -> bool:
 
 
 # ------------------------------------------------------------------ plans
-PLANS = ("free", "pro", "admin")
+# Tiers, lowest first: Pro, then Hall of Fame (everything in Pro plus the features below), then Admin (masters).
+PLANS = ("free", "pro", "hof", "admin")
+RANK = {plan: i for i, plan in enumerate(PLANS)}
+PLAN_LABEL = {"free": "Free", "pro": "Pro", "hof": "Hall of Fame", "admin": "Admin"}
+# The plan a feature needs when it's locked. Pro features are everything not listed; these came after Pro was set and are
+# Hall of Fame only: uploading FanDuel slates and ownership, and entering player news.
+FEATURE_TIER = {"fanduel": "hof", "news": "hof"}
 # Pro features. Free: projections, slates, the builder, one saved lineup.
 PRO_FEATURES = ("optimal", "ownership", "leverage", "multiple_lineups", "big_picture", "alerts", "props", "fanduel", "news")
 # Locked for free accounts now: the projected optimal lineups (and "Build for me", which makes them), and
@@ -249,11 +255,15 @@ async def plan(user_id: str, claims: dict | None = None) -> str:
     except Exception:
         return "free"
     value = (user.get("public_metadata") or {}).get("plan")
-    return value if value in ("free", "pro") else "free"
+    return value if value in ("free", "pro", "hof") else "free"
+
+
+def required_plan(feature: str) -> str:
+    return FEATURE_TIER.get(feature, "pro")
 
 
 def entitled(plan_name: str, feature: str) -> bool:
-    return feature not in gated_features() or plan_name in ("pro", "admin")
+    return feature not in gated_features() or RANK.get(plan_name, 0) >= RANK[required_plan(feature)]
 
 
 # Accounts created before this get Pro (the founding accounts); masters stay Admin either way.
@@ -277,13 +287,44 @@ async def grant_founding_pro() -> dict:
     for u in users:
         if (u.get("created_at") or 0) >= cutoff_ms:
             continue
-        if (u.get("public_metadata") or {}).get("plan") in ("pro", "free"):
+        if (u.get("public_metadata") or {}).get("plan") in ("pro", "free", "hof"):
             already += 1
             continue
         await _clerk("PATCH", f"/users/{u['id']}/metadata", {"public_metadata": {"plan": "pro"}})
         _USERS.pop(u["id"], None)
         granted.append(u["id"])
     return {"granted": len(granted), "already_had_a_plan": already, "accounts_checked": len(users)}
+
+
+# Every account that exists when Hall of Fame launches is a Hall of Fame member; later sign-ups start Free (or Pro).
+HALL_OF_FAME_BEFORE = os.environ.get("HALL_OF_FAME_BEFORE", "2026-12-07T00:00:00+00:00")
+
+
+async def grant_hall_of_fame() -> dict:
+    """Sets public_metadata.plan = "hof" on every Clerk account created before HALL_OF_FAME_BEFORE, once each: the account
+    is marked (hof_granted) so a plan someone later sets by hand is never overwritten at the next start. Masters stay
+    Admin whatever their plan says."""
+    if not _secret():
+        return {"skipped": "no CLERK_SECRET_KEY"}
+    cutoff_ms = datetime.fromisoformat(HALL_OF_FAME_BEFORE).timestamp() * 1000
+    users: list[dict] = []
+    while True:
+        page = await _clerk("GET", f"/users?limit=100&offset={len(users)}&order_by=created_at") or []
+        users += page
+        if len(page) < 100:
+            break
+    granted, already = 0, 0
+    for u in users:
+        meta = u.get("public_metadata") or {}
+        if (u.get("created_at") or 0) >= cutoff_ms:
+            continue
+        if meta.get("hof_granted"):
+            already += 1
+            continue
+        await _clerk("PATCH", f"/users/{u['id']}/metadata", {"public_metadata": {"plan": "hof", "hof_granted": True}})
+        _USERS.pop(u["id"], None)
+        granted += 1
+    return {"granted": granted, "already_granted": already, "accounts_checked": len(users)}
 
 
 # ----------------------------------------------------------- retention
@@ -401,7 +442,8 @@ async def load(user_id: str, claims: dict | None = None) -> dict:
     mode = storage_mode()
     docs = await _db_load(user_id) if mode == "neon" else await _meta_load(user_id) if mode == "clerk" else {}
     return {"user_id": user_id, "master": master, "storage": mode, "data": docs,
-            "plan": await plan(user_id, claims), "pro_gating": pro_gating(), "pro_features": list(gated_features())}
+            "plan": await plan(user_id, claims), "pro_gating": pro_gating(), "pro_features": list(gated_features()),
+            "feature_tiers": {f: required_plan(f) for f in gated_features()}}
 
 
 async def delete_account(user_id: str) -> dict:

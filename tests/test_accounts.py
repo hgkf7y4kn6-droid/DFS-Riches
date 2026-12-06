@@ -238,3 +238,61 @@ def test_founding_grant_reads_every_page_of_accounts(monkeypatch):
         return {}
     monkeypatch.setattr(accounts, "_clerk", clerk)
     assert asyncio.run(accounts.grant_founding_pro()) == {"granted": 130, "already_had_a_plan": 0, "accounts_checked": 130}
+
+
+def test_hall_of_fame_sits_above_pro(monkeypatch):
+    monkeypatch.delenv("PRO_GATING", raising=False)
+    # Pro keeps what it had; the newer features (FanDuel slates, player news) are Hall of Fame's
+    for feature in ("optimal", "props"):
+        assert accounts.entitled("pro", feature) and accounts.entitled("hof", feature) and not accounts.entitled("free", feature)
+    for feature in ("fanduel", "news"):
+        assert not accounts.entitled("free", feature) and not accounts.entitled("pro", feature)
+        assert accounts.entitled("hof", feature) and accounts.entitled("admin", feature)
+    monkeypatch.setenv("PRO_GATING", "1")
+    assert accounts.entitled("pro", "ownership") and not accounts.entitled("pro", "fanduel")
+    assert accounts.required_plan("leverage") == "pro" and accounts.required_plan("news") == "hof"
+
+    async def master(user_id):
+        return False
+
+    async def user(user_id):
+        return {"public_metadata": {"plan": "hof"}}
+    monkeypatch.setattr(accounts, "is_master", master)
+    monkeypatch.setattr(accounts, "clerk_user", user)
+    assert asyncio.run(accounts.plan("x", {"plan": "hof"})) == "hof" and asyncio.run(accounts.plan("y")) == "hof"
+
+
+def test_every_current_account_becomes_hall_of_fame_once(monkeypatch):
+    monkeypatch.setenv("CLERK_SECRET_KEY", "sk_test")
+    monkeypatch.setattr(accounts, "HALL_OF_FAME_BEFORE", "2026-12-07T00:00:00+00:00")
+    before, after = 1761000000000, 1861000000000
+    users = [{"id": "u_free", "created_at": before, "public_metadata": {"plan": "free"}},
+             {"id": "u_pro", "created_at": before, "public_metadata": {"plan": "pro"}},
+             {"id": "u_none", "created_at": before, "public_metadata": {}},
+             {"id": "u_master", "created_at": before, "public_metadata": {"role": "master"}},
+             {"id": "u_done", "created_at": before, "public_metadata": {"plan": "pro", "hof_granted": True}},   # downgraded by hand later
+             {"id": "u_new", "created_at": after, "public_metadata": {}}]
+    calls = []
+
+    async def clerk(method, path, body=None):
+        calls.append((method, path, body))
+        return users if method == "GET" else {}
+    monkeypatch.setattr(accounts, "_clerk", clerk)
+    out = asyncio.run(accounts.grant_hall_of_fame())
+    assert out == {"granted": 4, "already_granted": 1, "accounts_checked": 6}
+    patched = [p for m, p, b in calls if m == "PATCH"]
+    assert patched == [f"/users/{u}/metadata" for u in ("u_free", "u_pro", "u_none", "u_master")]      # not the downgraded one, not the new one
+    assert all(b == {"public_metadata": {"plan": "hof", "hof_granted": True}} for m, p, b in calls if m == "PATCH")
+
+
+def test_the_founding_grant_never_downgrades_a_hall_of_fame_member(monkeypatch):
+    monkeypatch.setenv("CLERK_SECRET_KEY", "sk_test")
+    monkeypatch.setattr(accounts, "FOUNDING_PRO_BEFORE", "2026-10-21T21:00:00+00:00")
+    users = [{"id": "u", "created_at": 1761000000000, "public_metadata": {"plan": "hof"}}]
+    calls = []
+
+    async def clerk(method, path, body=None):
+        calls.append(method)
+        return users if method == "GET" else {}
+    monkeypatch.setattr(accounts, "_clerk", clerk)
+    assert asyncio.run(accounts.grant_founding_pro())["granted"] == 0 and "PATCH" not in calls

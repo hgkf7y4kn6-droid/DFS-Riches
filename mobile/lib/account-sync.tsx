@@ -25,6 +25,9 @@ interface AccountSyncValue {
 }
 
 const AccountSyncContext = createContext<AccountSyncValue | null>(null);
+/** Plans lowest first: a feature is open to its tier and above. */
+const PLAN_RANK: Record<Plan, number> = { free: 0, pro: 1, hof: 2, admin: 3 };
+
 const LINKED = (key: SyncKey) => `dfsriches:sync-linked:${key}`;
 const PUSH_DELAY_MS = 800;
 
@@ -120,7 +123,11 @@ export function AccountSyncProvider({ children }: { children: ReactNode }) {
       master: mine?.master ?? false,
       plan: mine?.plan ?? 'free',
       locked: (feature: ProFeature) =>
-        Boolean(mine?.pro_gating && (mine.pro_features ?? []).includes(feature) && mine.plan !== 'pro' && mine.plan !== 'admin'),
+        Boolean(
+          mine?.pro_gating &&
+            (mine.pro_features ?? []).includes(feature) &&
+            PLAN_RANK[mine.plan ?? 'free'] < PLAN_RANK[mine.feature_tiers?.[feature] ?? 'pro'],
+        ),
       storage: mine?.storage ?? null,
       lastSynced,
       remote: mine ? mine.data : null,

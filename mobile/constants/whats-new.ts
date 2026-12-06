@@ -10,17 +10,24 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.109',
+    title: "What's new",
+    items: [
+      "Introducing Hall of Fame membership, the top tier. Everyone who has an account today is a Hall of Fame member. Hall of Fame includes everything in Pro, plus the FanDuel view with slate and ownership uploads, and entering player news. Pro stays as it was before these were added.",
+    ],
+  },
+  {
     version: '1.1.108',
     title: "What's new",
     items: [
-      "Settings now holds every upload: player news, FanDuel slates and ownership, and (for masters) DraftKings contest ownership. Pro members can enter player news (a coach ruling someone out) and it updates everyone's projections right away; you can remove what you enter.",
+      "Settings now holds every upload: player news, FanDuel slates and ownership, and (for masters) DraftKings contest ownership. Hall of Fame members can enter player news (a coach ruling someone out) and it updates everyone's projections right away; you can remove what you enter.",
     ],
   },
   {
     version: '1.1.107',
     title: "What's new",
     items: [
-      "Pro: FanDuel slates. Upload a FanDuel contest's player list in Settings and switch the site to FD (the week chip at the top) to see that slate's projections, leverage, plays and lineups on FanDuel's salaries, $60,000 cap, four-per-team limit and scoring. Upload a source's projected ownership and the contest's actual ownership too: each source is graded on how far it missed, and the next time it's uploaded it's weighted by its record.",
+      "Hall of Fame: FanDuel slates. Upload a FanDuel contest's player list in Settings and switch the site to FD (the week chip at the top) to see that slate's projections, leverage, plays and lineups on FanDuel's salaries, $60,000 cap, four-per-team limit and scoring. Upload a source's projected ownership and the contest's actual ownership too: each source is graded on how far it missed, and the next time it's uploaded it's weighted by its record.",
     ],
   },
   {

@@ -48,10 +48,10 @@ export default function NewsOverrideCard() {
       <View className="account-card">
         <Text className="account-title">Player news</Text>
         <Text className="account-text">
-          Pro members can enter player news (a coach ruling someone out) that updates every projection right away.
+          Hall of Fame members can enter player news (a coach ruling someone out) that updates every projection right away.
         </Text>
         <Pressable className="btn-accent mt-3" onPress={() => setProOpen(true)} accessibilityRole="button">
-          <Text className="btn-text">Unlock with Pro</Text>
+          <Text className="btn-text">Unlock with Hall of Fame</Text>
         </Pressable>
         <ProSheet feature="news" visible={proOpen} onClose={() => setProOpen(false)} />
       </View>

@@ -94,8 +94,8 @@ export default function BrandHeader({ title, term, slate = false, modelSlates, s
                   onPress={() => (s === 'fd' && locked('fanduel') ? setProOpen(true) : setSite(s))}
                   accessibilityRole="radio"
                   aria-checked={site === s}
-                  accessibilityLabel={s === 'fd' ? 'FanDuel (Pro)' : 'DraftKings'}>
-                  <Text className="filter-chip-text">{s === 'fd' ? `FanDuel${locked('fanduel') ? ' · Pro' : ''}` : 'DraftKings'}</Text>
+                  accessibilityLabel={s === 'fd' ? 'FanDuel (Hall of Fame)' : 'DraftKings'}>
+                  <Text className="filter-chip-text">{s === 'fd' ? `FanDuel${locked('fanduel') ? ' · Hall of Fame' : ''}` : 'DraftKings'}</Text>
                 </Pressable>
               ))}
             </View>
