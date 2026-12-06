@@ -159,7 +159,7 @@ export default function PlaysScreen({ contest }: { contest: PlayContest }) {
             <ListHeading title={copy.ownTitle} subtitle={copy.ownSubtitle} />
             <ProLock feature="ownership" minHeight={240}>
               <OwnershipModelNote models={ready.ownership_models} players={ready.players} field={contest === 'cash' ? 'cash' : 'large_gpp'} />
-              <ActualOwnershipCard contest={contest} plays={ready} onUploaded={refresh} />
+              <ActualOwnershipCard plays={ready} />
               <OwnershipList players={ready.players} columns={columns} pool={pool} />
             </ProLock>
 

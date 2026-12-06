@@ -393,6 +393,8 @@ export interface NewsOverride {
   /** False for a player not on a DraftKings slate (a lineman or defender): counts toward starters out only. */
   on_slate: boolean;
   created_at: string;
+  /** Entered by the signed-in account (who else entered it stays private). */
+  mine?: boolean;
   persisted?: boolean;
 }
 

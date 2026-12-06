@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AccountCard from '@/components/AccountCard';
 import MatchupModeToggle from '@/components/MatchupModeToggle';
 import FanDuelCard from '@/components/FanDuelCard';
+import OwnershipUploadCard from '@/components/OwnershipUploadCard';
 import NewsOverrideCard from '@/components/NewsOverrideCard';
 import PrefsEditor from '@/components/PrefsEditor';
 import BackLink from '@/components/BackLink';
@@ -116,8 +117,6 @@ export default function SettingsScreen() {
 
         <Text className="settings-group-title">Account</Text>
         <AccountCard />
-        <NewsOverrideCard />
-        <FanDuelCard />
         <View className="settings-group mt-2">
           <Row
             label="Plan"
@@ -126,6 +125,11 @@ export default function SettingsScreen() {
           />
           <Row label="Appearance" value={`${scheme === 'dark' ? 'Dark' : 'Light'} (follows your device)`} last />
         </View>
+
+        <Text className="settings-group-title">Uploads and news</Text>
+        <NewsOverrideCard />
+        <FanDuelCard />
+        <OwnershipUploadCard />
 
         <Text className="settings-group-title">Your game</Text>
         <PrefsEditor />

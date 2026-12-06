@@ -14,6 +14,7 @@ const FEATURE_LABEL: Record<ProFeature, string> = {
   props: 'Player props',
   competition: 'Weekly Pro Picks',
   fanduel: 'The FanDuel view',
+  news: 'Player news',
 };
 
 /** The sheet behind "Unlock with Pro": what Pro adds. Checkout comes with billing; until then it counts interest. */
@@ -32,6 +33,7 @@ export function ProSheet({ feature, visible, onClose }: { feature: ProFeature; v
           <Text className="intro-text">• Player props: median yards and catches, and the chance he reaches each ladder rung</Text>
           <Text className="intro-text">• Weekly Pro Picks: rank the Sunday Main&apos;s top scorers against other Pro users</Text>
           <Text className="intro-text">• The Big Picture research desk</Text>
+          <Text className="intro-text">• Player news: enter a coach&apos;s ruling and every projection updates</Text>
           <Text className="intro-text">• A FanDuel view: projections scored with FanDuel&apos;s rules</Text>
           <Text className="caption mt-2">Pro sign-ups open soon. We&apos;ll let you know in the app.</Text>
           <Pressable className="btn mt-4" onPress={onClose} accessibilityRole="button">

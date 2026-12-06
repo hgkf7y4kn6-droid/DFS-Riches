@@ -59,8 +59,16 @@ def test_linemen_reach_the_game_model_news():
 
 
 def test_endpoint_matches_names_and_needs_a_team_off_the_slate(monkeypatch):
-    async def master(authorization):
-        return "user_master"
+    who = {"id": "user_pro"}
+
+    async def user(authorization):
+        return who["id"]
+
+    async def feature(request, name):
+        assert name == "news"
+
+    async def is_master(user_id):
+        return user_id == "user_master"
     game = Game(game_id="g", season=2026, week=7, away="KC", home="SEA", kickoff_utc="2026-10-26T00:20:00Z",
                 kickoff_et="Sun 8:20 PM ET", day_part="SUN_NIGHT")
     slate = Slate(slate_id="classic", label="All", slate_type="classic", games=[game], available=True, source="live")
@@ -71,7 +79,10 @@ def test_endpoint_matches_names_and_needs_a_team_off_the_slate(monkeypatch):
     async def fake_players(season, week, slate_id):
         return SlatePlayers(slate=slate, players=[_p("Rashee Rice", injury="Q"), _p("Brashard Smith", position="RB")],
                             unmatched_dk_names=[], match_count=2, total_count=2)
-    monkeypatch.setattr(main, "_require_master", master)
+    monkeypatch.setattr(main, "_user", user)
+    monkeypatch.setattr(main, "_require_feature", feature)
+    monkeypatch.setattr(main.accounts, "is_master", is_master)
+    monkeypatch.setattr(main.accounts, "verify", user)
     monkeypatch.setattr(main.slates, "list_slates", fake_list)
     monkeypatch.setattr(main.slates, "get_slate_players", fake_players)
     monkeypatch.setattr(main, "_news_changed", lambda: None)
@@ -83,9 +94,17 @@ def test_endpoint_matches_names_and_needs_a_team_off_the_slate(monkeypatch):
     lineman = client.post("/api/news-overrides", json={"season": 2026, "week": 7, "name": "Jaylon Moore", "team": "KC", "status": "OUT"}).json()
     assert lineman["on_slate"] is False
     assert client.post("/api/news-overrides", json={"season": 2026, "week": 7, "name": "Rice", "status": "MAYBE"}).status_code == 400
-    listed = client.get("/api/news-overrides?season=2026&week=7").json()["entries"]
+    listed = client.get("/api/news-overrides?season=2026&week=7", headers={"authorization": "x"}).json()["entries"]
     assert [e["name"] for e in listed] == ["Jaylon Moore", "Brashard Smith", "Rashee Rice"]
+    assert all(e["mine"] and "created_by" not in e for e in listed)         # who else entered it stays private
+    # another Pro account sees them as not its own and can't remove them; the author and a master can
+    who["id"] = "user_other"
+    assert not any(e["mine"] for e in client.get("/api/news-overrides?season=2026&week=7", headers={"authorization": "x"}).json()["entries"])
+    assert client.delete(f"/api/news-overrides/{lineman['id']}?season=2026&week=7").status_code == 403
+    who["id"] = "user_pro"
     assert client.delete(f"/api/news-overrides/{lineman['id']}?season=2026&week=7").json() == {"removed": True}
+    who["id"] = "user_master"
+    assert client.delete(f"/api/news-overrides/{r.json()['id']}?season=2026&week=7").json() == {"removed": True}
 
 
 def test_playing_clears_a_stale_ir_tag_but_not_out():
@@ -120,3 +139,33 @@ def test_playing_clears_a_doubtful_tag_and_takes_back_the_teammates_volume():
     out, _ = pair("OUT")                                  # an official Out still stands
     news_overrides.apply([out], asyncio.run(news_overrides.entries(2026, 7)))
     assert out.injury == "OUT"
+
+
+def test_a_pro_account_can_only_add_so_many_items_a_week(monkeypatch):
+    async def user(authorization):
+        return "user_pro"
+
+    async def feature(request, name):
+        return None
+
+    async def is_master(user_id):
+        return False
+    game = Game(game_id="g", season=2026, week=7, away="KC", home="SEA", kickoff_utc="2026-10-26T00:20:00Z",
+                kickoff_et="Sun 8:20 PM ET", day_part="SUN_NIGHT")
+    slate = Slate(slate_id="classic", label="All", slate_type="classic", games=[game], available=True, source="live")
+
+    async def fake_list(season, week):
+        return type("S", (), {"games": [game]})(), [slate]
+
+    async def fake_players(season, week, slate_id):
+        return SlatePlayers(slate=slate, players=[_p("Rashee Rice")], unmatched_dk_names=[], match_count=1, total_count=1)
+    monkeypatch.setattr(main, "_user", user)
+    monkeypatch.setattr(main, "_require_feature", feature)
+    monkeypatch.setattr(main.accounts, "is_master", is_master)
+    monkeypatch.setattr(main.slates, "list_slates", fake_list)
+    monkeypatch.setattr(main.slates, "get_slate_players", fake_players)
+    monkeypatch.setattr(main, "_news_changed", lambda: None)
+    monkeypatch.setattr(main, "NEWS_PER_USER_WEEK", 2)
+    client = TestClient(main.app)
+    body = {"season": 2026, "week": 7, "name": "Rashee Rice", "status": "Q"}
+    assert [client.post("/api/news-overrides", json=body).status_code for _ in range(3)] == [200, 200, 429]

@@ -210,10 +210,11 @@ async def is_master(user_id: str) -> bool:
 # ------------------------------------------------------------------ plans
 PLANS = ("free", "pro", "admin")
 # Pro features. Free: projections, slates, the builder, one saved lineup.
-PRO_FEATURES = ("optimal", "ownership", "leverage", "multiple_lineups", "big_picture", "alerts", "props", "fanduel")
+PRO_FEATURES = ("optimal", "ownership", "leverage", "multiple_lineups", "big_picture", "alerts", "props", "fanduel", "news")
 # Locked for free accounts now: the projected optimal lineups (and "Build for me", which makes them), and
-# player props (prop medians and ladder chances, app.prop_pricer), and the FanDuel view (app.fd_scoring).
-DEFAULT_GATED = ("optimal", "props", "fanduel")
+# player props (prop medians and ladder chances, app.prop_pricer), and the FanDuel view (app.fd_scoring), and
+# entering player news (app.news_overrides).
+DEFAULT_GATED = ("optimal", "props", "fanduel", "news")
 
 
 def gated_features() -> tuple[str, ...]:

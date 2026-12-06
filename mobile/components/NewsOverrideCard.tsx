@@ -2,6 +2,7 @@ import { useAuth } from '@clerk/expo';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 
+import { ProSheet } from '@/components/ProLock';
 import { useThemeColors } from '@/constants/theme';
 import { useAccountSync } from '@/lib/account-sync';
 import { createFetchCache, useCachedFetch } from '@/lib/cached-fetch';
@@ -27,7 +28,9 @@ const LABEL: Record<NewsStatus, string> = { OUT: 'Out', D: 'Doubtful', Q: 'Quest
  * the game model's starters out.
  */
 export default function NewsOverrideCard() {
-  const { master } = useAccountSync();
+  const { master, locked } = useAccountSync();
+  const canEnter = master || !locked('news');
+  const [proOpen, setProOpen] = useState(false);
   const { getToken } = useAuth();
   const { season, week, refresh } = useWeek();
   const { refresh: refreshModel } = useDfsModel();
@@ -38,9 +41,22 @@ export default function NewsOverrideCard() {
   const [status, setStatus] = useState<NewsStatus>('OUT');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
-  const list = useCachedFetch(CACHE, master && season && week ? `news:${season}:${week}` : '', () => getNewsOverrides(season!, week!));
+  const list = useCachedFetch(CACHE, canEnter && season && week ? `news:${season}:${week}` : '', () => getNewsOverrides(season!, week!));
   const entries = list.data ?? [];
-  if (!master) return null;
+  if (!canEnter) {
+    return (
+      <View className="account-card">
+        <Text className="account-title">Player news</Text>
+        <Text className="account-text">
+          Pro members can enter player news (a coach ruling someone out) that updates every projection right away.
+        </Text>
+        <Pressable className="btn-accent mt-3" onPress={() => setProOpen(true)} accessibilityRole="button">
+          <Text className="btn-text">Unlock with Pro</Text>
+        </Pressable>
+        <ProSheet feature="news" visible={proOpen} onClose={() => setProOpen(false)} />
+      </View>
+    );
+  }
 
   const changed = () => {
     list.refresh();
@@ -86,10 +102,11 @@ export default function NewsOverrideCard() {
 
   return (
     <View className="account-card">
-      <Text className="account-title">Breaking news</Text>
+      <Text className="account-title">Player news</Text>
       <Text className="account-text">
         A coach rules someone out before DraftKings, ESPN or the team&apos;s injury report catch up? Enter it here and it applies
-        to Week {week} projections, the player pool, the model and the plays right away. Official Out and Doubtful still win.
+        to Week {week} projections, the player pool, the model and the plays right away, for everyone. Official Out and Doubtful
+        still win. You can remove what you enter.
       </Text>
       <View className="input-row mt-3">
         <TextInput
@@ -151,11 +168,14 @@ export default function NewsOverrideCard() {
                   {formatEt(e.created_at)}
                   {e.note ? ` · ${e.note}` : ''}
                   {e.on_slate ? '' : ' · starters out only'}
+                  {e.mine ? ' · yours' : ''}
                 </Text>
               </View>
-              <Pressable onPress={() => remove(e)} accessibilityRole="button" accessibilityLabel={`Remove news for ${e.name}`} hitSlop={8}>
-                <Text className="danger-link">Remove</Text>
-              </Pressable>
+              {master || e.mine ? (
+                <Pressable onPress={() => remove(e)} accessibilityRole="button" accessibilityLabel={`Remove news for ${e.name}`} hitSlop={8}>
+                  <Text className="danger-link">Remove</Text>
+                </Pressable>
+              ) : null}
             </View>
           ))}
         </View>

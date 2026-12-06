@@ -1242,7 +1242,7 @@ interface AccountData {
 }
 
 type Plan = 'free' | 'pro' | 'admin';
-type ProFeature = 'optimal' | 'ownership' | 'leverage' | 'multiple_lineups' | 'big_picture' | 'alerts' | 'props' | 'competition' | 'fanduel';
+type ProFeature = 'optimal' | 'ownership' | 'leverage' | 'multiple_lineups' | 'big_picture' | 'alerts' | 'props' | 'competition' | 'fanduel' | 'news';
 
 // ------------------------------------------------------------- Weekly Pro Picks (/api/pro-picks, app.competition)
 type PickPosition = 'QB' | 'RB' | 'WR' | 'TE' | 'DST';

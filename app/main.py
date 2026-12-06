@@ -1341,11 +1341,21 @@ async def _big_picture_lookahead(report: dict | None) -> dict | None:
     return {"season": season, "week": week, "games": bp_writer.lookahead(odds_module.summarize(history))}
 
 
+NEWS_PER_USER_WEEK = 25       # entries one Pro account can add to a week (masters are not limited)
+
+
 @app.get("/api/news-overrides")
-async def api_news_overrides(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK):
-    """Breaking news entered by hand for the week (app.news_overrides), newest first."""
+async def api_news_overrides(season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK,
+                             authorization: Annotated[str | None, Header()] = None):
+    """Breaking news entered by hand for the week (app.news_overrides), newest first. Each entry says whether the caller
+    entered it ("mine"); who else did stays private."""
+    try:
+        me = await accounts.verify(authorization) if authorization else None
+    except accounts.AuthError:
+        me = None
     return {"season": season, "week": week, "statuses": news_overrides.STATUSES,
-            "entries": list(reversed(await news_overrides.entries(season, week)))}
+            "entries": [{**{k: v for k, v in e.items() if k != "created_by"}, "mine": bool(me) and e.get("created_by") == me}
+                        for e in reversed(await news_overrides.entries(season, week))]}
 
 
 def _news_changed() -> None:
@@ -1356,11 +1366,13 @@ def _news_changed() -> None:
 
 
 @app.post("/api/news-overrides")
-async def api_news_override_add(body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
-    """Master accounts: {season, week, name, team (optional when the name is on one team's DraftKings roster), status
-    (OUT | D | Q | PLAYING), note}. The name is matched to the week's DraftKings players; a player who isn't on one
-    (a lineman, a defender) needs his team and counts only toward the game model's starters out."""
-    user_id = await _require_master(authorization)
+async def api_news_override_add(request: Request, body: dict = Body(...), authorization: Annotated[str | None, Header()] = None):
+    """Pro accounts (and masters): {season, week, name, team (optional when the name is on one team's DraftKings roster),
+    status (OUT | D | Q | PLAYING), note}. The name is matched to the week's DraftKings players; a player who isn't on one
+    (a lineman, a defender) needs his team and counts only toward the game model's starters out. It applies to everyone's
+    projections right away; its author or a master can remove it."""
+    user_id = await _user(authorization)
+    await _require_feature(request, "news")
     try:
         season, week = int(body["season"]), int(body["week"])
         name, team = str(body.get("name") or "").strip(), str(body.get("team") or "").strip().upper()
@@ -1371,6 +1383,10 @@ async def api_news_override_add(body: dict = Body(...), authorization: Annotated
             raise ValueError(f"status must be one of {', '.join(news_overrides.STATUSES)}")
     except (KeyError, ValueError, TypeError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if not await accounts.is_master(user_id):
+        mine = sum(1 for e in await news_overrides.entries(season, week) if e.get("created_by") == user_id)
+        if mine >= NEWS_PER_USER_WEEK:
+            raise HTTPException(status_code=429, detail=f"You've added {NEWS_PER_USER_WEEK} news items this week: remove one first.")
     match = await _news_player(season, week, name, team)
     if match is None and not team:
         raise HTTPException(status_code=400, detail=f"{name} isn't on this week's DraftKings slates: add his team")
@@ -1379,15 +1395,20 @@ async def api_news_override_add(body: dict = Body(...), authorization: Annotated
     entry = await news_overrides.add(season, week, match[1] if match else team, match[0] if match else name, status,
                                      str(body.get("note") or ""), on_slate=match is not None, by=user_id)
     _news_changed()
-    return entry
+    return {k: v for k, v in entry.items() if k != "created_by"} | {"mine": True}
 
 
 @app.delete("/api/news-overrides/{entry_id}")
-async def api_news_override_remove(entry_id: str, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK,
+async def api_news_override_remove(request: Request, entry_id: str, season: Season = DEFAULT_SEASON, week: Week = DEFAULT_WEEK,
                                    authorization: Annotated[str | None, Header()] = None):
-    await _require_master(authorization)
+    user_id = await _user(authorization)
+    await _require_feature(request, "news")
     if not re.fullmatch(r"[0-9a-f]{6,32}", entry_id):
         raise HTTPException(status_code=400, detail="Bad id")
+    entry = next((e for e in await news_overrides.entries(season, week) if e["id"] == entry_id), None)
+    if entry is not None and entry.get("created_by") != user_id and not await accounts.is_master(user_id):
+        guard.security_event("forbidden", user=user_id, need="author or master")
+        raise HTTPException(status_code=403, detail="Only the person who entered this, or a master, can remove it")
     gone = await news_overrides.remove(season, week, entry_id)
     _news_changed()
     return {"removed": gone}

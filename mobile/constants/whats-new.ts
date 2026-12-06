@@ -10,6 +10,13 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.108',
+    title: "What's new",
+    items: [
+      "Settings now holds every upload: player news, FanDuel slates and ownership, and (for masters) DraftKings contest ownership. Pro members can enter player news (a coach ruling someone out) and it updates everyone's projections right away; you can remove what you enter.",
+    ],
+  },
+  {
     version: '1.1.107',
     title: "What's new",
     items: [
