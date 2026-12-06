@@ -10,6 +10,13 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.111',
+    title: "What's new",
+    items: [
+      "Pro Picks now lock on the clock. An editor left open from before the Sunday Main kicks off turns read-only the moment the first game starts, instead of waiting for a refresh, and a save sent after kickoff is turned away.",
+    ],
+  },
+  {
     version: '1.1.110',
     title: "What's new",
     items: [

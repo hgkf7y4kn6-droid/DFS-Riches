@@ -26,7 +26,8 @@ const REFRESH_AFTER_MS = 10 * 60 * 1000;
 export function ProPicksProvider({ children }: { children: ReactNode }) {
   const { current } = useWeek();
   const { userId } = useAccountSync();
-  const [state, setState] = useState<ProPicksState | null>(null);
+  const [fetched, setState] = useState<ProPicksState | null>(null);
+  const [clock, setClock] = useState(() => Date.now());
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
   const [editorOpen, setEditorOpen] = useState(false);
@@ -38,10 +39,30 @@ export function ProPicksProvider({ children }: { children: ReactNode }) {
   const loadedAt = useRef(0);
   useEffect(() => {
     const sub = AppState.addEventListener('change', (next) => {
-      if (next === 'active' && Date.now() - loadedAt.current > REFRESH_AFTER_MS) setNonce((n) => n + 1);
+      if (next === 'active') {
+        setClock(Date.now());
+        if (Date.now() - loadedAt.current > REFRESH_AFTER_MS) setNonce((n) => n + 1);
+      }
     });
     return () => sub.remove();
   }, []);
+
+  // Picks lock at the Main's first kickoff, on the clock, not when the app next asks the server: a screen left open from before
+  // kickoff turns read-only the moment it passes, and the server's answer (final scores, once they're in) is fetched then.
+  const lockAt = fetched?.status === 'open' && fetched.lock_at ? new Date(fetched.lock_at).getTime() : null;
+  useEffect(() => {
+    if (lockAt == null) return;
+    const wait = Math.max(0, lockAt - Date.now());
+    const timer = setTimeout(() => {
+      setClock(Date.now());
+      setNonce((n) => n + 1);
+    }, Math.min(wait + 500, 2 ** 31 - 1));
+    return () => clearTimeout(timer);
+  }, [lockAt]);
+  const state = useMemo<ProPicksState | null>(
+    () => (fetched && lockAt != null && clock >= lockAt ? { ...fetched, status: 'locked' } : fetched),
+    [fetched, lockAt, clock],
+  );
 
   useEffect(() => {
     if (!current || !userId || !requestKey) return;
@@ -63,6 +84,7 @@ export function ProPicksProvider({ children }: { children: ReactNode }) {
   const save = useCallback(
     async (picks: Partial<Record<PickPosition, number[]>>, name: string) => {
       if (!state) return 'Pro Picks are still loading.';
+      if (state.status !== 'open') return 'The main slate has kicked off: picks are locked.';
       try {
         const { mine } = await saveProPicks(state.season, state.week, picks, name);
         const first = !state.mine;
@@ -70,7 +92,9 @@ export function ProPicksProvider({ children }: { children: ReactNode }) {
         track('pro_picks_saved', { first, ranked: Object.values(picks).reduce((n, ids) => n + (ids?.length ?? 0), 0) });
         return null;
       } catch (e) {
-        return (e as Error).message;
+        const message = (e as Error).message;
+        if (/locked/i.test(message)) setNonce((n) => n + 1);          // the server's clock got there first
+        return message;
       }
     },
     [state],
