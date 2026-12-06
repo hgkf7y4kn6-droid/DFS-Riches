@@ -24681,7 +24681,7 @@
     },
     "13": {
       "classic_sunday": {
-        "saved_at": "2026-12-06T19:43:16+00:00",
+        "saved_at": "2026-12-06T20:03:09+00:00",
         "draft_group_id": 157298,
         "lineups": [
           {
@@ -24764,8 +24764,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 4600,
-                "proj_points": 11.76,
-                "ceiling": 19.1,
+                "proj_points": 13.36,
+                "ceiling": 21.7,
                 "sleeper_proj": 9.47,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -24780,9 +24780,9 @@
                 "opponent": "PHI",
                 "roster_slot": "",
                 "salary": 3400,
-                "proj_points": 8.99,
-                "ceiling": 15.3,
-                "sleeper_proj": 7.0,
+                "proj_points": 8.93,
+                "ceiling": 15.2,
+                "sleeper_proj": 6.93,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45154303,
@@ -24840,8 +24840,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 152.22,
-            "ceiling": 232.6
+            "proj_points": 153.76,
+            "ceiling": 235.1
           },
           {
             "metric": "tournament",
@@ -24889,9 +24889,9 @@
                 "opponent": "PHI",
                 "roster_slot": "",
                 "salary": 5200,
-                "proj_points": 14.61,
+                "proj_points": 14.6,
                 "ceiling": 24.4,
-                "sleeper_proj": 13.59,
+                "sleeper_proj": 13.58,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45153969,
@@ -25000,15 +25000,15 @@
               }
             ],
             "salary": 49600,
-            "proj_points": 147.42,
+            "proj_points": 147.41,
             "ceiling": 229.3,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 107.7
+            "ownership": 107.2
           }
         ]
       },
       "classic": {
-        "saved_at": "2026-12-06T19:43:39+00:00",
+        "saved_at": "2026-12-06T20:03:35+00:00",
         "draft_group_id": 157397,
         "lineups": [
           {
@@ -25090,8 +25090,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 4600,
-                "proj_points": 11.76,
-                "ceiling": 19.1,
+                "proj_points": 13.36,
+                "ceiling": 21.7,
                 "sleeper_proj": 9.47,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -25106,9 +25106,9 @@
                 "opponent": "PHI",
                 "roster_slot": "",
                 "salary": 3400,
-                "proj_points": 8.99,
-                "ceiling": 15.3,
-                "sleeper_proj": 7.0,
+                "proj_points": 8.93,
+                "ceiling": 15.2,
+                "sleeper_proj": 6.93,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157835,
@@ -25165,8 +25165,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 153.31,
-            "ceiling": 244.8
+            "proj_points": 154.85,
+            "ceiling": 247.3
           },
           {
             "metric": "tournament",
@@ -25298,9 +25298,9 @@
                 "opponent": "PHI",
                 "roster_slot": "",
                 "salary": 3400,
-                "proj_points": 8.99,
-                "ceiling": 15.3,
-                "sleeper_proj": 7.0,
+                "proj_points": 8.93,
+                "ceiling": 15.2,
+                "sleeper_proj": 6.93,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45157835,
@@ -25324,10 +25324,10 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 149.01,
-            "ceiling": 233.3,
+            "proj_points": 148.95,
+            "ceiling": 233.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 67.9
+            "ownership": 67.6
           }
         ]
       },
@@ -25646,7 +25646,7 @@
         "results_at": "2026-12-04T12:13:25+00:00"
       },
       "classic_afternoon": {
-        "saved_at": "2026-12-06T19:43:38+00:00",
+        "saved_at": "2026-12-06T20:03:33+00:00",
         "draft_group_id": 157400,
         "lineups": [
           {
@@ -25677,8 +25677,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 7700,
-                "proj_points": 19.3,
-                "ceiling": 30.9,
+                "proj_points": 19.55,
+                "ceiling": 31.3,
                 "sleeper_proj": 18.63,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -25693,9 +25693,9 @@
                 "opponent": "MIA",
                 "roster_slot": "",
                 "salary": 7500,
-                "proj_points": 18.11,
+                "proj_points": 18.17,
                 "ceiling": 29.9,
-                "sleeper_proj": 17.67,
+                "sleeper_proj": 17.73,
                 "game_info": "MIA @ DEN",
                 "injury": "Healthy",
                 "dk_draftable_id": 45196868,
@@ -25709,8 +25709,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 5600,
-                "proj_points": 13.73,
-                "ceiling": 23.3,
+                "proj_points": 15.36,
+                "ceiling": 26.1,
                 "sleeper_proj": 12.99,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -25725,8 +25725,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 4600,
-                "proj_points": 11.76,
-                "ceiling": 19.1,
+                "proj_points": 13.36,
+                "ceiling": 21.7,
                 "sleeper_proj": 9.47,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -25741,9 +25741,9 @@
                 "opponent": "PHI",
                 "roster_slot": "",
                 "salary": 3400,
-                "proj_points": 8.99,
-                "ceiling": 15.3,
-                "sleeper_proj": 7.0,
+                "proj_points": 8.93,
+                "ceiling": 15.2,
+                "sleeper_proj": 6.93,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45197002,
@@ -25773,9 +25773,9 @@
                 "opponent": "PHI",
                 "roster_slot": "",
                 "salary": 5200,
-                "proj_points": 14.61,
+                "proj_points": 14.6,
                 "ceiling": 24.4,
-                "sleeper_proj": 13.59,
+                "sleeper_proj": 13.58,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45196888,
@@ -25799,8 +25799,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 131.08,
-            "ceiling": 206.7
+            "proj_points": 134.55,
+            "ceiling": 212.4
           },
           {
             "metric": "tournament",
@@ -25808,19 +25808,19 @@
             "players": [
               {
                 "slot": "QB",
-                "name": "Kirk Cousins",
+                "name": "Josh Allen",
                 "position": "QB",
-                "team": "MIN",
-                "opponent": "CAR",
+                "team": "BUF",
+                "opponent": "NE",
                 "roster_slot": "",
-                "salary": 5800,
-                "proj_points": 18.31,
-                "ceiling": 27.1,
-                "sleeper_proj": 17.26,
-                "game_info": "CAR @ MIN",
+                "salary": 7200,
+                "proj_points": 22.45,
+                "ceiling": 30.3,
+                "sleeper_proj": 21.58,
+                "game_info": "BUF @ NE",
                 "injury": "Healthy",
-                "dk_draftable_id": 45196839,
-                "dk_fppg": 18.4
+                "dk_draftable_id": 45196838,
+                "dk_fppg": 23.6
               },
               {
                 "slot": "RB",
@@ -25830,8 +25830,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 7700,
-                "proj_points": 19.3,
-                "ceiling": 30.9,
+                "proj_points": 19.55,
+                "ceiling": 31.3,
                 "sleeper_proj": 18.63,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -25840,35 +25840,19 @@
               },
               {
                 "slot": "RB",
-                "name": "Tyler Allgeier",
+                "name": "Jonah Coleman",
                 "position": "RB",
-                "team": "ARI",
-                "opponent": "PHI",
+                "team": "DEN",
+                "opponent": "MIA",
                 "roster_slot": "",
-                "salary": 5200,
-                "proj_points": 14.61,
-                "ceiling": 24.4,
-                "sleeper_proj": 13.59,
-                "game_info": "PHI @ ARI",
+                "salary": 7500,
+                "proj_points": 18.17,
+                "ceiling": 29.9,
+                "sleeper_proj": 17.73,
+                "game_info": "MIA @ DEN",
                 "injury": "Healthy",
-                "dk_draftable_id": 45196888,
-                "dk_fppg": 9.5
-              },
-              {
-                "slot": "WR",
-                "name": "Justin Jefferson",
-                "position": "WR",
-                "team": "MIN",
-                "opponent": "CAR",
-                "roster_slot": "",
-                "salary": 8100,
-                "proj_points": 19.06,
-                "ceiling": 29.5,
-                "sleeper_proj": 17.04,
-                "game_info": "CAR @ MIN",
-                "injury": "Healthy",
-                "dk_draftable_id": 45196958,
-                "dk_fppg": 14.2
+                "dk_draftable_id": 45196868,
+                "dk_fppg": 16.6
               },
               {
                 "slot": "WR",
@@ -25878,8 +25862,8 @@
                 "opponent": "NE",
                 "roster_slot": "",
                 "salary": 5600,
-                "proj_points": 13.73,
-                "ceiling": 23.3,
+                "proj_points": 15.36,
+                "ceiling": 26.1,
                 "sleeper_proj": 12.99,
                 "game_info": "BUF @ NE",
                 "injury": "Healthy",
@@ -25888,19 +25872,35 @@
               },
               {
                 "slot": "WR",
-                "name": "Jalen Coker",
+                "name": "Khalil Shakir",
                 "position": "WR",
-                "team": "CAR",
-                "opponent": "MIN",
+                "team": "BUF",
+                "opponent": "NE",
                 "roster_slot": "",
-                "salary": 5400,
-                "proj_points": 11.81,
+                "salary": 4600,
+                "proj_points": 13.36,
                 "ceiling": 21.7,
-                "sleeper_proj": 11.6,
-                "game_info": "CAR @ MIN",
+                "sleeper_proj": 9.47,
+                "game_info": "BUF @ NE",
                 "injury": "Healthy",
-                "dk_draftable_id": 45196966,
-                "dk_fppg": 13.0
+                "dk_draftable_id": 45196974,
+                "dk_fppg": 9.9
+              },
+              {
+                "slot": "WR",
+                "name": "Kyle Williams",
+                "position": "WR",
+                "team": "NE",
+                "opponent": "BUF",
+                "roster_slot": "",
+                "salary": 3300,
+                "proj_points": 5.49,
+                "ceiling": 12.3,
+                "sleeper_proj": 5.74,
+                "game_info": "BUF @ NE",
+                "injury": "Healthy",
+                "dk_draftable_id": 45197004,
+                "dk_fppg": 3.5
               },
               {
                 "slot": "TE",
@@ -25920,19 +25920,19 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Simi Fehoko",
-                "position": "WR",
+                "name": "Tyler Allgeier",
+                "position": "RB",
                 "team": "ARI",
                 "opponent": "PHI",
                 "roster_slot": "",
-                "salary": 3400,
-                "proj_points": 8.99,
-                "ceiling": 15.3,
-                "sleeper_proj": 7.0,
+                "salary": 5200,
+                "proj_points": 14.6,
+                "ceiling": 24.4,
+                "sleeper_proj": 13.58,
                 "game_info": "PHI @ ARI",
                 "injury": "Healthy",
-                "dk_draftable_id": 45197002,
-                "dk_fppg": 1.9
+                "dk_draftable_id": 45196888,
+                "dk_fppg": 9.5
               },
               {
                 "slot": "DST",
@@ -25951,11 +25951,11 @@
                 "dk_fppg": 7.5
               }
             ],
-            "salary": 50000,
-            "proj_points": 127.94,
-            "ceiling": 205.7,
+            "salary": 49900,
+            "proj_points": 131.11,
+            "ceiling": 209.5,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 146.2
+            "ownership": 157.6
           }
         ]
       },
