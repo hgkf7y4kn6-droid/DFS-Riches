@@ -10,7 +10,9 @@ import { template } from '@/lib/lineups';
  */
 export function dkUploadCsv(lineups: BuilderLineup[], slateType: SlateType): { csv: string; count: number } {
   const header = template(slateType).map((d) => d.label);
-  const rows = lineups.filter((lu) => lu.length === header.length && lu.every((p) => p?.dk_draftable_id != null)).map((lu) => lu.map((p) => String(p!.dk_draftable_id)).join(','));
+  // Showdown needs a player from each team: a lineup of one team's players is never exported.
+  const bothTeams = (lu: BuilderLineup) => slateType !== 'showdown' || new Set(lu.map((p) => p?.team)).size >= 2;
+  const rows = lineups.filter((lu) => lu.length === header.length && lu.every((p) => p?.dk_draftable_id != null) && bothTeams(lu)).map((lu) => lu.map((p) => String(p!.dk_draftable_id)).join(','));
   return { csv: [header.join(','), ...rows].join('\n') + '\n', count: rows.length };
 }
 

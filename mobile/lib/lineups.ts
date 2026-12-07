@@ -69,7 +69,13 @@ export function addPlayer(slots: BuilderLineup, slateType: SlateType, player: Pl
   }
   const next = slots.slice();
   next[index] = player;
+  if (completesOneTeam(next, slateType)) return { ok: false, reason: `${BOTH_TEAMS}: ${player.name} would leave a lineup of one team.` };
   return { ok: true, slots: next, index };
+}
+
+/** A full Showdown lineup made of one team's players (never allowed). */
+function completesOneTeam(slots: BuilderLineup, slateType: SlateType): boolean {
+  return slateType === 'showdown' && slots.every((p) => p != null) && new Set(slots.map((p) => p!.team)).size < 2;
 }
 
 export function removeAt(slots: BuilderLineup, index: number): BuilderLineup {
@@ -114,9 +120,13 @@ export function fitChecker(slots: BuilderLineup, slateType: SlateType, pool: Pla
     let need = 0;
     const taken = [player];
     const others = open.filter((i) => i !== idx).sort((a, b) => cheapest[a].length - cheapest[b].length);
+    const lone = lonelyTeam(slateType, filled, player);
+    if (lone && others.length === 0) return { ok: false, reason: BOTH_TEAMS };
     for (const i of others) {
-      const pick = cheapest[i].find((p) => !taken.some((t) => samePerson(t, p)));
-      if (!pick) return { ok: false, reason: 'Not enough eligible players left' };
+      // Showdown needs a player from each team: the last open slot has to be the other team's.
+      const mustSwitch = lone !== null && others.length === 1;
+      const pick = cheapest[i].find((p) => !taken.some((t) => samePerson(t, p)) && (!mustSwitch || p.team !== lone));
+      if (!pick) return { ok: false, reason: mustSwitch ? BOTH_TEAMS : 'Not enough eligible players left' };
       taken.push(pick);
       need += pick.salary;
     }
@@ -125,6 +135,14 @@ export function fitChecker(slots: BuilderLineup, slateType: SlateType, pool: Pla
     }
     return { ok: true, reason: null };
   };
+}
+
+const BOTH_TEAMS = 'Showdown needs a player from each team';
+
+/** The one team a Showdown lineup would be made of with this player added (null if it already has both, or isn't Showdown). */
+function lonelyTeam(slateType: SlateType, filled: Player[], player: Player): string | null {
+  if (slateType !== 'showdown') return null;
+  return filled.every((p) => p.team === player.team) ? player.team : null;
 }
 
 export function summarize(slots: BuilderLineup, slateType: SlateType): LineupSummary {
@@ -140,7 +158,7 @@ export function summarize(slots: BuilderLineup, slateType: SlateType): LineupSum
   if (remaining < 0) errors.push(`Over the $${siteCap.toLocaleString('en-US')} cap by $${(-remaining).toLocaleString('en-US')}`);
   if (open === 0) {
     if (slateType === 'showdown') {
-      if (new Set(filled.map((p) => p.team)).size < 2) errors.push('Needs players from both teams');
+      if (new Set(filled.map((p) => p.team)).size < 2) errors.push('Needs a player from each team');
     } else if (new Set(filled.map((p) => p.game_info)).size < 2) {
       errors.push('Needs players from at least 2 games');
     }
@@ -173,6 +191,7 @@ export function placeAt(slots: BuilderLineup, slateType: SlateType, index: numbe
   if (dupe) return { ok: false, reason: `${player.name} is already in this lineup as ${dupe.roster_slot || dupe.position}.` };
   const next = slots.slice();
   next[index] = player;
+  if (completesOneTeam(next, slateType)) return { ok: false, reason: `${BOTH_TEAMS}: ${player.name} would leave a lineup of one team.` };
   return { ok: true, slots: next, index };
 }
 
@@ -199,9 +218,13 @@ export function slotFitChecker(slots: BuilderLineup, slateType: SlateType, pool:
     if (dupe) return { ok: false, kind: 'unavailable', reason: `Already in as ${dupe.roster_slot || dupe.position}` };
     let need = 0;
     const taken = [player];
+    const lone = lonelyTeam(slateType, filled, player);
+    if (lone && order.length === 0) return { ok: false, kind: 'unavailable', reason: BOTH_TEAMS };
     for (const i of order) {
-      const pick = cheapest[i].find((p) => !taken.some((t) => samePerson(t, p)));
-      if (!pick) return { ok: false, kind: 'unavailable', reason: 'Not enough eligible players left for the other slots' };
+      // Showdown needs a player from each team: the last open slot has to be the other team's.
+      const mustSwitch = lone !== null && order.length === 1;
+      const pick = cheapest[i].find((p) => !taken.some((t) => samePerson(t, p)) && (!mustSwitch || p.team !== lone));
+      if (!pick) return { ok: false, kind: 'unavailable', reason: mustSwitch ? BOTH_TEAMS : 'Not enough eligible players left for the other slots' };
       taken.push(pick);
       need += pick.salary;
     }

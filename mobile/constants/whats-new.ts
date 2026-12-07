@@ -10,6 +10,13 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '1.1.112',
+    title: "What's new",
+    items: [
+      "Showdown lineups now have to include a player from each team, as DraftKings requires. The builder won't let you finish a lineup with one team's players, the last open slot only offers the other team, and the upload file leaves out any lineup that breaks the rule.",
+    ],
+  },
+  {
     version: '1.1.111',
     title: "What's new",
     items: [

@@ -72,6 +72,20 @@ def test_showdown_lineup_never_uses_one_player_twice_and_uses_both_teams():
     assert sum(p["salary"] for p in lineup) <= 50000
 
 
+def test_showdown_build_around_one_teams_players_still_gets_the_other_team_and_never_a_one_team_lineup():
+    pool = []
+    for i in range(6):
+        pool.append(_p(100 + i, f"A{i}", "WR", "A", int(6000 * 1.5), 12 * 1.5, slot="CPT"))
+        pool.append(_p(200 + i, f"A{i}", "WR", "A", 6000, 12, slot="FLEX"))
+    for i in range(2):
+        pool.append(_p(300 + i, f"B{i}", "WR", "B", int(2000 * 1.5), 3 * 1.5, slot="CPT"))
+        pool.append(_p(400 + i, f"B{i}", "WR", "B", 2000, 3, slot="FLEX"))
+    lineup = optimize(pool, "showdown", "proj_points", locked={100, 201, 202, 203, 204})        # five locked, all team A
+    assert {p["team"] for p in lineup} == {"A", "B"} and len(lineup) == 6
+    # six locked players from one team can't be completed into a legal lineup
+    assert optimize(pool, "showdown", "proj_points", locked={100, 201, 202, 203, 204, 205}) is None
+
+
 def test_players_without_a_game_this_season_are_never_optimal():
     pool = _classic_pool()
     pool.append(_p(99, "Backup QB", "QB", "C", 4000, 0, game="C@D", ceiling=60))
