@@ -413,6 +413,24 @@
         "first_kickoff": "2026-12-06T21:05:00+00:00",
         "last_kickoff": "2026-12-06T21:25:00+00:00"
       }
+    },
+    "14": {
+      "classic_sunday": {
+        "draft_group_id": 157848,
+        "label": "Classic - Sunday Main (12 games)",
+        "first_kickoff": "2026-12-13T18:00:00+00:00",
+        "last_kickoff": "2026-12-13T21:25:00+00:00"
+      },
+      "classic": {
+        "draft_group_id": 157847,
+        "label": "Full Week 14 Slate (15 games)"
+      },
+      "showdown": {
+        "THU_NIGHT": {
+          "draft_group_id": 157854,
+          "label": "Showdown - Thu Night (MIN @ NE)"
+        }
+      }
     }
   }
 }
