@@ -10,7 +10,7 @@ or using the service you agree to them.
 Riches Analytics is an information and research tool for NFL daily fantasy sports. It provides
 projections, estimated ownership, matchup analysis and a lineup builder. **Riches Analytics is
 not a fantasy sports operator or sportsbook**: we don't accept entries, wagers or
-deposits, and we're not affiliated with or endorsed by DraftKings, the NFL, or any team
+deposits, and we're not affiliated with or endorsed by DraftKings, FanDuel, the NFL, or any team
 or player.
 
 Projections and other outputs are estimates. They can be wrong, late or incomplete, and
@@ -63,4 +63,4 @@ months / $100].
 
 ## Contact
 
-[Company legal name], [address], [support email]
+Riches Digital Ventures, [address], [support email]

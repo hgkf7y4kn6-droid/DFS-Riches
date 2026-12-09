@@ -2,7 +2,7 @@
 
 _Last updated: [date]_
 
-Riches Analytics ("we", "us") provides NFL daily fantasy sports research tools: projections,
+Riches Analytics is a product of Riches Digital Ventures ("we", "us"). It provides NFL daily fantasy sports research tools: projections,
 ownership estimates and a lineup builder, on the web and in our mobile apps.
 
 ## What we collect
@@ -77,4 +77,4 @@ app about material changes.
 
 ## Contact
 
-[Company legal name], [address], [support email]
+Riches Digital Ventures, [address], [support email]

@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "DFSRiches",
+    "name": "Riches Analytics",
     "slug": "dfs-riches",
-    "version": "1.1.113",
+    "version": "1.1.114",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dfsriches",

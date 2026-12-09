@@ -5,8 +5,7 @@ Bracketed items need your decision. Nothing has been entered in either console.
 
 ## Decisions to make first
 
-1. **Store name.** `mobile/app.json` says "DFSRiches"; the README, web title, Settings and legal drafts say
-   "Riches Analytics". Pick one and use it in app.json, the listing and the legal pages.
+1. **Store name: Riches Analytics** (decided 9 Dec; `mobile/app.json` updated). Publisher: Riches Digital Ventures.
    Do not put "DraftKings" or "FanDuel" in the name, subtitle, icon or keywords (Apple 5.2.1, Play impersonation policy).
 2. **Paid tiers.** Pro and Hall of Fame are granted to every account today and nothing is sold. If you sell them
    in the mobile apps, it must be Apple In-App Purchase / Google Play Billing (Apple 3.1.1). Until then, don't
@@ -21,7 +20,7 @@ Bracketed items need your decision. Nothing has been entered in either console.
   "NFL daily fantasy research: projections, ownership, matchups and a lineup builder."
 - **Full description (draft):**
 
-  > [Name] is a research tool for NFL daily fantasy sports. Every week it pulls salaries, the schedule,
+  > Riches Analytics is a research tool for NFL daily fantasy sports. Every week it pulls salaries, the schedule,
   > betting lines and box scores, and turns them into projections, ceiling estimates, expected ownership
   > and matchup notes for each slate: the Sunday main, the full week, and each prime-time Showdown.
   >
@@ -30,7 +29,7 @@ Bracketed items need your decision. Nothing has been entered in either console.
   > • Read each game's spread, total and implied team totals, and how teams have trended
   > • Track the contests you enter and see how our lineups did afterwards
   >
-  > [Name] is an information tool. It does not accept entries, wagers or deposits, and it is not affiliated
+  > Riches Analytics is an information tool. It does not accept entries, wagers or deposits, and it is not affiliated
   > with or endorsed by any fantasy sports operator, sportsbook or the NFL. For adults 18+ (21+ where required).
   > If fantasy sports stops being fun, call 1-800-GAMBLER.
 
