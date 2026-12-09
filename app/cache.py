@@ -32,8 +32,16 @@ _stale_served: dict[str, float] = {}      # key -> when a failed refresh last ma
 
 
 def _cache_path(key: str) -> Path:
-    safe = key.replace("/", "_").replace(":", "_").replace("?", "_").replace("&", "_")
-    return CACHE_DIR / f"{safe}.json"
+    """The key's file in CACHE_DIR. Keys can carry request values (slate ids, seasons), so separators are
+    replaced and the result must still resolve inside CACHE_DIR; anything else raises ValueError."""
+    safe = key
+    for ch in ("/", "\\", ":", "?", "&", "\0"):
+        safe = safe.replace(ch, "_")
+    base = os.path.realpath(CACHE_DIR)
+    full = os.path.realpath(os.path.join(base, f"{safe}.json"))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"cache key escapes the cache directory: {key!r}")
+    return Path(full)
 
 
 def _read_disk(key: str, ttl_seconds: float | None) -> Any | None:

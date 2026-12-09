@@ -185,3 +185,9 @@ def test_failed_disk_write_keeps_the_previous_copy(tmp_path):
         cache._write_disk("keep", {"v": object()})   # not JSON-serializable: fails mid-write
     assert sorted(p.read_text() for p in tmp_path.iterdir()) == before
     assert not list(tmp_path.glob("*.tmp"))
+
+
+@pytest.mark.parametrize("key", ["../../etc/passwd", "..\\..\\x", "a/../../b", "slate:1?x=../y", "nul\0byte"])
+def test_cache_keys_never_leave_the_cache_dir(tmp_path, key):
+    path = cache._cache_path(key)
+    assert path.parent == tmp_path.resolve()
