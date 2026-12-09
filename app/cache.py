@@ -14,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import functools
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any, Awaitable, Callable
@@ -59,11 +60,17 @@ def _remember(key: str, value: Any, memory: bool) -> None:
 
 
 def _write_disk(key: str, value: Any) -> None:
+    """Write to a temp file and swap it in, so a crash or a concurrent reader never sees half a file."""
+    path = _cache_path(key)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     try:
-        with _cache_path(key).open("w") as f:
+        with tmp.open("w") as f:
             json.dump(value, f)
+        os.replace(tmp, path)
     except OSError:
         pass
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 async def _fetch_and_store(key: str, fetch_fn: Callable[[], Awaitable[Any]], memory: bool = True) -> Any:

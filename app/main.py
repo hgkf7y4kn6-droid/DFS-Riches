@@ -503,7 +503,7 @@ async def api_recap(season: Annotated[int | None, Query(ge=2000, le=2100)] = Non
     try:
         return await recap_module.week_recap(season, week)
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Could not build the recap: {exc}") from exc
+        raise _upstream_failure("Could not build the recap", exc) from exc
 
 
 @app.get("/api/breakdown/game/{game_id}", response_model=GameDetail)

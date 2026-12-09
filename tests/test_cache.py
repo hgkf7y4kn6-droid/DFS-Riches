@@ -151,3 +151,18 @@ async def test_a_failed_refresh_serving_old_data_is_reported(tmp_path, monkeypat
 
 async def _value(v):
     return v
+
+
+def test_disk_write_is_atomic_and_leaves_no_temp_file(tmp_path):
+    cache._write_disk("atomic", {"a": 1})
+    assert cache._read_disk("atomic", None) == {"a": 1}
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_failed_disk_write_keeps_the_previous_copy(tmp_path):
+    cache._write_disk("keep", {"v": 1})
+    before = sorted(p.read_text() for p in tmp_path.iterdir())
+    with pytest.raises(TypeError):
+        cache._write_disk("keep", {"v": object()})   # not JSON-serializable: fails mid-write
+    assert sorted(p.read_text() for p in tmp_path.iterdir()) == before
+    assert not list(tmp_path.glob("*.tmp"))
