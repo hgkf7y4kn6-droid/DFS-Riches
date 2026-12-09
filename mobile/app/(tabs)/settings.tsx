@@ -222,6 +222,9 @@ export default function SettingsScreen() {
                 : ''
             }`}
           />
+          <Row label="Privacy Policy" value="›" onPress={() => router.push('/legal/privacy')} />
+          <Row label="Terms of Service" value="›" onPress={() => router.push('/legal/terms')} />
+          <Row label="Play responsibly" value="Help: 1-800-GAMBLER ›" onPress={() => router.push('/legal/responsible-play')} />
           <Row label="Data" value="DraftKings, Sleeper, nflverse" />
           <Row label="Weather" value="Open-Meteo.com (CC BY 4.0), National Weather Service" last />
         </View>
