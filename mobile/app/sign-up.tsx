@@ -152,6 +152,13 @@ export default function SignUpScreen() {
       {/* Clerk's bot protection (CAPTCHA) renders here on the web. */}
       {Platform.OS === 'web' && step === 'details' ? <View nativeID="clerk-captcha" className="mb-2" /> : null}
       <SubmitButton label={coding ? 'Verify and continue' : step === 'more' ? 'Finish' : 'Create account'} onPress={submit} busy={busy} ready={isLoaded} />
+      {step === 'details' && !coding ? (
+        <Text className="check-label mt-3 text-center">
+          By creating an account you agree to the{' '}
+          <Link href="/legal/terms" className="link-text">Terms</Link> and{' '}
+          <Link href="/legal/privacy" className="link-text">Privacy Policy</Link>.
+        </Text>
+      ) : null}
     </AuthShell>
   );
 }
