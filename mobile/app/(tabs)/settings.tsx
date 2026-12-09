@@ -1,4 +1,4 @@
-import { useAuth, useUser } from '@clerk/expo';
+import { useAuth } from '@clerk/expo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
@@ -78,7 +78,6 @@ export default function SettingsScreen() {
   const { showIntro, startHereHidden, setStartHereHidden } = useOnboarding();
   const { plan } = useAccountSync();
   const { getToken, signOut } = useAuth();
-  const { user } = useUser();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [proOpen, setProOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -89,8 +88,10 @@ export default function SettingsScreen() {
     try {
       const token = await getToken();
       if (!token) throw new Error('Not signed in');
+      // Closes the Riches Analytics account and its data. The sign-in itself is shared with other
+      // Riches Digital Ventures apps (KaventaFi), so it is never deleted from here.
       const res = await deleteAccount(token);
-      if (!res.deleted_account) await user?.delete();
+      if (!res.deleted_account) throw new Error('The server could not close the account');
       track('account_deleted');
       const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith('dfsriches:'));
       await AsyncStorage.multiRemove(keys);
@@ -194,7 +195,7 @@ export default function SettingsScreen() {
             onPress={() => confirm('Clear contest entries?', 'Your balance card and profit/loss history will reset.', clear)}
           />
           <Row
-            label={deleting ? 'Deleting your account…' : 'Delete account'}
+            label={deleting ? 'Deleting your account…' : 'Delete Riches Analytics account'}
             value="Account and all its data"
             danger
             onPress={
@@ -203,7 +204,7 @@ export default function SettingsScreen() {
                 : () =>
                     confirm(
                       'Delete your account?',
-                      'Your account, saved lineups, contest entries, pool tags and settings are deleted for good. This cannot be undone.',
+                      'Your Riches Analytics account, saved lineups, contest entries, pool tags and settings are deleted for good. This cannot be undone. Your Riches Digital Ventures sign-in stays, so you can still use our other apps with it.',
                       removeAccount,
                     )
             }

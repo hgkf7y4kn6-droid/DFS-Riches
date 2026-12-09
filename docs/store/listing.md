@@ -7,9 +7,10 @@ Bracketed items need your decision. Nothing has been entered in either console.
 
 1. **Store name: Riches Analytics** (decided 9 Dec; `mobile/app.json` updated). Publisher: Riches Digital Ventures.
    Do not put "DraftKings" or "FanDuel" in the name, subtitle, icon or keywords (Apple 5.2.1, Play impersonation policy).
-2. **Paid tiers.** Pro and Hall of Fame are granted to every account today and nothing is sold. If you sell them
-   in the mobile apps, it must be Apple In-App Purchase / Google Play Billing (Apple 3.1.1). Until then, don't
-   mention prices or "upgrade" in the listing.
+2. **Paid tiers: subscriptions** (decided 9 Dec). In the iPhone and Android apps Pro / Hall of Fame must be
+   sold through Apple In-App Purchase / Google Play Billing (Apple 3.1.1). Plan: one RevenueCat account,
+   a Riches Analytics project, the Clerk user id as `appUserID`, entitlement `pro` (same as KaventaFi;
+   see "Register the native apps in Clerk" below and the KaventaFi STORE_SETUP.md). Not built yet.
 3. **Legal pages.** Fill every `[bracketed]` item in `docs/legal/*.md`, have them reviewed, run
    `python -m scripts.sync_legal`, deploy. Then the URLs below are live.
 
@@ -45,7 +46,10 @@ Bracketed items need your decision. Nothing has been entered in either console.
 - **iPhone only** (`supportsTablet: false`): only 6.9" (and optionally 6.5") iPhone screenshots are needed.
 - **Export compliance:** answered in the build (`ITSAppUsesNonExemptEncryption = false`).
 - **Sign-in:** email or SMS code through Clerk. No third-party social login, so Sign in with Apple is not required.
-- **Account deletion:** Settings → Delete account (deletes saved data and the Clerk account). ✓ Guideline 5.1.1(v).
+- **Account deletion:** Settings → Delete Riches Analytics account deletes the app account and all its data.
+  The shared Riches Digital Ventures sign-in (also used by KaventaFi) stays, and the dialog and privacy
+  policy say so; deleting the sign-in itself is by email for now. Apple accepts app-scoped deletion when
+  it is disclosed, but a reviewer may still ask: the review notes should mention it.
 - **Review notes (draft):**
   > The app is a research tool for NFL daily fantasy sports. It doesn't take entries, payments or wagers and
   > links to no sportsbook. Sign-in uses a one-time code: please use the demo account below, whose code is
@@ -102,3 +106,29 @@ Bracketed items need your decision. Nothing has been entered in either console.
 Deleting an account removes the Clerk account and saved data, but **PostHog events stay** under the account's
 internal ID. Either delete the PostHog person on account deletion (needs a PostHog personal API key on the
 server) or say so in the privacy policy, as the draft's bracketed note explains.
+
+## Register the native apps in Clerk
+
+Riches Analytics signs in against the shared production instance `clerk.richesdigitalventures.com`
+(the `pk_live_` key in `mobile/constants/config.ts`). In the Clerk Dashboard, on that application's
+**Production** instance → **Configure → Native applications**:
+
+1. Make sure **Native API** is on (native sign-in fails with `native_api_disabled` otherwise).
+2. **iOS → Add:** Team ID = your Apple Developer Team ID (developer.apple.com → Membership),
+   Bundle ID = `com.dfsriches.app`.
+3. **Android → Add:** package `com.dfsriches.app` and SHA-256 fingerprints: the upload key from
+   `npx eas-cli@latest credentials -p android`, plus the Play App Signing key from Play Console →
+   Setup → App signing (after the first upload).
+4. The KaventaFi entries go on the same instance; one instance holds several apps.
+5. Sign-in is email/SMS code, so no SSO redirect allowlist is needed today. If Google sign-in is ever
+   added on iOS, Sign in with Apple becomes required (4.8).
+6. Optional: Compliance → Legal consent → the /legal/privacy and /legal/terms URLs once published.
+7. Test with an EAS `preview` build: sign in with an existing account; it should keep its data.
+
+## Follow-up for shared identity (needs your approval: changes production user data)
+
+- `public_metadata.plan` (pro / hof) and `role` are written on the **shared** Clerk user, so they read as
+  if they applied to every app. Move them under `public_metadata.apps.riches_analytics` (with
+  `{account_id, status}`, the key KaventaFi's plan proposes), with a one-off migration and a session-token
+  claim change in Clerk. Until then KaventaFi must not read `plan`.
+- Delete the Clerk user only when no app account is left open (both apps report to `apps.*` first).

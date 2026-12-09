@@ -296,3 +296,21 @@ def test_the_founding_grant_never_downgrades_a_hall_of_fame_member(monkeypatch):
         return users if method == "GET" else {}
     monkeypatch.setattr(accounts, "_clerk", clerk)
     assert asyncio.run(accounts.grant_founding_pro())["granted"] == 0 and "PATCH" not in calls
+
+
+def test_delete_account_closes_the_app_account_but_keeps_the_shared_sign_in(monkeypatch):
+    """Centralized identity: the Clerk user is shared with KaventaFi, so deleting the Riches Analytics account
+    clears only its data and must never call DELETE /users/{id}."""
+    import asyncio
+    calls = []
+
+    async def fake_clerk(method, path, body=None):
+        calls.append((method, path, body))
+        return {}
+    monkeypatch.setattr(accounts, "_clerk", fake_clerk)
+    monkeypatch.setattr(accounts, "_secret", lambda: "sk_test_x")
+    monkeypatch.setattr(accounts, "storage_mode", lambda: "clerk")
+    out = asyncio.run(accounts.delete_account("u_1"))
+    assert out["deleted_account"] is True and out["identity_kept"] is True   # older builds skip user.delete() on True
+    assert calls == [("PATCH", "/users/u_1/metadata", {"private_metadata": {"dfsriches": None}})]
+    assert not any(m == "DELETE" for m, _, _ in calls)

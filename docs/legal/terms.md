@@ -36,8 +36,13 @@ or other users; and don't use the service for anything unlawful.
 
 ## Paid plans
 
-[If/when Pro launches: price, billing period, renewal and cancellation terms, refunds,
-and where subscriptions bought through the App Store or Google Play are managed.]
+Some features need a paid plan (Pro or Hall of Fame). In the iPhone and Android apps, plans are
+sold as auto-renewing subscriptions through Apple or Google: the price and billing period are shown
+before you buy, payment is charged to your store account, and the subscription renews automatically
+unless you turn off auto-renew at least 24 hours before the end of the current period. Manage or cancel
+it in your device's account settings. Refunds are handled by Apple or Google under their policies.
+Deleting your Riches Analytics account does not cancel a store subscription. [Prices; whether a free
+trial is offered.]
 
 ## Third-party data
 
@@ -48,7 +53,7 @@ providers' terms may also apply.
 
 We may change, suspend or stop features. We may suspend or close accounts that break
 these terms. You can stop using the service and delete your account at any time
-(Settings → Delete account).
+(Settings → Delete Riches Analytics account). Your Riches Digital Ventures sign-in is shared with our other apps and stays until you ask us to delete it.
 
 ## Disclaimers and liability
 

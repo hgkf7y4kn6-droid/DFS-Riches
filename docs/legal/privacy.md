@@ -5,6 +5,13 @@ _Last updated: [date]_
 Riches Analytics is a product of Riches Digital Ventures ("we", "us"). It provides NFL daily fantasy sports research tools: projections,
 ownership estimates and a lineup builder, on the web and in our mobile apps.
 
+## One sign-in, separate app accounts
+
+Riches Digital Ventures makes more than one app (for example Riches Analytics and KaventaFi). You use
+one sign-in for all of them. Your sign-in (email address, phone number if you use it, and sign-in method)
+is shared; what you store in Riches Analytics belongs to your **Riches Analytics account** and is never
+shared with our other apps.
+
 ## What we collect
 
 **Account information.** When you create an account we collect your email address
@@ -22,9 +29,10 @@ you to every device.
 crash and error reports, and feedback you send us. These are tied to your account's
 internal ID, not your email address.
 
-We do not collect payment card details ourselves. [If/when paid plans launch: payments
-are processed by [Stripe / Apple / Google], which handle your card details under their
-own privacy policies.]
+**Subscriptions.** If you subscribe in the iPhone or Android app, Apple or Google takes the payment
+and we never see your card details. We (through RevenueCat, which manages in-app subscriptions for us)
+receive your subscription status, product, renewal dates and a store transaction id, tied to your
+account's internal ID.
 
 ## How we use it
 
@@ -38,12 +46,12 @@ advertising.
 
 ## Who processes it for us
 
-- **Clerk** — sign-in and account management
+- **Clerk** — sign-in and account management (shared across Riches Digital Ventures apps)
 - **Neon** — database hosting for your saved data
 - **Render** — application hosting
 - **PostHog** — product analytics and error tracking
 - **Expo** — delivering app updates
-- [Payment processor, if applicable]
+- **Apple App Store / Google Play and RevenueCat** — in-app subscriptions (only if you subscribe)
 
 Each processes data only to provide its service to us.
 
@@ -52,11 +60,13 @@ Each processes data only to provide its service to us.
 Saved lineups and player tags are kept for the most recent [6] weeks on regular
 accounts; contest entries and preferences are kept until you delete them.
 
-You can delete your account at any time in **Settings → Delete account**. That deletes
-your account and all the data you saved with us. [Analytics records: the app doesn't
-delete them automatically today; they stay in PostHog under the account's internal ID,
-with no email or name. If you promise deletion here, delete the person in PostHog when an
-account is deleted.] You can also email us at
+You can delete your Riches Analytics account at any time in **Settings → Delete Riches Analytics
+account**. That deletes the account and all the data you saved in Riches Analytics. Your Riches Digital
+Ventures sign-in stays so you can keep using our other apps; to delete the sign-in too, email us. An
+active App Store or Google Play subscription is billed by the store, so cancel it in your device's
+settings. [Analytics records: the app doesn't delete them automatically today; they stay in PostHog
+under the account's internal ID, with no email or name. If you promise deletion here, delete the person
+in PostHog when an account is deleted.] You can also email us at
 [support email] to request a copy or deletion of your data.
 
 ## Children
