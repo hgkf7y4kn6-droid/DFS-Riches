@@ -430,6 +430,12 @@
           "draft_group_id": 157854,
           "label": "Showdown - Thu Night (MIN @ NE)"
         }
+      },
+      "classic_afternoon": {
+        "draft_group_id": 157851,
+        "label": "Classic - Sunday Afternoon Only (3 games)",
+        "first_kickoff": "2026-12-13T21:05:00+00:00",
+        "last_kickoff": "2026-12-13T21:25:00+00:00"
       }
     }
   }
