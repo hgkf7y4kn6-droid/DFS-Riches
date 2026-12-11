@@ -248,7 +248,7 @@ def game_features(away: str, home: str, est: dict, league: dict, *, total_line: 
                   rest: tuple[float | None, float | None], floor24: dict[str, float],
                   def_out: dict[str, int] | None = None) -> tuple[dict, dict] | None:
     """(total features, margin features) for one game. spread_line: the home team's expected margin;
-    def_out: each team's defensive starters out (of its 4 linemen, 2 linebackers and 4 defensive backs)."""
+    def_out: each team's defensive starters out (app.game_model.starter_shares: front seven and secondary)."""
     a, h = est.get(away), est.get(home)
     if not a or not h:
         return None
@@ -407,13 +407,22 @@ def checklist(a: dict, h: dict, lg: dict, tot: dict, model: dict | None = None) 
 # --------------------------------------------------------------------------- live
 BREAK_EVEN = 0.524          # a side has to win this often at -110 to pay
 OL_POSITIONS = ("OL", "T", "G", "C")
-# defensive units: (snap-count positions, starters)
-DEF_UNITS = {"DL": (("DE", "DT", "DL", "NT"), 4), "LB": (("LB", "ILB", "OLB", "MLB"), 2),
-             "DB": (("CB", "S", "SS", "FS", "DB"), 4)}
+# defensive units: (snap-count positions, most starters counted). Starters are picked by snap share, not by a fixed
+# count per unit, so an edge rusher listed as an outside linebacker (OLB) or end (DE) counts in the front seven.
+DEF_UNITS = {"DL": (("DE", "DT", "DL", "NT"), 7), "LB": (("LB", "ILB", "OLB", "MLB"), 7),
+             "DB": (("CB", "S", "SS", "FS", "DB"), 5)}
 FRONT7 = ("DL", "LB")
+# At most this many front-seven starters (linemen, edge rushers and linebackers together).
+FRONT7_MAX = 7
+# A defensive starter averages at least this share of his team's defensive snaps over its last three games (a game
+# he missed counts as zero) ...
+STARTER_MIN_SHARE = 0.5
+# ... and is out of a finished game when he played under this fraction of his usual share (a starter who left early
+# with an injury was not really there).
+PLAYED_MIN_FRACTION = 0.5
 # Corners, tracked on their own (inside the DB unit above): the 2 with the most defensive snaps over the last three
-# games. With one out, short-area receivers and workhorse pass-catching backs beat their projections
-# (scripts/test_defensive_injuries.py); app.player_model reads it for receivers.
+# games, among those who pass the starter share. With one out, short-area receivers and workhorse pass-catching backs
+# beat their projections (scripts/test_defensive_injuries.py); app.player_model reads it for receivers.
 CB_POSITIONS, CB_STARTERS = ("CB",), 2
 
 
@@ -465,29 +474,87 @@ def ol_starters(snaps: dict, team: str, week: int, n: int = 5) -> list[str]:
     return sorted(tot, key=lambda p: -tot[p])[:n]
 
 
-def def_starters(dsnaps: dict[str, dict], team: str, week: int) -> dict[str, list[str]]:
-    """{unit: starters} -- each defensive unit's DEF_UNITS[unit][1] players with the most defensive snaps over the
-    team's last three games. dsnaps: {unit: {(week, team): {player: defensive snaps}}}."""
-    return {u: ol_starters(dsnaps.get(u) or {}, team, week, n) for u, (_, n) in DEF_UNITS.items()}
+def _team_snaps(dsnaps: dict[str, dict], w: int, team: str) -> float:
+    """The team's defensive snaps in week w: the most any of its defenders played (someone is on the field for all)."""
+    return max((s for u in DEF_UNITS for s in ((dsnaps.get(u) or {}).get((w, team)) or {}).values()), default=0.0)
 
 
-def def_out_played(dsnaps: dict[str, dict], team: str, week: int) -> dict[str, int]:
-    """{unit: starters who played no defensive snaps} in a finished game (0s when the game has no snap counts)."""
-    out = {}
-    for u, starters in def_starters(dsnaps, team, week).items():
-        played = (dsnaps.get(u) or {}).get((week, team))
-        out[u] = sum(1 for p in starters if (played.get(p) or 0) <= 0) if starters and played is not None else 0
+def _shares(dsnaps: dict[str, dict], units, team: str, week: int) -> dict[str, tuple[str, float]]:
+    """{player: (unit, average share of the team's defensive snaps)} over the team's last three games before `week`."""
+    weeks = sorted({w for u in units for (w, t) in (dsnaps.get(u) or {}) if t == team and w < week})[-3:]
+    tot: dict[str, tuple[str, float]] = {}
+    for w in weeks:
+        n = _team_snaps(dsnaps, w, team)
+        if n <= 0:
+            continue
+        for u in units:
+            for p, s in ((dsnaps.get(u) or {}).get((w, team)) or {}).items():
+                prev = tot.get(p, (u, 0.0))[1]
+                tot[p] = (u, prev + s / n / len(weeks))
+    return tot
+
+
+def starter_shares(dsnaps: dict[str, dict], team: str, week: int) -> dict[str, dict[str, float]]:
+    """{unit: {starter: usual share of defensive snaps}}: every defender at STARTER_MIN_SHARE or more over the team's
+    last three games, the front seven (linemen, edge rushers and linebackers together) capped at FRONT7_MAX and the
+    secondary at its unit cap, highest share first."""
+    out: dict[str, dict[str, float]] = {u: {} for u in DEF_UNITS}
+    for units, cap in ((FRONT7, FRONT7_MAX), (("DB",), DEF_UNITS["DB"][1])):
+        shares = _shares(dsnaps, units, team, week)
+        top = sorted((p for p in shares if shares[p][1] >= STARTER_MIN_SHARE), key=lambda p: -shares[p][1])[:cap]
+        for p in top:
+            out[shares[p][0]][p] = shares[p][1]
     return out
 
 
+def def_starters(dsnaps: dict[str, dict], team: str, week: int) -> dict[str, list[str]]:
+    """{unit: starters} -- see starter_shares. dsnaps: {unit: {(week, team): {player: defensive snaps}}}."""
+    return {u: list(v) for u, v in starter_shares(dsnaps, team, week).items()}
+
+
+def _missed(played: dict, team_snaps: float, p: str, usual: float) -> bool:
+    """A starter missed a finished game when he played under PLAYED_MIN_FRACTION of his usual snap share."""
+    return team_snaps <= 0 or (played.get(p) or 0) / team_snaps < PLAYED_MIN_FRACTION * usual
+
+
+def def_out_played(dsnaps: dict[str, dict], team: str, week: int) -> dict[str, int]:
+    """{unit: starters who sat out a finished game or played under half their usual share} (0s when the game has no
+    snap counts)."""
+    if not any((week, team) in (dsnaps.get(u) or {}) for u in DEF_UNITS):
+        return {u: 0 for u in DEF_UNITS}
+    n = _team_snaps(dsnaps, week, team)
+    played = {p: s for u in DEF_UNITS for p, s in ((dsnaps.get(u) or {}).get((week, team)) or {}).items()}
+    return {u: sum(1 for p, usual in st.items() if _missed(played, n, p, usual))
+            for u, st in starter_shares(dsnaps, team, week).items()}
+
+
+def _cb_shares(dsnaps: dict[str, dict], team: str, week: int) -> dict[str, float]:
+    cb = {"CB": dsnaps.get("CB") or {}}
+    # shares of the team's defensive snaps: the whole defense sets the team's snap count
+    weeks = sorted({w for (w, t) in cb["CB"] if t == team and w < week})[-3:]
+    tot: dict[str, float] = {}
+    for w in weeks:
+        n = _team_snaps(dsnaps, w, team) or max((cb["CB"].get((w, team)) or {}).values(), default=0.0)
+        if n <= 0:
+            continue
+        for p, s in (cb["CB"].get((w, team)) or {}).items():
+            tot[p] = tot.get(p, 0.0) + s / n / len(weeks)
+    top = sorted((p for p in tot if tot[p] >= STARTER_MIN_SHARE), key=lambda p: -tot[p])[:CB_STARTERS]
+    return {p: tot[p] for p in top}
+
+
 def cb_starters(dsnaps: dict[str, dict], team: str, week: int) -> list[str]:
-    return ol_starters(dsnaps.get("CB") or {}, team, week, CB_STARTERS)
+    return list(_cb_shares(dsnaps, team, week))
 
 
 def cb_out_played(dsnaps: dict[str, dict], team: str, week: int) -> int:
-    """Starting corners who played no defensive snaps in a finished game (0 when the game has no snap counts)."""
-    starters, played = cb_starters(dsnaps, team, week), (dsnaps.get("CB") or {}).get((week, team))
-    return sum(1 for p in starters if (played.get(p) or 0) <= 0) if starters and played is not None else 0
+    """Starting corners who sat out a finished game or played under half their usual share (0 when the game has no
+    snap counts)."""
+    played = (dsnaps.get("CB") or {}).get((week, team))
+    if played is None:
+        return 0
+    n = _team_snaps(dsnaps, week, team) or max(played.values(), default=0.0)
+    return sum(1 for p, usual in _cb_shares(dsnaps, team, week).items() if _missed(played, n, p, usual))
 
 
 def ol_out_played(snaps: dict, team: str, week: int) -> int:
@@ -573,7 +640,7 @@ async def week_games(season: int, week: int, lines: dict[str, tuple[float | None
             "qbs": {nc.to_app_team(t): {"name": r.get(f"{side}_qb_name"), "dropback_epa": round(qb[t][0], 3),
                                         "dropbacks": int(qb[t][1])} for t, side in ((a, "away"), (h, "home"))},
             "ol_out": {nc.to_app_team(t): n for t, n in ol.items()},
-            # each defense's starters out by unit (DL of 4, LB of 2, DB of 4)
+            # each defense's starters out by unit (starter_shares: half the snaps or more; front seven incl. edge rushers)
             "def_out": {nc.to_app_team(t): v for t, v in dout.items()},
             # each defense's starting corners out
             "cb_out": {nc.to_app_team(t): n for t, n in cb.items()},

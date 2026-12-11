@@ -123,7 +123,7 @@ def features(h: dict[int, dict] | None, week: int, proj: float, position: str, i
              opp_cb_out: float = 0.0, vac: dict | None = None) -> dict:
     """spread: the team's expected margin (positive = favored); opp_pressure: the opponent's four-man sack + QB-hit
     rate above the league (app.game_model, shrunk toward last season); ol_out: own offensive-line starters out;
-    front7_out: the opponent's front-seven starters out (4 linemen + 2 linebackers), an input for running backs;
+    front7_out: the opponent's front-seven starters out (linemen, edge rushers and linebackers at half the snaps or more; app.game_model.starter_shares), an input for running backs;
     line: Sleeper's projected stat line (a workhorse pass-catching back's carries and targets); opp_explosive: the
     opponent's explosive-play rate allowed above the league (app.game_model), an input for receivers; opp_cb_out: the
     opponent's starting corners out (app.game_model), an input for wide receivers; vac: his team's shares vacated by
