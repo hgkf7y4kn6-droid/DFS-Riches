@@ -15,19 +15,20 @@ def _dsnaps(weeks: dict[int, dict]) -> dict:
     return out
 
 
-# 60 defensive snaps a game: three linemen, an edge rusher listed as OLB, two inside linebackers and a part-timer.
+# 60 defensive snaps a game: three linemen, an edge rusher listed as OLB, two inside linebackers, a rotational
+# rusher (20 snaps, a third) and two part-timers.
 FULL = _week({"dt1": 50, "dt2": 40, "de1": 45, "dt3": 10},
-             {"edge": 48, "ilb1": 60, "ilb2": 55, "rot": 20},
+             {"edge": 48, "ilb1": 60, "ilb2": 55, "rot": 20, "spec": 12},
              {"cb1": 60, "cb2": 58, "s1": 60, "s2": 59})
 
 
 def test_edge_rusher_listed_as_olb_is_a_front_seven_starter():
     ds = _dsnaps({1: FULL, 2: FULL, 3: FULL})
     st = gm.starter_shares(ds, "MIN", 4)
-    assert "edge" in st["LB"]                       # three linebackers start: no fixed two-linebacker cap
-    assert set(st["LB"]) == {"edge", "ilb1", "ilb2"}
+    assert "edge" in st["LB"]                       # no fixed two-linebacker cap
+    assert set(st["LB"]) == {"edge", "ilb1", "ilb2", "rot"}   # a third of the snaps: a rotational starter
     assert set(st["DL"]) == {"dt1", "dt2", "de1"}
-    assert "dt3" not in st["DL"] and "rot" not in st["LB"]   # under half the snaps: not starters
+    assert "dt3" not in st["DL"] and "spec" not in st["LB"]  # under a quarter of the snaps: not starters
 
 
 def test_front_seven_is_capped_at_seven_highest_share():
@@ -40,13 +41,13 @@ def test_front_seven_is_capped_at_seven_highest_share():
 
 
 def test_a_starter_who_left_early_counts_as_out():
-    hurt = _week({"dt1": 50, "dt2": 40, "de1": 45}, {"edge": 12, "ilb1": 60, "ilb2": 55}, {"cb1": 60, "cb2": 58, "s1": 60, "s2": 59})
+    hurt = _week({"dt1": 50, "dt2": 40, "de1": 45}, {"edge": 12, "ilb1": 60, "ilb2": 55, "rot": 20}, {"cb1": 60, "cb2": 58, "s1": 60, "s2": 59})
     ds = _dsnaps({1: FULL, 2: FULL, 3: FULL, 4: hurt})
     assert gm.def_out_played(ds, "MIN", 4) == {"DL": 0, "LB": 1, "DB": 0}    # 12 of 60 snaps: under half his usual 80%
 
 
 def test_a_starter_who_played_most_of_the_game_is_not_out():
-    light = _week({"dt1": 50, "dt2": 40, "de1": 45}, {"edge": 30, "ilb1": 60, "ilb2": 55}, {"cb1": 60, "cb2": 58, "s1": 60, "s2": 59})
+    light = _week({"dt1": 50, "dt2": 40, "de1": 45}, {"edge": 30, "ilb1": 60, "ilb2": 55, "rot": 20}, {"cb1": 60, "cb2": 58, "s1": 60, "s2": 59})
     ds = _dsnaps({1: FULL, 2: FULL, 3: FULL, 4: light})
     assert gm.def_out_played(ds, "MIN", 4) == {"DL": 0, "LB": 0, "DB": 0}    # 30 of 60: half the snaps, still played
 

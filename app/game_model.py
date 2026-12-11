@@ -415,8 +415,10 @@ FRONT7 = ("DL", "LB")
 # At most this many front-seven starters (linemen, edge rushers and linebackers together).
 FRONT7_MAX = 7
 # A defensive starter averages at least this share of his team's defensive snaps over its last three games (a game
-# he missed counts as zero) ...
-STARTER_MIN_SHARE = 0.5
+# he missed counts as zero), so rotation players count; with FRONT7_MAX that is the seven busiest front-seven players.
+# Player-model refits, 2026 weeks 2-13 held out: 25% (also 10-40%) MAE 5.316, running backs 5.250; 50% 5.318 / 5.258;
+# 25% with a front-seven cap of 9: 5.319 / 5.262 ...
+STARTER_MIN_SHARE = 0.25
 # ... and is out of a finished game when he played under this fraction of his usual share (a starter who left early
 # with an injury was not really there).
 PLAYED_MIN_FRACTION = 0.5
