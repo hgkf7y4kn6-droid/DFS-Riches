@@ -50,6 +50,18 @@ export function LeverageProvider({ children }: { children: ReactNode }) {
   const [wanted, setWanted] = useState<string[]>([]);
   const [loaded, setLoaded] = useState<Record<string, SlateLeverage>>({});
   const started = useRef(new Set<string>());
+  // A failed load is retried on its own (a deploy or a dropped connection must not hide a slate's leverage until the
+  // page reloads), and a "not available yet" answer is asked again once it is a minute old.
+  const failures = useRef(new Map<string, number>());
+  const answeredAt = useRef(new Map<string, number>());
+  const [retry, setRetry] = useState(0);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   const keyFor = useCallback(
     (slateId?: string | null) => {
       const id = slateId ?? defaultSlate;
@@ -65,10 +77,21 @@ export function LeverageProvider({ children }: { children: ReactNode }) {
       started.current.add(key);
       const [s, w, ...rest] = key.split(':');
       getSlateLeverage(Number(s), Number(w), rest.join(':'))
-        .then((d) => setLoaded((prev) => ({ ...prev, [key]: d })))
-        .catch(() => started.current.delete(key));       // try again the next time a badge asks
+        .then((d) => {
+          failures.current.delete(key);
+          answeredAt.current.set(key, Date.now());
+          setLoaded((prev) => ({ ...prev, [key]: d }));
+        })
+        .catch(() => {
+          started.current.delete(key);
+          const n = (failures.current.get(key) ?? 0) + 1;
+          failures.current.set(key, n);
+          // 3 s, 9 s, 27 s, then every minute, 8 tries in all; after that the next badge to ask starts it over.
+          if (n < 8 && mounted.current) setTimeout(() => mounted.current && setRetry((r) => r + 1), Math.min(3000 * 3 ** (n - 1), 60_000));
+          else failures.current.delete(key);
+        });
     }
-  }, [wanted, isLocked]);
+  }, [wanted, isLocked, retry]);
 
   const maps = useMemo(() => {
     const out: Record<string, SlateMaps> = {};
@@ -101,9 +124,19 @@ export function LeverageProvider({ children }: { children: ReactNode }) {
   const request = useCallback(
     (slateId?: string | null) => {
       const key = keyFor(slateId);
-      if (key) setWanted((prev) => (prev.includes(key) ? prev : [...prev, key]));
+      if (!key) return;
+      // Not available last time (no salaries or no model yet): ask again once that answer is a minute old.
+      const at = answeredAt.current.get(key);
+      if (loaded[key] && !loaded[key].available && at != null && Date.now() - at > 60_000 && started.current.has(key)) {
+        started.current.delete(key);
+        answeredAt.current.delete(key);
+        setRetry((r) => r + 1);
+      } else if (!loaded[key] && !started.current.has(key) && !failures.current.has(key)) {
+        setRetry((r) => r + 1);     // its retries ran out earlier: this badge starts them over
+      }
+      setWanted((prev) => (prev.includes(key) ? prev : [...prev, key]));
     },
-    [keyFor],
+    [keyFor, loaded],
   );
   // One explainer for every badge on screen.
   const [shown, setShown] = useState<LeverageExplanation | null>(null);
