@@ -377,20 +377,39 @@ def posterior(players: list[dict], obs: list[dict], learning: dict, *, now: date
 
 
 # ------------------------------------------------------ Monte Carlo
+# Rows of draws (and columns, for the percentiles) handled at a time: the sort and rank temporaries stay a tenth of the
+# full 10,000 x players arrays (~100 MB at once on a big slate otherwise). Same numbers as all at once.
+SIM_CHUNK = 1_000
+PCT_CHUNK = 64
+
+
 def simulate(details: dict[str, dict], keys: list[str], seed: int = 7) -> dict:
-    """N_SIMS posterior draws per player -> summaries and ownership-rank odds (vectorized)."""
+    """N_SIMS posterior draws per player -> summaries and ownership-rank odds (vectorized, in row chunks)."""
     rng = np.random.default_rng(seed)
     a = np.array([details[k]["alpha"] for k in keys], dtype=float)
     b = np.array([details[k]["beta"] for k in keys], dtype=float)
-    draws = rng.beta(a, b, size=(N_SIMS, len(keys))).astype(np.float32)
-    order = np.argsort(-draws, axis=1)
-    ranks = np.empty(order.shape, dtype=np.int32)
-    ranks[np.arange(N_SIMS)[:, None], order] = np.arange(1, len(keys) + 1, dtype=np.int32)[None, :]
-    q = np.percentile(draws, [2.5, 10, 25, 50, 75, 90, 97.5], axis=0)
+    m = len(keys)
+    draws = np.empty((N_SIMS, m), dtype=np.float32)
+    place = np.arange(1, m + 1, dtype=np.int32)
+    rank_sum = np.zeros(m, dtype=np.int64)
+    top_n = {k: np.zeros(m, dtype=np.int64) for k in (1, 3, 5, 10)}
+    for lo in range(0, N_SIMS, SIM_CHUNK):
+        hi = min(N_SIMS, lo + SIM_CHUNK)
+        d = draws[lo:hi]
+        d[...] = rng.beta(a, b, size=(hi - lo, m))
+        order = np.argsort(-d, axis=1)
+        ranks = np.empty(order.shape, dtype=np.int32)
+        ranks[np.arange(hi - lo)[:, None], order] = place[None, :]
+        del order
+        rank_sum += ranks.sum(axis=0, dtype=np.int64)
+        for k in top_n:
+            top_n[k] += (ranks <= k).sum(axis=0)
+    q = np.concatenate([np.percentile(draws[:, c:c + PCT_CHUNK], [2.5, 10, 25, 50, 75, 90, 97.5], axis=0)
+                        for c in range(0, m, PCT_CHUNK)], axis=1) if m else np.zeros((7, 0))
     mean, sd = draws.mean(axis=0), draws.std(axis=0)
     over = {t: (draws > t).mean(axis=0) for t in THRESHOLDS}
-    top = {k: (ranks <= k).mean(axis=0) for k in (1, 3, 5, 10)}
-    rank_mean = ranks.mean(axis=0)
+    top = {k: v / N_SIMS for k, v in top_n.items()}
+    rank_mean = rank_sum / N_SIMS
     mode = np.where((a > 1) & (b > 1), (a - 1) / np.maximum(a + b - 2, 1e-9), np.where(a <= 1, 0.0, 1.0))
     out = {}
     for j, k in enumerate(keys):

@@ -119,20 +119,25 @@ async def _warm_slates() -> None:
 
 async def _warm_current_slates() -> None:
     from app import prewarm
+    from app.cache import heavy_turn
 
     await asyncio.sleep(5)             # let the server answer its health check first
     try:
-        log.info("slate warm-up: %s", await prewarm.warm())
+        async with heavy_turn():       # each step takes a heavy-work turn, so visitors' requests interleave
+            log.info("slate warm-up: %s", await prewarm.warm())
     except Exception as exc:           # warming is best effort; requests still build everything on demand
         log.warning("slate warm-up failed: %s", exc)
     # Then the DFS model and both plays tabs for the default slate, so the first visitor doesn't wait on them.
     try:
         season, week = await current_season_week()
         version = _model_version()
-        await _dfs_model(season, week, None, "gpp", None, version)
-        await _dfs_model_without_props(season, week, None, "gpp", None, version)
+        async with heavy_turn():
+            await _dfs_model(season, week, None, "gpp", None, version)
+        async with heavy_turn():
+            await _dfs_model_without_props(season, week, None, "gpp", None, version)
         for contest in ("cash", "gpp"):
-            await _plays(season, week, None, contest, version)
+            async with heavy_turn():
+                await _plays(season, week, None, contest, version)
         log.info("model warm-up done for %s week %s", season, week)
     except Exception as exc:
         log.warning("model warm-up failed: %s", exc)
@@ -210,6 +215,21 @@ def _open_api(request: Request) -> bool:
 
 def sign_in_required() -> bool:
     return os.environ.get("REQUIRE_SIGN_IN", "1") != "0"
+
+
+# Routes that can rebuild the DFS model, a slate's player pool or a week's play-by-play data on a cold cache: they take
+# turns (app.cache.heavy_turn) so a burst of them can't exhaust the host's memory. Cached answers pass in milliseconds.
+HEAVY_API = re.compile(r"^/api/(dfs-model|plays|week|recap|pro-picks|defense-vs-position|breakdown|track-record|player-games"
+                       r"|contests/best|ownership/duplication|fd/|slates/[^/]+/(players|optimal|leverage|ownership|build))")
+
+
+@app.middleware("http")
+async def _heavy_turns(request: Request, call_next):
+    if HEAVY_API.match(request.url.path):
+        from app.cache import heavy_turn
+        async with heavy_turn():
+            return await call_next(request)
+    return await call_next(request)
 
 
 @app.middleware("http")
@@ -865,7 +885,7 @@ async def _slate_ownership(season: int, week: int, slate_id: str, version: tuple
         return {"available": False, "players": {}, "reason": "Ownership needs a DraftKings Classic slate with salaries."}
     model_slate = slate if slate.slate_type == "classic" else classic[0]
     await _dfs_model(season, week, model_slate.slate_id, "gpp", None, version)
-    state = dfs_model._STATE.get((season, week, model_slate.slate_id, "gpp"))
+    state = await dfs_model.state_for(season, week, model_slate.slate_id, "gpp")
     if state is None:
         return {"available": False, "players": {}, "reason": "The ownership model isn't available for this slate."}
     if slate.slate_type == "classic":
@@ -900,7 +920,7 @@ async def _slate_leverage(season: int, week: int, slate_id: str, version: tuple)
                     "reason": "Showdown leverage needs a DraftKings Classic slate with salaries."}
         model_slate = classic[0]
         await _dfs_model(season, week, model_slate.slate_id, "gpp", None, version)
-        state = dfs_model._STATE.get((season, week, model_slate.slate_id, "gpp"))
+        state = await dfs_model.state_for(season, week, model_slate.slate_id, "gpp")
         if state is None:
             return {"available": False, "slate_id": slate_id, "players": {}, "reason": "The ownership model isn't available for this slate."}
         _profiles, efficiency = await _efficiency(season, week)
@@ -1265,7 +1285,7 @@ async def api_ownership_duplication(request: Request, body: dict = Body(...)):
     except (KeyError, ValueError, TypeError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     await _dfs_model(season, week, slate_id, contest, None, _model_version())
-    state = dfs_model._STATE.get((season, week, slate_id, contest))
+    state = await dfs_model.state_for(season, week, slate_id, contest)
     if state is None:
         raise HTTPException(status_code=404, detail="Build the DFS model for this slate first")
     rep = await asyncio.to_thread(ownership_report.report, state, contest=contest, contest_size=size,

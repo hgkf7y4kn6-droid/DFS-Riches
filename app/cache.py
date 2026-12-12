@@ -12,11 +12,15 @@ in-flight fetch rather than each re-downloading/re-parsing it.
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import contextvars
 import functools
 import json
+import os
 import time
+import weakref
 from pathlib import Path
-from typing import Any, Awaitable, Callable
+from typing import Any, AsyncIterator, Awaitable, Callable
 
 from app import metrics
 from app.config import CACHE_DIR
@@ -133,6 +137,78 @@ async def cached_fetch(
             del _in_flight[key]
 
 
+# --------------------------------------------------------------------------- heavy work, a few at a time
+# A cold model build holds ~150-200 MB while it runs; on a 512 MB host (~300 MB at rest) two or three at once ran out
+# of memory (Render OOM kill, Dec 11: an app open after an 11-hour idle refreshed the model, slates and leverage
+# together). Heavy page requests (app.main) and background refreshes of memoized results take turns here.
+HEAVY_CONCURRENCY = max(1, int(os.environ.get("HEAVY_CONCURRENCY") or 1))
+_heavy_holding: contextvars.ContextVar[bool] = contextvars.ContextVar("heavy_holding", default=False)
+_heavy_sems: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = weakref.WeakKeyDictionary()
+
+
+def _heavy_sem() -> asyncio.Semaphore:
+    loop = asyncio.get_running_loop()
+    sem = _heavy_sems.get(loop)
+    if sem is None:
+        sem = _heavy_sems[loop] = asyncio.Semaphore(HEAVY_CONCURRENCY)
+    return sem
+
+
+@contextlib.asynccontextmanager
+async def heavy_turn() -> AsyncIterator[None]:
+    """Wait for a heavy-work turn (HEAVY_CONCURRENCY at a time). Work started inside a turn -- including tasks it
+    spawns, which inherit the turn -- doesn't wait again, so a turn never waits on itself."""
+    if _heavy_holding.get():
+        yield
+        return
+    global _heavy_waiting, _heavy_active
+    _heavy_waiting += 1
+    try:
+        await _heavy_sem().acquire()
+    finally:
+        _heavy_waiting -= 1
+    _heavy_active += 1
+    token = _heavy_holding.set(True)
+    started = time.perf_counter()
+    try:
+        yield
+    finally:
+        _heavy_holding.reset(token)
+        try:
+            # A real build (not a cache hit) leaves its scratch memory with the allocator: hand it back to the
+            # system before the next turn starts, so each build starts from the resting footprint.
+            if time.perf_counter() - started > TRIM_AFTER_SECONDS and _heavy_active == 1:
+                release_memory()
+        finally:
+            _heavy_active -= 1
+            _heavy_sem().release()
+
+
+_heavy_waiting = 0    # turns waiting, and turns running (one event loop: the server's)
+_heavy_active = 0
+
+
+TRIM_AFTER_SECONDS = 1.0
+
+
+def release_memory() -> None:
+    """Collect garbage and return freed heap pages to the OS (glibc malloc_trim; a no-op elsewhere)."""
+    import gc
+    gc.collect()
+    global _malloc_trim
+    if _malloc_trim is None:
+        try:
+            import ctypes
+            _malloc_trim = ctypes.CDLL("libc.so.6").malloc_trim
+        except (OSError, AttributeError):
+            _malloc_trim = False
+    if _malloc_trim:
+        _malloc_trim(0)
+
+
+_malloc_trim: Any = None
+
+
 def memoize_async(ttl_seconds: float, max_entries: int = 32, stale_seconds: float = 0):
     """In-memory memoization for an async function, keyed by its arguments.
     For deriving a Python object from data that's already cheap to fetch
@@ -143,7 +219,9 @@ def memoize_async(ttl_seconds: float, max_entries: int = 32, stale_seconds: floa
     (oldest evicted), so arbitrary request parameters can't grow memory.
     With stale_seconds, a result up to that much past its TTL is returned
     at once while a fresh one is computed in the background (stale while
-    revalidate), so a slow build is only ever waited on the first time."""
+    revalidate), so a slow build is only ever waited on the first time. That
+    background refresh waits for a heavy-work turn (heavy_turn) like a page
+    request, so refreshes can't pile up in memory at once."""
 
     def decorator(fn: Callable[..., Awaitable[Any]]) -> Callable[..., Awaitable[Any]]:
         store: dict[tuple, tuple[float, Any]] = {}
@@ -162,11 +240,26 @@ def memoize_async(ttl_seconds: float, max_entries: int = 32, stale_seconds: floa
             stale = hit is not None and now - hit[0] < ttl_seconds + stale_seconds
 
             task = in_flight.get(key)
+            # A caller holding a heavy turn must not wait on a refresh that is itself still waiting for a turn:
+            # it builds the value directly instead.
+            if task is not None and not stale and _heavy_holding.get() and getattr(task, "waiting_turn", False):
+                task = None
             if task is None:
+                refresh = stale
 
                 async def run() -> Any:
-                    started = time.perf_counter()
-                    value = await fn(*args, **kwargs)
+                    if refresh:
+                        # a background refresh takes its own turn, even when its caller holds one (it doesn't wait)
+                        _heavy_holding.set(False)
+                        me = asyncio.current_task()
+                        setattr(me, "waiting_turn", True)
+                        async with heavy_turn():
+                            setattr(me, "waiting_turn", False)
+                            started = time.perf_counter()
+                            value = await fn(*args, **kwargs)
+                    else:
+                        started = time.perf_counter()
+                        value = await fn(*args, **kwargs)
                     metrics.memo_event(name, False, time.perf_counter() - started)
                     store.pop(key, None)
                     store[key] = (time.time(), value)

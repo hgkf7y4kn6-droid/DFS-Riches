@@ -367,6 +367,29 @@ def news_changes(rows: list[dict], n: int = 5) -> list[dict]:
 
 # ---------------------------------------------------------------------- main
 _STATE: dict[tuple, dict] = {}   # latest ownership state per (season, week, slate, contest), for user-lineup duplication
+# Most recently built ownership states kept (each carries the 10,000-draw simulation); older ones are rebuilt on
+# demand (state_for). Unbounded, they kept every slate, contest and week ever opened in memory.
+STATE_MAX = 6
+
+
+def _keep_state(key: tuple, state: dict) -> None:
+    """Store a build's ownership state, its simulation draws at half precision (they are only compared against
+    thresholds afterwards: ownership movement and spikes), most recent last, at most STATE_MAX."""
+    sim = state.get("sim") or {}
+    if getattr(sim.get("draws"), "dtype", None) is not None:
+        state = {**state, "sim": {**sim, "draws": sim["draws"].astype("float16")}}
+    _STATE.pop(key, None)
+    _STATE[key] = state
+    while len(_STATE) > STATE_MAX:
+        del _STATE[next(iter(_STATE))]
+
+
+async def state_for(season: int, week: int, slate_id: str, contest: str = "gpp") -> dict | None:
+    """The ownership state for a slate and contest, rebuilding the model if it was evicted (or never built)."""
+    key = (season, week, slate_id, contest)
+    if key not in _STATE:
+        await build(season, week, slate_id, contest)
+    return _STATE.get(key)
 
 
 async def _showdown_players(season: int, week: int, slate_list: list, ctx: dict) -> list[tuple]:
@@ -466,7 +489,7 @@ async def build(season: int, week: int, slate_id: str | None = None, contest: st
     tournament_ids = {k: v for k, v in lineup_ids.items() if not k.startswith(("Recommended", "Cash"))}
     own_report = ownership_report.report(own_state, contest=contest, contest_size=contest_size,
                                          model_lineups=lineup_ids, exposure_lineups=list(tournament_ids.values()))
-    _STATE[(season, week, slate.slate_id, contest)] = own_state
+    _keep_state((season, week, slate.slate_id, contest), own_state)
 
     slate_teams = {t for g in slate.games for t in (g.away, g.home)}
     source_meta = []

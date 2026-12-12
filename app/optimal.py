@@ -172,10 +172,7 @@ async def _ownership(season: int, week: int, slate) -> dict | None:
         return None
     try:
         from app import dfs_model, ownership_report
-        key = (season, week, slate.slate_id, "gpp")
-        if dfs_model._STATE.get(key) is None:
-            await dfs_model.build(season, week, slate.slate_id, "gpp")
-        state = dfs_model._STATE.get(key)
+        state = await dfs_model.state_for(season, week, slate.slate_id, "gpp")
         return ownership_report.own_pct_by_id(state, "gpp") if state else None
     except Exception:
         return None
