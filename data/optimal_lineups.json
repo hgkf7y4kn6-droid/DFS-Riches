@@ -27005,7 +27005,7 @@
     },
     "14": {
       "classic_sunday": {
-        "saved_at": "2026-12-13T19:42:48+00:00",
+        "saved_at": "2026-12-13T20:03:12+00:00",
         "draft_group_id": 157848,
         "lineups": [
           {
@@ -27020,9 +27020,9 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 20.17,
+                "proj_points": 20.22,
                 "ceiling": 28.6,
-                "sleeper_proj": 18.23,
+                "sleeper_proj": 18.37,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45241771,
@@ -27103,9 +27103,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 16.1,
-                "ceiling": 26.0,
-                "sleeper_proj": 13.24,
+                "proj_points": 14.87,
+                "ceiling": 23.9,
+                "sleeper_proj": 13.42,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45242164,
@@ -27164,8 +27164,8 @@
               }
             ],
             "salary": 49700,
-            "proj_points": 152.36,
-            "ceiling": 242.4
+            "proj_points": 151.18,
+            "ceiling": 240.3
           },
           {
             "metric": "tournament",
@@ -27263,9 +27263,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 16.1,
-                "ceiling": 26.0,
-                "sleeper_proj": 13.24,
+                "proj_points": 14.87,
+                "ceiling": 23.9,
+                "sleeper_proj": 13.42,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45242164,
@@ -27324,15 +27324,15 @@
               }
             ],
             "salary": 49500,
-            "proj_points": 146.14,
-            "ceiling": 231.3,
+            "proj_points": 144.91,
+            "ceiling": 229.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 113.0
+            "ownership": 110.3
           }
         ]
       },
       "classic": {
-        "saved_at": "2026-12-13T19:43:09+00:00",
+        "saved_at": "2026-12-13T20:03:34+00:00",
         "draft_group_id": 157847,
         "lineups": [
           {
@@ -27347,9 +27347,9 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 20.17,
+                "proj_points": 20.22,
                 "ceiling": 28.6,
-                "sleeper_proj": 18.23,
+                "sleeper_proj": 18.37,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45243251,
@@ -27430,9 +27430,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 15.3,
-                "ceiling": 24.7,
-                "sleeper_proj": 13.24,
+                "proj_points": 14.87,
+                "ceiling": 23.9,
+                "sleeper_proj": 13.42,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45243741,
@@ -27491,8 +27491,8 @@
               }
             ],
             "salary": 49700,
-            "proj_points": 151.56,
-            "ceiling": 241.1
+            "proj_points": 151.18,
+            "ceiling": 240.3
           },
           {
             "metric": "tournament",
@@ -27590,9 +27590,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 15.3,
-                "ceiling": 24.7,
-                "sleeper_proj": 13.24,
+                "proj_points": 14.87,
+                "ceiling": 23.9,
+                "sleeper_proj": 13.42,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45243741,
@@ -27651,10 +27651,10 @@
               }
             ],
             "salary": 49500,
-            "proj_points": 145.34,
-            "ceiling": 230.0,
+            "proj_points": 144.91,
+            "ceiling": 229.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 106.1
+            "ownership": 105.1
           }
         ]
       },
@@ -27971,7 +27971,7 @@
         "results_at": "2026-12-11T12:13:48+00:00"
       },
       "classic_afternoon": {
-        "saved_at": "2026-12-13T19:43:07+00:00",
+        "saved_at": "2026-12-13T20:03:32+00:00",
         "draft_group_id": 157851,
         "lineups": [
           {
@@ -27986,9 +27986,9 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 20.17,
+                "proj_points": 20.22,
                 "ceiling": 28.6,
-                "sleeper_proj": 18.23,
+                "sleeper_proj": 18.37,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45277800,
@@ -28050,9 +28050,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 15.3,
-                "ceiling": 24.7,
-                "sleeper_proj": 13.24,
+                "proj_points": 14.87,
+                "ceiling": 23.9,
+                "sleeper_proj": 13.42,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45277908,
@@ -28066,9 +28066,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 3600,
-                "proj_points": 8.64,
-                "ceiling": 15.9,
-                "sleeper_proj": 7.44,
+                "proj_points": 7.94,
+                "ceiling": 14.5,
+                "sleeper_proj": 7.53,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45277930,
@@ -28082,9 +28082,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 2700,
-                "proj_points": 7.05,
-                "ceiling": 13.2,
-                "sleeper_proj": 7.02,
+                "proj_points": 7.48,
+                "ceiling": 14.0,
+                "sleeper_proj": 7.11,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45278034,
@@ -28098,9 +28098,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5800,
-                "proj_points": 14.69,
-                "ceiling": 23.6,
-                "sleeper_proj": 14.47,
+                "proj_points": 14.94,
+                "ceiling": 23.9,
+                "sleeper_proj": 14.72,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45277830,
@@ -28124,8 +28124,8 @@
               }
             ],
             "salary": 49900,
-            "proj_points": 132.6,
-            "ceiling": 212.0
+            "proj_points": 132.2,
+            "ceiling": 210.9
           },
           {
             "metric": "tournament",
@@ -28139,9 +28139,9 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 20.17,
+                "proj_points": 20.22,
                 "ceiling": 28.6,
-                "sleeper_proj": 18.23,
+                "sleeper_proj": 18.37,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45277800,
@@ -28203,9 +28203,9 @@
                 "opponent": "LV",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 15.3,
-                "ceiling": 24.7,
-                "sleeper_proj": 13.24,
+                "proj_points": 14.87,
+                "ceiling": 23.9,
+                "sleeper_proj": 13.42,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45277908,
@@ -28245,42 +28245,42 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Quentin Johnston",
-                "position": "WR",
+                "name": "David Njoku",
+                "position": "TE",
                 "team": "LAC",
                 "opponent": "LV",
                 "roster_slot": "",
-                "salary": 3600,
-                "proj_points": 8.64,
-                "ceiling": 15.9,
-                "sleeper_proj": 7.44,
+                "salary": 2700,
+                "proj_points": 7.48,
+                "ceiling": 14.0,
+                "sleeper_proj": 7.11,
                 "game_info": "LAC @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45277930,
-                "dk_fppg": 5.1
+                "dk_draftable_id": 45278034,
+                "dk_fppg": 4.3
               },
               {
                 "slot": "DST",
-                "name": "49ers",
+                "name": "Seahawks",
                 "position": "DST",
-                "team": "SF",
-                "opponent": "LAR",
+                "team": "SEA",
+                "opponent": "NYG",
                 "roster_slot": "",
-                "salary": 3000,
-                "proj_points": 6.39,
-                "ceiling": 14.3,
-                "sleeper_proj": 6.02,
-                "game_info": "LAR @ SF",
+                "salary": 3700,
+                "proj_points": 9.74,
+                "ceiling": 14.1,
+                "sleeper_proj": 7.82,
+                "game_info": "NYG @ SEA",
                 "injury": "Healthy",
-                "dk_draftable_id": 45278083,
-                "dk_fppg": 7.8
+                "dk_draftable_id": 45278082,
+                "dk_fppg": 7.9
               }
             ],
-            "salary": 49800,
-            "proj_points": 129.48,
-            "ceiling": 215.2,
+            "salary": 49600,
+            "proj_points": 131.29,
+            "ceiling": 212.3,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 153.8
+            "ownership": 179.2
           }
         ]
       },
