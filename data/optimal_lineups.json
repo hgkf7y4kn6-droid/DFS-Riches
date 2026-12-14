@@ -27470,7 +27470,7 @@
         "results_at": "2026-12-14T12:12:58+00:00"
       },
       "classic": {
-        "saved_at": "2026-12-14T12:13:07+00:00",
+        "saved_at": "2026-12-14T23:53:24+00:00",
         "draft_group_id": 157847,
         "lineups": [
           {
@@ -27797,7 +27797,7 @@
             "proj_points": 144.91,
             "ceiling": 229.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 103.5
+            "ownership": 102.5
           }
         ]
       },
@@ -28878,7 +28878,7 @@
         "results_at": "2026-12-14T12:13:14+00:00"
       },
       "showdown_mon_night": {
-        "saved_at": "2026-12-14T12:13:14+00:00",
+        "saved_at": "2026-12-14T23:53:51+00:00",
         "draft_group_id": 157868,
         "lineups": [
           {
@@ -28893,9 +28893,9 @@
                 "opponent": "JAX",
                 "roster_slot": "CPT",
                 "salary": 13500,
-                "proj_points": 20.01,
-                "ceiling": 33.0,
-                "sleeper_proj": 17.66,
+                "proj_points": 20.34,
+                "ceiling": 33.5,
+                "sleeper_proj": 17.68,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292340,
@@ -28909,9 +28909,9 @@
                 "opponent": "PIT",
                 "roster_slot": "FLEX",
                 "salary": 10400,
-                "proj_points": 14.36,
-                "ceiling": 22.7,
-                "sleeper_proj": 17.99,
+                "proj_points": 14.39,
+                "ceiling": 22.8,
+                "sleeper_proj": 18.03,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292284,
@@ -28925,9 +28925,9 @@
                 "opponent": "JAX",
                 "roster_slot": "FLEX",
                 "salary": 9600,
-                "proj_points": 11.77,
-                "ceiling": 22.5,
-                "sleeper_proj": 11.11,
+                "proj_points": 11.72,
+                "ceiling": 22.3,
+                "sleeper_proj": 11.03,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292287,
@@ -28941,9 +28941,9 @@
                 "opponent": "PIT",
                 "roster_slot": "FLEX",
                 "salary": 6800,
-                "proj_points": 8.88,
-                "ceiling": 15.9,
-                "sleeper_proj": 9.38,
+                "proj_points": 8.98,
+                "ceiling": 16.0,
+                "sleeper_proj": 9.43,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292293,
@@ -28957,7 +28957,7 @@
                 "opponent": "PIT",
                 "roster_slot": "FLEX",
                 "salary": 5800,
-                "proj_points": 9.26,
+                "proj_points": 9.06,
                 "ceiling": 13.1,
                 "sleeper_proj": 7.28,
                 "game_info": "PIT @ JAX",
@@ -28973,8 +28973,8 @@
                 "opponent": "JAX",
                 "roster_slot": "FLEX",
                 "salary": 3400,
-                "proj_points": 5.88,
-                "ceiling": 15.2,
+                "proj_points": 5.96,
+                "ceiling": 15.3,
                 "sleeper_proj": 4.55,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
@@ -28983,8 +28983,8 @@
               }
             ],
             "salary": 49500,
-            "proj_points": 70.16,
-            "ceiling": 122.4
+            "proj_points": 70.45,
+            "ceiling": 123.0
           },
           {
             "metric": "ceiling",
@@ -28998,9 +28998,9 @@
                 "opponent": "PIT",
                 "roster_slot": "CPT",
                 "salary": 15600,
-                "proj_points": 21.54,
-                "ceiling": 34.0,
-                "sleeper_proj": 26.98,
+                "proj_points": 21.59,
+                "ceiling": 34.2,
+                "sleeper_proj": 27.05,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292336,
@@ -29014,9 +29014,9 @@
                 "opponent": "JAX",
                 "roster_slot": "FLEX",
                 "salary": 9600,
-                "proj_points": 11.77,
-                "ceiling": 22.5,
-                "sleeper_proj": 11.11,
+                "proj_points": 11.72,
+                "ceiling": 22.3,
+                "sleeper_proj": 11.03,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292287,
@@ -29030,9 +29030,9 @@
                 "opponent": "JAX",
                 "roster_slot": "FLEX",
                 "salary": 9000,
-                "proj_points": 13.34,
-                "ceiling": 22.0,
-                "sleeper_proj": 11.77,
+                "proj_points": 13.56,
+                "ceiling": 22.3,
+                "sleeper_proj": 11.79,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292288,
@@ -29046,9 +29046,9 @@
                 "opponent": "PIT",
                 "roster_slot": "FLEX",
                 "salary": 6800,
-                "proj_points": 8.88,
-                "ceiling": 15.9,
-                "sleeper_proj": 9.38,
+                "proj_points": 8.98,
+                "ceiling": 16.0,
+                "sleeper_proj": 9.43,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
                 "dk_draftable_id": 45292293,
@@ -29062,8 +29062,8 @@
                 "opponent": "PIT",
                 "roster_slot": "FLEX",
                 "salary": 5400,
-                "proj_points": 6.36,
-                "ceiling": 17.5,
+                "proj_points": 6.31,
+                "ceiling": 17.4,
                 "sleeper_proj": null,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
@@ -29078,8 +29078,8 @@
                 "opponent": "JAX",
                 "roster_slot": "FLEX",
                 "salary": 3400,
-                "proj_points": 5.88,
-                "ceiling": 15.2,
+                "proj_points": 5.96,
+                "ceiling": 15.3,
                 "sleeper_proj": 4.55,
                 "game_info": "PIT @ JAX",
                 "injury": "Healthy",
@@ -29088,8 +29088,8 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 67.77,
-            "ceiling": 127.1
+            "proj_points": 68.12,
+            "ceiling": 127.5
           }
         ]
       }
