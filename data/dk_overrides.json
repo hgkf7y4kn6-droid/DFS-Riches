@@ -445,6 +445,24 @@
         "first_kickoff": "2026-12-13T21:05:00+00:00",
         "last_kickoff": "2026-12-13T21:25:00+00:00"
       }
+    },
+    "15": {
+      "classic_sunday": {
+        "draft_group_id": 157983,
+        "label": "Classic - Sunday Main (11 games)",
+        "first_kickoff": "2026-12-20T18:00:00+00:00",
+        "last_kickoff": "2026-12-20T21:25:00+00:00"
+      },
+      "classic": {
+        "draft_group_id": 158279,
+        "label": "Full Week 15 Slate (16 games)"
+      },
+      "showdown": {
+        "THU_NIGHT": {
+          "draft_group_id": 158286,
+          "label": "Showdown - Thu Night (SF @ LAC)"
+        }
+      }
     }
   }
 }
