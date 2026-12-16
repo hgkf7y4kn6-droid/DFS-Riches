@@ -100,3 +100,17 @@ def test_recap_endpoint_defaults_to_the_previous_week(monkeypatch):
     monkeypatch.setenv("REQUIRE_SIGN_IN", "0")
     body = TestClient(main.app).get("/api/recap").json()
     assert seen == [(2026, 7)] and body["week"] == 7
+
+
+def test_recap_failure_does_not_leak_exception_text(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app import main
+
+    async def boom(season, week):
+        raise RuntimeError("https://internal.example/secret-path?token=abc")
+    monkeypatch.setattr(recap, "week_recap", boom)
+    monkeypatch.setenv("REQUIRE_SIGN_IN", "0")
+    r = TestClient(main.app).get("/api/recap", params={"season": 2026, "week": 7})
+    assert r.status_code == 502
+    assert "secret-path" not in r.text and "token" not in r.text

@@ -27,6 +27,7 @@ Writes are last-write-wins per key by the client's `updated_at`.
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import os
@@ -447,25 +448,38 @@ async def load(user_id: str, claims: dict | None = None) -> dict:
 
 
 async def delete_account(user_id: str) -> dict:
-    """Deletes everything stored for the user: their synced documents (Neon rows and the Clerk metadata
-    copy) and, when the server has CLERK_SECRET_KEY, the Clerk account itself (otherwise the app deletes
-    it through Clerk's own user.delete())."""
-    out = {"deleted_data": False, "deleted_account": False}
+    """Closes the user's Riches Analytics account: deletes their synced documents (Neon rows and the
+    private_metadata.dfsriches copy on Clerk). The Clerk user is the person's shared Riches Digital Ventures
+    sign-in (KaventaFi uses it too), so it is left alone: centralized identity, app-scoped accounts.
+
+    `deleted_account` is True once the Riches Analytics account is closed. Builds before 1.1.116 call Clerk's
+    user.delete() when it is False, which would remove the shared sign-in, so it must stay True on success."""
     if storage_mode() == "neon":
         conn = await _connect()
         async with conn:
             await conn.execute("delete from user_data where user_id = %s", (user_id,))
-        out["deleted_data"] = True
     if _secret():
-        try:
-            await _clerk("DELETE", f"/users/{user_id}")
-            out["deleted_account"] = True
-            out["deleted_data"] = True          # the metadata copy goes with the account
-        except Exception:
-            await _meta_write(user_id, {}, {})
-            out["deleted_data"] = True
+        # Clerk merges metadata; a null value removes the key.
+        await _clerk("PATCH", f"/users/{user_id}/metadata", {"private_metadata": {"dfsriches": None}})
     _USERS.pop(user_id, None)
-    return out
+    return {"deleted_data": True, "deleted_account": True, "identity_kept": True}
+
+
+_PROFILE_TASKS: set[asyncio.Task] = set()     # strong references, so a running update isn't garbage collected
+
+
+def _background(coro) -> None:
+    task = asyncio.ensure_future(coro)
+    _PROFILE_TASKS.add(task)
+    task.add_done_callback(_PROFILE_TASKS.discard)
+
+
+async def _update_profile(user_id: str, master: bool) -> None:
+    try:
+        docs = await _db_load(user_id)
+        await _meta_write(user_id, None, _profile(docs, master))
+    except Exception:
+        pass
 
 
 async def save(user_id: str, key: str, value: Any, updated_at: str | None) -> dict:
@@ -476,11 +490,9 @@ async def save(user_id: str, key: str, value: Any, updated_at: str | None) -> di
     mode = storage_mode()
     if mode == "neon":
         stored = await _db_save(user_id, key, value, ts)
-        try:   # compact profile on the Clerk account (best effort)
-            docs = await _db_load(user_id)
-            await _meta_write(user_id, None, _profile(docs, master))
-        except Exception:
-            pass
+        # The compact profile on the Clerk account is best effort and nothing in the response depends on it, so it
+        # updates after the reply instead of adding a second database round trip and a Clerk call to every save.
+        _background(_update_profile(user_id, master))
         return stored
     if mode == "clerk":
         docs = await _meta_load(user_id)
