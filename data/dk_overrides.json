@@ -461,6 +461,14 @@
         "THU_NIGHT": {
           "draft_group_id": 158286,
           "label": "Showdown - Thu Night (SF @ LAC)"
+        },
+        "SAT_LATE": {
+          "draft_group_id": 158287,
+          "label": "Showdown - Sat Late (SEA @ PHI)"
+        },
+        "SAT_NIGHT": {
+          "draft_group_id": 158288,
+          "label": "Showdown - Sat Night (CHI @ BUF)"
         }
       }
     }
