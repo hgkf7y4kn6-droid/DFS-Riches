@@ -470,6 +470,12 @@
           "draft_group_id": 158288,
           "label": "Showdown - Sat Night (CHI @ BUF)"
         }
+      },
+      "classic_afternoon": {
+        "draft_group_id": 158282,
+        "label": "Classic - Sunday Afternoon Only (3 games)",
+        "first_kickoff": "2026-12-20T21:05:00+00:00",
+        "last_kickoff": "2026-12-20T21:25:00+00:00"
       }
     }
   }
