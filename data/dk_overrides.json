@@ -469,6 +469,14 @@
         "SAT_NIGHT": {
           "draft_group_id": 158288,
           "label": "Showdown - Sat Night (CHI @ BUF)"
+        },
+        "MON_NIGHT": {
+          "draft_group_id": 158301,
+          "label": "Showdown - Mon Night (NE @ KC)"
+        },
+        "SUN_NIGHT": {
+          "draft_group_id": 158300,
+          "label": "Showdown - Sun Night (DET @ MIN)"
         }
       },
       "classic_afternoon": {
