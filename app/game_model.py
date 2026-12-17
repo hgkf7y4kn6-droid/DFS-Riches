@@ -28,6 +28,8 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+from app import play_definitions as pdef
+
 MODEL_FILE = Path(__file__).resolve().parent.parent / "data" / "game_model.json"
 
 # Plays of evidence a team's prior is worth, per denominator.
@@ -107,7 +109,7 @@ class GameAccumulator:
             c.update(plays=1, succ=r.get("success") == "1")
             if r.get("qb_dropback") == "1":
                 sack, hit = r.get("sack") == "1", r.get("sack") == "1" or r.get("qb_hit") == "1"
-                c.update(db=1, db_epa=epa, expl=(not sack) and (_f(r.get("yards_gained")) or 0) >= 20)
+                c.update(db=1, db_epa=epa, expl=(not sack) and (_f(r.get("yards_gained")) or 0) >= pdef.EXPLOSIVE_PASS)
                 key = f"{r.get('game_id')}|{_i(r.get('play_id'))}"
                 rushers = self.ftn.get(key)
                 if rushers is not None and 0 < rushers <= 4:

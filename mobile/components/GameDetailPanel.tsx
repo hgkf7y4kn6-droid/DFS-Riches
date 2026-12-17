@@ -214,7 +214,7 @@ export default function GameDetailPanel({ gameId, slateId }: { gameId: string; s
         ) : null}
         {detail.pace ? <Text className="detail-insight">{detail.pace.note}</Text> : null}
         <Text className="detail-note">
-          Tempo is neutral-situation seconds from snap to snap; seconds per drive and explosive passes (20+ yards) are season to date. Ranks: 1 = fastest / most
+          Tempo is neutral-situation seconds from snap to snap; seconds per drive and explosive passes (15+ yards) are season to date. Ranks: 1 = fastest / most
           explosive.
         </Text>
       </Section>

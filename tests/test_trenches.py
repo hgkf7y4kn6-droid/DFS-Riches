@@ -181,3 +181,41 @@ def test_toxic_flag_needs_weak_protection_and_above_average_ol_penalties():
     pen["1|CLEAN"]["ol_pen"] = 1
     assert mon.toxic_offenses(teams, pen, {}, 2) == {"BAD"}
     assert mon.blitz_z(teams)["CLEAN"] > mon.TOXIC_Z
+
+
+def test_explosive_plays_use_sharp_football_definitions():
+    """Passes of 15+ yards (never a sack) and runs of 10+: checked against Sharp's Week 14 box-score column."""
+    from app import advanced_env, game_model, play_definitions, recap
+    assert (play_definitions.EXPLOSIVE_PASS, play_definitions.EXPLOSIVE_RUN) == (15, 10)
+    plays = [_play(yards_gained="14", play_id="1"), _play(yards_gained="15", play_id="2"),
+             _play(yards_gained="40", sack="1", play_id="3"),                       # sack: never explosive
+             _play(play_type="run", qb_dropback="0", yards_gained="9", play_id="4"),
+             _play(play_type="run", qb_dropback="0", yards_gained="10", play_id="5")]
+    acc = trenches.TrenchAccumulator({})
+    gacc, rec, env = game_model.GameAccumulator(), recap.RecapAccumulator(), advanced_env.EnvAccumulator({})
+    for p in plays:
+        for a in (acc, gacc, rec, env):
+            a.add(p)
+    out = acc.result()
+    assert out["game"]["2|BUF"]["explosive"] == 2                              # the 15-yard pass and the 10-yard run
+    assert out["off"]["2|BUF"]["exp_pass"] == 1 and out["off"]["2|BUF"]["exp_rush"] == 1
+    assert gacc.result()["off"]["2|BUF"]["expl"] == 1                          # game model: explosive passes per dropback
+    assert rec.result()["2|BUF"]["expl"] == 2                                  # recap: passes and runs
+    assert env.result()["off"]["2|BUF"]["expl"] == 1                           # game environment: explosive passes
+
+
+def test_play_action_rate_is_a_share_of_all_charted_plays():
+    ftn = trenches.ftn_index([
+        {"nflverse_game_id": "2026_02_BUF_MIA", "nflverse_play_id": str(i), "is_play_action": pa, "is_motion": "FALSE",
+         "is_screen_pass": "FALSE", "is_rpo": "FALSE", "is_no_huddle": "FALSE", "n_defense_box": "6", "n_blitzers": "0",
+         "n_pass_rushers": "4"}
+        for i, pa in ((1, "TRUE"), (2, "FALSE"), (3, "FALSE"), (4, "FALSE"))])
+    acc = trenches.TrenchAccumulator(ftn)
+    acc.add(_play(play_id="1"))                                             # play-action pass
+    acc.add(_play(play_id="2"))                                             # dropback
+    acc.add(_play(play_type="run", qb_dropback="0", play_id="3"))
+    acc.add(_play(play_type="run", qb_dropback="0", play_id="4"))
+    c = acc.result()["off"]["2|BUF"]
+    m = trenches.offense_metrics({k: v * 10 for k, v in c.items()})         # enough plays for the rate to show
+    assert m["play_action"] == pytest.approx(0.25)                         # 1 of 4 charted plays (Sharp's basis)
+    assert m["play_action_dropback"] == pytest.approx(0.5)                 # 1 of 2 dropbacks (the earlier basis)

@@ -202,6 +202,47 @@ Carolina and Las Vegas play fast but run few plays per game. The Lines &
 Performance table's plays-vs-baseline column is labeled as volume for the
 same reason.
 
+### Play definitions (checked against Sharp Football, Week 14)
+
+We compared our nflverse play-by-play numbers with Sharp Football Analysis's
+2026 Week 14 advanced box scores and weeks 1-14 team tables, once, by hand,
+from the pages linked in the app. Sharp's terms bar automated access and
+storing their data, so the app does **not** scrape or ingest Sharp: it keeps
+links and hand-written notes only. Only the agreement statistics below are
+recorded here.
+
+| Metric (30 team-games / 32 teams) | Agreement |
+|---|---|
+| Score, plays, total yards, yards/play, rush + pass first downs | exact, 30/30 |
+| Turnovers / time of possession / third downs | 28/30, 27/30, 25/30 |
+| EPA/play, success rate | within 0.03 EPA and 2.3 pts on average (different EPA model, so not exact) |
+| Yards per target allowed to WR/TE, RB (rank corr.) | 1.00, 0.98 |
+| Shotgun, no-huddle, air yards/att (rank corr.) | 0.99, 0.99, 0.93 |
+| Motion rate (rank corr.) | 0.90, but ours runs about 4 pts higher (definition unresolved) |
+| Explosive plays, passes 15+ and runs 10+ | 20/30 exact, 0.4 off on average |
+| Explosive plays with our old 20+ / 10+ cut | 1/30 exact, undercounted about 3 per game |
+
+What changed:
+
+- **Explosive passes are now 15+ yards** (runs stay 10+), shared in
+  `app/play_definitions.py` by the trench stats, game recaps, game model and
+  pace/environment notes. Refitting the game and player models with the new
+  cut left held-out accuracy unchanged (total RMSE 13.26 vs 13.27, player MAE
+  5.32 vs 5.32).
+- **Play action** is now the share of all charted plays (Sharp's basis); the
+  per-dropback rate is kept separately.
+
+What still doesn't match:
+
+- **Pressure.** Sharp's pressure rate averages about 31% with a rank
+  correlation of only 0.39 against ours, because ours is sack + QB-hit
+  (about 15%); nflverse's 2026 participation file isn't published, so the
+  charted pressure data falls back to 2025.
+- **Coverage schemes.** The 2026 charting isn't available, so rates come from
+  2025 and correlate 0.37-0.56 with Sharp's 2026 tables; man rate differs
+  (32% vs 19%) because of both staleness and definition.
+- **Slot vs outside alignment** isn't in nflverse, so it isn't shown.
+
 ### Ceiling
 
 The **Ceiling** column estimates each player's 85th-percentile DraftKings
@@ -616,7 +657,7 @@ tendency tools, but every number is computed here from open data:
 
 | Source | What it gives |
 |---|---|
-| nflverse play-by-play | success rate, EPA/play, sack and sack + QB-hit rates, explosive passes (20+) and runs (10+), run stuffs (0 yards or less) |
+| nflverse play-by-play | success rate, EPA/play, sack and sack + QB-hit rates, explosive passes (15+) and runs (10+), run stuffs (0 yards or less) |
 | FTN charting (via nflverse, weekly) | box counts (light 6 or fewer, heavy 8+), blitz rate, pass rushers, play-action, motion, screen, RPO, no-huddle |
 | nflverse participation / NGS | man vs zone, single-high vs two-high shells, most-used coverage, true pressure, time to throw |
 

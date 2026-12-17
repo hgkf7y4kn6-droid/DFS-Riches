@@ -20,7 +20,7 @@ const METRICS: { group: string; rows: [string, (t: { off: any; def: any; cov: an
       ['EPA / play', (t) => t.off?.epa_play, 'epa'],
       ['Sack rate', (t) => t.off?.sack_rate, 'pct'],
       ['Sack + QB-hit rate', (t) => t.off?.pressure_rate, 'pct'],
-      ['Explosive pass rate (20+)', (t) => t.off?.explosive_pass, 'pct'],
+      ['Explosive pass rate (15+)', (t) => t.off?.explosive_pass, 'pct'],
       ['Rush success rate', (t) => t.off?.rush_success, 'pct'],
       ['Run stuff rate (0 or less)', (t) => t.off?.stuff_rate, 'pct'],
       ['Explosive run rate (10+)', (t) => t.off?.explosive_run, 'pct'],

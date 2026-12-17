@@ -26,6 +26,7 @@ import statistics
 
 from app import game_model
 from app import nflverse_client as nc
+from app import play_definitions as pdef
 from app.cache import memoize_async
 
 PRESSURE_FRAGILE = 0.12      # a Pressure Fragility Index above this penalizes the game's ceiling
@@ -82,7 +83,7 @@ class EnvAccumulator:
         if r.get("play_type") not in ("pass", "run") or r.get("two_point_attempt") == "1":
             return
         if r.get("qb_dropback") == "1":
-            expl = r.get("sack") != "1" and (_f(r.get("yards_gained")) or 0) >= 20
+            expl = r.get("sack") != "1" and (_f(r.get("yards_gained")) or 0) >= pdef.EXPLOSIVE_PASS
             hit = r.get("sack") == "1" or r.get("qb_hit") == "1"
             charted = self.ftn.get(f"{r.get('game_id')}|{nc._to_int(r.get('play_id'))}")
             four = bool(charted) and 0 < charted[-1] <= 4
@@ -207,7 +208,7 @@ def pace_card(away: str, home: str, feats: dict, lg: dict) -> dict | None:
     setup = ("quick, explosive drives: more possessions and more big plays than a typical game" if vs > VELOCITY_BAND
              else "long, low-explosive drives: fewer possessions and fewer big plays than a typical game" if vs < -VELOCITY_BAND
              else "about a league-average mix of drive length and big plays")
-    note = (f"Drive velocity {dv:.2f} ({vs:+.0%} vs league). {away} hits a 20+ yard pass on {a['explosive_pass']:.1%} of "
+    note = (f"Drive velocity {dv:.2f} ({vs:+.0%} vs league). {away} hits a {pdef.EXPLOSIVE_PASS}+ yard pass on {a['explosive_pass']:.1%} of "
             f"dropbacks with {a['sec_per_drive']:.0f}s drives; {home} on {b['explosive_pass']:.1%} with {b['sec_per_drive']:.0f}s "
             f"drives. Together: {setup}.")
     return {"teams": teams, "drive_velocity": round(dv, 3), "league_drive_velocity": round(league, 3),

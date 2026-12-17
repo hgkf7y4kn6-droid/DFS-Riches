@@ -26,6 +26,7 @@ side. Everything else is "steady". Counts come from the play-by-play pass in nfl
 from __future__ import annotations
 
 from app import nflverse_client as nc
+from app import play_definitions as pdef
 from app.cache import memoize_async
 
 NEUTRAL_MIN, NEUTRAL_MAX = 0.20, 0.80
@@ -33,7 +34,6 @@ COMPETITIVE_MIN, COMPETITIVE_MAX = 0.10, 0.90
 GARBAGE_WP = 0.10
 RED_ZONE = 20
 LONG_TO_GO = 7
-EXPLOSIVE_PASS, EXPLOSIVE_RUN = 20, 10
 
 EARLY_DOWN_SOUND = 0.48      # the framework's "structurally sound" early-down success rate
 EARLY_DOWN_POOR = 0.40
@@ -97,7 +97,7 @@ class RecapAccumulator:
         hit = sack or r.get("qb_hit") == "1"
         c: dict[str, float] = {"plays": 1, "epa": epa, "succ": succ, "db": dropback, "sack": sack and dropback,
                                "hit": hit and dropback,
-                               "expl": (not sack and yards >= EXPLOSIVE_PASS) if dropback else yards >= EXPLOSIVE_RUN,
+                               "expl": (not sack and yards >= pdef.EXPLOSIVE_PASS) if dropback else yards >= pdef.EXPLOSIVE_RUN,
                                "int": r.get("interception") == "1", "fum": r.get("fumble") == "1",
                                "fum_lost": r.get("fumble_lost") == "1"}
         down, to_go = nc._to_int(r.get("down")), _f(r.get("ydstogo"))

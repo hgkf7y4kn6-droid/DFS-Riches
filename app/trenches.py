@@ -41,6 +41,7 @@ import statistics
 import httpx
 
 from app import nflverse_client as nc
+from app import play_definitions as pdef
 from app.cache import cached_fetch, memoize_async
 from app.config import TTL_NFLVERSE_PBP_PAST, TTL_NFLVERSE_TEAM_STATS
 
@@ -49,7 +50,6 @@ PARTICIPATION_URL_TMPL = "https://github.com/nflverse/nflverse-data/releases/dow
 FTN_FIRST_SEASON = 2022
 PRIOR_GAMES = 3            # last season's rates count as this many games
 WP_MIN, WP_MAX = 0.10, 0.90
-EXPLOSIVE_PASS, EXPLOSIVE_RUN = 20, 10
 LIGHT_BOX, HEAVY_BOX = 6, 8
 STRONG_EDGE, LEAN_EDGE = 1.0, 0.5
 
@@ -63,6 +63,8 @@ REFERENCES = [
     {"label": "Offensive line stats", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/"},
     {"label": "Defensive line stats", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/"},
     {"label": "Coverage schemes", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/"},
+    {"label": "Coverage stats by position", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-stats-by-position/"},
+    {"label": "Advanced box scores", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-advanced-box-scores/"},
     {"label": "Offensive tendencies", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/"},
     {"label": "Defensive tendencies", "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/"},
     {"label": "Fantasy tools", "url": "https://www.sharpfootballanalysis.com/fantasy/"},
@@ -70,7 +72,8 @@ REFERENCES = [
 ]
 REFERENCE_NOTE = ("Sharp Football Analysis is linked for manual comparison, not ingested or weighted: its terms prohibit "
                   "automated access and copying. The equivalent metrics here are computed from nflverse play-by-play, "
-                  "FTN charting and NGS participation data.")
+                  "FTN charting and NGS participation data, using Sharp's definitions where they could be checked "
+                  "(explosive plays: passes 15+ yards, runs 10+; play action as a share of all plays).")
 
 
 # ------------------------------------------------------------- per-play pass
@@ -122,7 +125,7 @@ class TrenchAccumulator:
         yards = _f(r.get("yards_gained")) or 0.0
         dropback = r.get("qb_dropback") == "1"
         sack = r.get("sack") == "1"
-        explosive = (not sack and yards >= EXPLOSIVE_PASS) if dropback else yards >= EXPLOSIVE_RUN
+        explosive = (not sack and yards >= pdef.EXPLOSIVE_PASS) if dropback else yards >= pdef.EXPLOSIVE_RUN
         g = self.game.setdefault(f"{week}|{team}", {})
         for k, v in (("plays", 1), ("epa", epa or 0.0), ("succ", success), ("db", dropback), ("sack", sack),
                      ("explosive", explosive), ("db_epa", (epa or 0.0) if dropback else 0.0),
@@ -153,14 +156,14 @@ class TrenchAccumulator:
             c.update(ld=1, ld_succ=success)
         if dropback:
             c.update(db=1, db_epa=epa or 0.0, db_succ=success, sack=sack,
-                     hit=sack or r.get("qb_hit") == "1", exp_pass=(not sack and yards >= EXPLOSIVE_PASS))
+                     hit=sack or r.get("qb_hit") == "1", exp_pass=(not sack and yards >= pdef.EXPLOSIVE_PASS))
         else:
             c.update(rush=1, rush_epa=epa or 0.0, rush_succ=success, rush_yds=yards,
-                     stuff=yards <= 0, exp_rush=yards >= EXPLOSIVE_RUN)
+                     stuff=yards <= 0, exp_rush=yards >= pdef.EXPLOSIVE_RUN)
         charted = self.ftn.get(f"{r.get('game_id')}|{nc._to_int(r.get('play_id'))}")
         if charted:
             pa, motion, screen, rpo, no_huddle, box, blitzers, rushers = charted
-            c.update(ftn=1, motion=motion, rpo=rpo, no_huddle=no_huddle)
+            c.update(ftn=1, motion=motion, rpo=rpo, no_huddle=no_huddle, pa_play=pa)
             if dropback:
                 c.update(ftn_db=1, pa=pa, screen=screen, blitz=blitzers > 0, rushers=rushers)
             elif box:
@@ -347,7 +350,8 @@ def offense_metrics(c: dict) -> dict[str, float | None]:
         "stuff_rate": _rate(c, "stuff", "rush", 10), "explosive_run": _rate(c, "exp_rush", "rush", 10),
         "ypc": _rate(c, "rush_yds", "rush", 10),
         "early_down_success": _rate(c, "ed_succ", "ed", 15), "late_down_success": _rate(c, "ld_succ", "ld", 10),
-        "play_action": _rate(c, "pa", "ftn_db", 15), "screen": _rate(c, "screen", "ftn_db", 15),
+        "play_action": _rate(c, "pa_play", "ftn", 20), "play_action_dropback": _rate(c, "pa", "ftn_db", 15),
+        "screen": _rate(c, "screen", "ftn_db", 15),
         "motion": _rate(c, "motion", "ftn", 20), "rpo": _rate(c, "rpo", "ftn", 20), "no_huddle": _rate(c, "no_huddle", "ftn", 20),
         "box_faced": _rate(c, "box", "ftn_rush", 10), "light_box": _rate(c, "light_box", "ftn_rush", 10),
     }
