@@ -1048,9 +1048,13 @@ the 50-team promotion/relegation league from the 2026 charter (`app/foundry.py`,
 report), the charter's Foundry Rankings and next-season ladder (the Alloy Cup
 champion takes the reserved ranking 5 and pushes everyone below their old
 position up one), and payouts. Live league tables with payouts and projected
-next-season tiers switch on once the five Sleeper league ids are in
+next-season tiers come from the five Sleeper league ids in
 `data/foundry/leagues.json` (or run `python -m scripts.foundry_discover <sleeper
-username>`). The Big Picture report itself now shows per game inside the game
+username>`). Manager histories follow each league's `previous_league_id` back to
+the 2024 formation and match managers by Sleeper user across tiers: regular-season
+records, each season's tier and final finish (playoff games decide 1st-6th, the
+consolation bracket 7th-10th), titles, promotions and relegations. Past seasons are
+cached for a week. The Big Picture report itself now shows per game inside the game
 cards (admin accounts only); the full desk report (runs, versions, track record)
 is reached from the Foundry tab.
 

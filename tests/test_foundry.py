@@ -64,6 +64,44 @@ def test_standings_order_and_bracket_placements():
     assert [r["team"] for r in rows] == ["m1", "m2", "m4", "m3"] and all(r["decided"] for r in rows)
 
 
+def test_partly_decided_places_keep_their_exact_spot():
+    users = [{"user_id": str(i), "display_name": f"m{i}"} for i in range(1, 5)]
+    rosters = [{"roster_id": i, "owner_id": str(i), "settings": {"wins": 4 - i, "losses": i, "fpts": 100 - i}} for i in range(1, 5)]
+    # only the 3rd-place game is final (roster 4 won it): it must land 3rd, not jump the unplayed title game
+    rows = f.standings(users, rosters, [{"p": 3, "w": 4, "l": 3}, {"p": 1, "w": None, "l": None}])
+    assert [r["team"] for r in rows] == ["m1", "m2", "m4", "m3"]
+    assert [r["decided"] for r in rows] == [False, False, True, True]
+
+
+def test_consolation_bracket_places_start_below_the_playoff_teams():
+    assert f.placements([{"p": 1, "w": 4, "l": 3}], [{"p": 1, "w": 10, "l": 9}, {"p": 3, "w": 1, "l": 6}], 6) == {
+        4: 1, 3: 2, 10: 7, 9: 8, 1: 9, 6: 10}
+
+
+def _season(season, tier, status, owners):
+    """owners: [(user_id, team, wins, finish)] in finish order."""
+    rows = [{"owner_id": u, "team": t, "wins": w, "losses": 14 - w, "ties": 0, "points_for": 1000.0 + w, "seed": i, "finish": fin, "decided": status == "complete"}
+            for i, (u, t, w, fin) in enumerate(owners, 1)]
+    return {"tier": tier, "season": season, "status": status, "rows": rows, "users": {u: f"name_{u}" for u, *_ in owners}}
+
+
+def test_manager_history_follows_a_manager_across_tiers_and_seasons():
+    seasons = [
+        _season(2025, "Gold", "complete", [("a", "Ace", 11, 1), ("b", "Bee", 5, 2)]),
+        _season(2025, "Platinum", "complete", [("c", "Cat", 9, 1)]),
+        _season(2026, "Platinum", "post_season", [("a", "Ace", 10, 1), ("c", "Cat", 6, 2)]),
+        _season(2026, "Gold", "post_season", [("b", "Bee", 8, 1)]),
+    ]
+    alloy = {"alive": [{"place": 2, "team": "Ace", "tier": "P"}], "eliminated": [{"place": 9, "team": "Bee", "tier": "G", "week": 6}]}
+    m = {x["user_id"]: x for x in f.manager_histories(seasons, 2026, alloy)}
+    assert set(m) == {"a", "b", "c"}
+    a = m["a"]
+    assert (a["wins"], a["losses"]) == (21, 7) and a["titles"] == 1 and a["promotions"] == 1 and a["relegations"] == 0
+    assert [h["tier"] for h in a["seasons"]] == ["Gold", "Platinum"]
+    assert a["seasons"][1]["finish"] is None and a["alloy_2026"] == "alive (#2)"     # 2026 isn't over yet
+    assert m["c"]["relegations"] == 0 and m["b"]["alloy_2026"] == "out in Week 6" and m["b"]["win_pct"] == round(13 / 28, 3)
+
+
 def test_project_adds_payout_and_next_tier():
     t = [{"tier": "Gold", "rows": [{"finish": 1}, {"finish": 2}, {"finish": 3}]}]
     f.project(t)
@@ -90,6 +128,7 @@ def test_foundry_endpoint_is_master_only(monkeypatch):
     async def master(authorization):
         return "master"
     monkeypatch.setattr(main, "_user", master)
+    monkeypatch.setattr(f, "load_leagues", lambda: {})           # no network: league ids not set
     r = client.get("/api/foundry")
     assert r.status_code == 200
     body = r.json()

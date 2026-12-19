@@ -1456,6 +1456,42 @@ interface FoundryAlloy {
   schedule: { week: number; alive: number; cuts: number; left: number }[];
 }
 
+/** One season of a manager's history: the league they were in that year (any tier) and where they finished. */
+interface FoundrySeason {
+  season: number;
+  tier: FoundryTier;
+  team: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  points_for: number;
+  seed: number;
+  /** Final place in that league; null until the league's playoffs decide it. */
+  finish: number | null;
+  final: boolean;
+}
+
+interface FoundryManager {
+  user_id: string;
+  name: string;
+  team: string;
+  /** The league they're in this season. */
+  tier: FoundryTier;
+  seasons: FoundrySeason[];
+  wins: number;
+  losses: number;
+  ties: number;
+  win_pct: number | null;
+  points_for: number;
+  titles: number;
+  runner_ups: number;
+  promotions: number;
+  relegations: number;
+  tiers_climbed: number;
+  tiers_dropped: number;
+  alloy_2026: string | null;
+}
+
 interface FoundryResponse {
   tiers: FoundryTier[];
   teams_per_league: number;
@@ -1465,6 +1501,9 @@ interface FoundryResponse {
   distribution: string[][];
   alloy: FoundryAlloy | null;
   leagues: FoundryLeague[];
+  /** Every manager in this season's leagues, with their records since the league formed. */
+  managers: FoundryManager[];
+  first_season: number | null;
   leagues_missing: FoundryTier[];
   league_errors: Record<string, string>;
 }

@@ -11,6 +11,7 @@ import { FLOATING_TAB_BAR, useThemeColors } from '@/constants/theme';
 import { useAccountSync } from '@/lib/account-sync';
 import { getFoundry } from '@/lib/api';
 import { createFetchCache, useCachedFetch } from '@/lib/cached-fetch';
+import { formatPercent, ordinal } from '@/lib/utils';
 
 const CACHE = createFetchCache<FoundryResponse>();
 
@@ -125,6 +126,78 @@ function League({ l, payouts }: { l: FoundryLeague; payouts: Record<string, stri
   );
 }
 
+const record = (w: number, l: number, t: number) => `${w}-${l}${t ? `-${t}` : ''}`;
+
+function Manager({ m }: { m: FoundryManager }) {
+  const [open, setOpen] = useState(false);
+  const letter = TIER_LETTER[m.tier];
+  return (
+    <View className="bp-row">
+      <Pressable onPress={() => setOpen((o) => !o)} accessibilityRole="button" aria-expanded={open} className="flex-row items-center">
+        <Chip letter={letter} text={m.tier} />
+        <View className="flex-1">
+          <Text className="bp-row-title" numberOfLines={1}>
+            {m.name}
+            {m.team !== m.name ? ` · ${m.team}` : ''}
+          </Text>
+          <Text className="bp-row-meta">
+            {record(m.wins, m.losses, m.ties)} ({m.win_pct != null ? formatPercent(m.win_pct, 1) : '-'})
+            {m.titles ? ` · ${m.titles} title${m.titles > 1 ? 's' : ''}` : ''}
+            {m.promotions ? ` · ${m.promotions} promotion${m.promotions > 1 ? 's' : ''}` : ''}
+            {m.relegations ? ` · ${m.relegations} relegation${m.relegations > 1 ? 's' : ''}` : ''}
+          </Text>
+        </View>
+        <Text className="bp-chevron">{open ? '▲' : '▼'}</Text>
+      </Pressable>
+      {open ? (
+        <View className="mt-1">
+          {m.seasons.map((h) => (
+            <View key={h.season} className="flex-row items-center">
+              <Text className="bp-row-meta w-10">{h.season}</Text>
+              <Chip letter={TIER_LETTER[h.tier]} text={h.tier} />
+              <Text className="bp-row-meta flex-1">
+                {h.finish ? `${ordinal(h.finish)}${h.final ? '' : ' (so far)'}` : 'in progress'} · {record(h.wins, h.losses, h.ties)} · {h.points_for.toFixed(1)} PF
+                {h.team !== m.team ? ` · as ${h.team}` : ''}
+              </Text>
+            </View>
+          ))}
+          <Text className="bp-row-meta mt-1">
+            {m.points_for.toFixed(1)} points for all-time{m.runner_ups ? ` · ${m.runner_ups} runner-up` : ''}
+            {m.tiers_climbed || m.tiers_dropped ? ` · climbed ${m.tiers_climbed} tier${m.tiers_climbed === 1 ? '' : 's'}, dropped ${m.tiers_dropped}` : ''}
+          </Text>
+          {m.alloy_2026 ? <Text className="bp-row-meta">Alloy Cup 2026: {m.alloy_2026}</Text> : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+function Managers({ list, since }: { list: FoundryManager[]; since: number | null }) {
+  const [tier, setTier] = useState<string>('All');
+  const shown = tier === 'All' ? list : list.filter((m) => m.tier === tier);
+  return (
+    <Card
+      title="Manager histories"
+      hint={`Regular-season records since the league formed${since ? ` in ${since}` : ''}, across every tier a manager has played in. Finishes count once a season's playoffs are done.`}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} className="chip-row" contentContainerClassName="chip-row-content">
+        {['All', 'Platinum', 'Gold', 'Silver', 'Bronze', 'Copper'].map((t) => (
+          <Pressable
+            key={t}
+            className={`filter-chip ${tier === t ? 'filter-chip-active' : ''}`}
+            onPress={() => setTier(t)}
+            accessibilityRole="button"
+            aria-pressed={tier === t}>
+            <Text className={`filter-chip-text ${tier === t ? 'filter-chip-text-active' : ''}`}>{t}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      {shown.map((m) => (
+        <Manager key={m.user_id} m={m} />
+      ))}
+    </Card>
+  );
+}
+
 function Ladder({ d }: { d: FoundryResponse }) {
   return (
     <Card title="Next season's ladder" hint="Charter's ideal distribution (1P = 1st in Platinum). The Alloy Cup champion takes a Platinum spot and pushes everyone below their old position up one.">
@@ -201,6 +274,7 @@ export default function FoundryScreen() {
                 ) : null}
               </Card>
             ) : null}
+            {data?.managers.length ? <Managers list={data.managers} since={data.first_season} /> : null}
             {data ? <Ladder d={data} /> : null}
             {data ? <Payouts p={data.payouts} /> : null}
             <Pressable className="btn-outline mt-1" onPress={() => router.push('/big-picture')} accessibilityRole="button">

@@ -139,39 +139,50 @@ def load_leagues() -> dict[str, str]:
 
 
 # ------------------------------------------------------------------ Sleeper standings
-def placements(bracket: list[dict]) -> dict[int, int]:
-    """roster_id -> final place from a finished Sleeper playoff bracket: a game with place `p` decides p (winner)
-    and p+1 (loser). Unfinished games are skipped."""
+def placements(winners: list[dict] | None, losers: list[dict] | None = None, playoff_teams: int = 6) -> dict[int, int]:
+    """roster_id -> final place from the finished games of Sleeper's playoff brackets. In the winners bracket a game
+    with place `p` decides p (winner) and p+1 (loser); the consolation bracket (the bottom four) does the same
+    below the playoff teams, so its place 1 is 7th. Unfinished games are skipped."""
     out: dict[int, int] = {}
-    for m in bracket or []:
-        p, w, l = m.get("p"), m.get("w"), m.get("l")
-        if p and w and l:
-            out[int(w)] = int(p)
-            out[int(l)] = int(p) + 1
+    for bracket, offset in ((winners, 0), (losers, playoff_teams)):
+        for m in bracket or []:
+            p, w, l = m.get("p"), m.get("w"), m.get("l")
+            if p and w and l:
+                out[int(w)] = int(p) + offset
+                out[int(l)] = int(p) + offset + 1
     return out
 
 
-def standings(users: list[dict], rosters: list[dict], winners: list[dict] | None = None) -> list[dict]:
-    """League table sorted the Foundry way (wins, then points for). Once the winners bracket has decided places
-    1-6 those override the regular-season order; the rest keep their regular-season order until the consolation
-    games are final. `final` says whether every spot is decided."""
+def standings(users: list[dict], rosters: list[dict], winners: list[dict] | None = None,
+              losers: list[dict] | None = None, playoff_teams: int = 6) -> list[dict]:
+    """League table sorted the Foundry way (wins, then points for). Places already decided by the playoff and
+    consolation games take exactly that spot; everyone else fills the remaining spots in regular-season order.
+    `decided` says whether a team's spot is final."""
     names = {u["user_id"]: u.get("metadata", {}).get("team_name") or u.get("display_name") or "Unknown" for u in users}
     rows = []
     for r in rosters:
         s = r.get("settings") or {}
-        rows.append({"roster_id": r.get("roster_id"), "team": names.get(r.get("owner_id"), "Unassigned"),
+        rows.append({"roster_id": r.get("roster_id"), "owner_id": r.get("owner_id"),
+                     "team": names.get(r.get("owner_id"), "Unassigned"),
                      "wins": s.get("wins", 0), "losses": s.get("losses", 0), "ties": s.get("ties", 0),
                      "points_for": round(s.get("fpts", 0) + s.get("fpts_decimal", 0) / 100, 2)})
     rows.sort(key=lambda x: (-x["wins"], -x["points_for"]))
     for i, row in enumerate(rows, 1):
         row["seed"] = i
-    decided = placements(winners or [])
-    if decided:
-        rows.sort(key=lambda x: (decided.get(x["roster_id"], 100 + x["seed"])))
-    for i, row in enumerate(rows, 1):
+    decided = placements(winners, losers, playoff_teams)
+    slots: list[dict | None] = [None] * len(rows)
+    for row in rows:
+        place = decided.get(row["roster_id"])
+        if place and 1 <= place <= len(rows) and slots[place - 1] is None:
+            slots[place - 1] = row
+            row["decided"] = True
+        else:
+            row["decided"] = False
+    rest = iter(r for r in rows if not r["decided"])
+    ordered = [slot or next(rest) for slot in slots]
+    for i, row in enumerate(ordered, 1):
         row["finish"] = i
-        row["decided"] = row["roster_id"] in decided
-    return rows
+    return ordered
 
 
 async def _get(client: httpx.AsyncClient, path: str) -> Any:
@@ -182,17 +193,90 @@ async def _get(client: httpx.AsyncClient, path: str) -> Any:
 
 async def fetch_league(league_id: str) -> dict:
     async with httpx.AsyncClient() as client:
-        users, rosters, winners, league = await asyncio.gather(
-            _get(client, f"/league/{league_id}/users"), _get(client, f"/league/{league_id}/rosters"),
-            _get(client, f"/league/{league_id}/winners_bracket"), _get(client, f"/league/{league_id}"))
-    return {"users": users, "rosters": rosters, "winners": winners, "league": league}
+        league, users, rosters, winners, losers = await asyncio.gather(
+            _get(client, f"/league/{league_id}"), _get(client, f"/league/{league_id}/users"),
+            _get(client, f"/league/{league_id}/rosters"), _get(client, f"/league/{league_id}/winners_bracket"),
+            _get(client, f"/league/{league_id}/losers_bracket"))
+    return {"league": league, "users": users, "rosters": rosters, "winners": winners, "losers": losers}
+
+
+async def raw_league(league_id: str, past: bool = False) -> dict:
+    """A league's Sleeper data; seasons that are over don't change, so they're kept a week."""
+    return await cache.cached_fetch(f"foundry_{league_id}", 7 * 86400 if past else 900, lambda: fetch_league(league_id))
+
+
+def table_from(raw: dict) -> list[dict]:
+    pt = ((raw.get("league") or {}).get("settings") or {}).get("playoff_teams") or 6
+    return standings(raw["users"], raw["rosters"], raw["winners"], raw.get("losers"), pt)
 
 
 async def league_table(tier: str, league_id: str) -> dict:
-    raw = await cache.cached_fetch(f"foundry_{league_id}", 900, lambda: fetch_league(league_id))
-    rows = standings(raw["users"], raw["rosters"], raw["winners"])
+    raw = await raw_league(league_id)
     return {"tier": tier, "league_id": league_id, "name": (raw.get("league") or {}).get("name"),
-            "status": (raw.get("league") or {}).get("status"), "rows": rows}
+            "status": (raw.get("league") or {}).get("status"), "rows": table_from(raw)}
+
+
+async def season_chain(tier: str, league_id: str) -> list[dict]:
+    """This tier's league for every season since formation, oldest first: [{tier, season, status, rows}].
+    Follows each league's previous_league_id."""
+    chain, lid, current = [], league_id, True
+    while lid and lid != "0" and len(chain) < 12:
+        raw = await raw_league(lid, past=not current)
+        lg = raw.get("league") or {}
+        chain.append({"tier": tier, "season": int(lg.get("season") or 0), "status": lg.get("status"), "league_id": lid,
+                      "name": lg.get("name"), "rows": table_from(raw),
+                      "users": {u["user_id"]: u.get("display_name") or "Unknown" for u in raw["users"]}})
+        lid, current = lg.get("previous_league_id"), False
+    return chain[::-1]
+
+
+def _norm(name: str) -> str:
+    return "".join(ch for ch in (name or "").lower() if ch.isalnum())
+
+
+def manager_histories(seasons: list[dict], current_season: int, alloy: dict | None = None) -> list[dict]:
+    """One record per manager in a current-season league, built from every season's leagues (all tiers), matched
+    by Sleeper user: each season's tier, team, record and final finish, plus all-time totals and the moves
+    between tiers. A season's finish is only counted once its league is complete (`status`)."""
+    by_user: dict[str, list[dict]] = {}
+    for lg in seasons:
+        done = lg["status"] == "complete"
+        for row in lg["rows"]:
+            uid = row.get("owner_id")
+            if not uid:
+                continue
+            by_user.setdefault(uid, []).append({
+                "season": lg["season"], "tier": lg["tier"], "team": row["team"], "wins": row["wins"], "losses": row["losses"],
+                "ties": row["ties"], "points_for": row["points_for"], "seed": row["seed"],
+                "finish": row["finish"] if done or row["decided"] else None, "final": done})
+    alloy_by_team = {}
+    for r in (alloy or {}).get("alive", []):
+        alloy_by_team[(_norm(r["team"]), r["tier"])] = f"alive (#{r['place']})"
+    for r in (alloy or {}).get("eliminated", []):
+        alloy_by_team[(_norm(r["team"]), r["tier"])] = f"out in Week {r['week']}"
+    out = []
+    for lg in (x for x in seasons if x["season"] == current_season):
+        for row in lg["rows"]:
+            uid = row.get("owner_id")
+            if not uid:
+                continue
+            hist = sorted(by_user[uid], key=lambda h: h["season"])
+            w = sum(h["wins"] for h in hist)
+            l = sum(h["losses"] for h in hist)
+            t = sum(h["ties"] for h in hist)
+            tiers = [TIERS.index(h["tier"]) for h in hist]
+            steps = [b - a for a, b in zip(tiers, tiers[1:])]
+            out.append({
+                "user_id": uid, "name": lg["users"].get(uid, "Unknown"), "team": row["team"], "tier": lg["tier"],
+                "seasons": hist, "wins": w, "losses": l, "ties": t,
+                "win_pct": round(w / (w + l + t), 3) if w + l + t else None,
+                "points_for": round(sum(h["points_for"] for h in hist), 1),
+                "titles": sum(1 for h in hist if h["finish"] == 1), "runner_ups": sum(1 for h in hist if h["finish"] == 2),
+                "promotions": sum(1 for d in steps if d < 0), "relegations": sum(1 for d in steps if d > 0),
+                "tiers_climbed": -sum(d for d in steps if d < 0), "tiers_dropped": sum(d for d in steps if d > 0),
+                "alloy_2026": alloy_by_team.get((_norm(row["team"]), TIER_LETTER[lg["tier"]]))})
+    out.sort(key=lambda m: (TIERS.index(m["tier"]), -(m["win_pct"] or 0)))
+    return out
 
 
 def project(tables: list[dict], champion: tuple[str, int] | None = None) -> None:
@@ -207,17 +291,26 @@ def project(tables: list[dict], champion: tuple[str, int] | None = None) -> None
 async def build() -> dict:
     """Everything the Foundry tab shows."""
     leagues = load_leagues()
-    tables, errors = [], {}
-    for tier in TIERS:
-        if tier not in leagues:
+    tables, errors, chains = [], {}, []
+    results = await asyncio.gather(*(season_chain(t, leagues[t]) for t in TIERS if t in leagues), return_exceptions=True)
+    for tier, res in zip([t for t in TIERS if t in leagues], results):
+        if isinstance(res, Exception):      # one league's failure shouldn't blank the rest
+            errors[tier] = type(res).__name__
             continue
-        try:
-            tables.append(await league_table(tier, leagues[tier]))
-        except Exception as exc:   # one league's failure shouldn't blank the rest
-            errors[tier] = type(exc).__name__
+        chains.append(res)
+        cur = res[-1]
+        tables.append({"tier": tier, "league_id": cur["league_id"], "name": cur["name"], "status": cur["status"], "rows": cur["rows"]})
     project(tables)
+    alloy = load_alloy()
+    seasons = [lg for chain in chains for lg in chain]
+    current = max((lg["season"] for lg in seasons), default=0)
+    managers = manager_histories(seasons, current, alloy) if seasons else []
+    for t in tables:      # the table rows are shared with the history; drop what the app doesn't need
+        for row in t["rows"]:
+            row.pop("owner_id", None)
     return {
         "tiers": TIERS, "teams_per_league": TEAMS_PER_LEAGUE, "payouts": PAYOUTS, "rankings": RANKINGS,
-        "distribution": distribution(), "alloy": load_alloy(), "leagues": tables,
+        "distribution": distribution(), "alloy": alloy, "leagues": tables,
+        "managers": managers, "first_season": min((lg["season"] for lg in seasons), default=None),
         "leagues_missing": [t for t in TIERS if t not in leagues], "league_errors": errors,
     }

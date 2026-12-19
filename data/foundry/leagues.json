@@ -1,11 +1,11 @@
 {
  "season": 2026,
- "note": "Sleeper league id per tier. Fill these in (or run python -m scripts.foundry_discover <sleeper username>) to switch on live standings and projected tiers.",
+ "note": "Sleeper league id per tier (2026 leagues); history is followed through each league's previous_league_id.",
  "leagues": {
-  "Platinum": "",
-  "Gold": "",
-  "Silver": "",
-  "Bronze": "",
-  "Copper": ""
+  "Platinum": "1385291538254290944",
+  "Gold": "1385291568461664256",
+  "Silver": "1385291616624844800",
+  "Bronze": "1385291668403523584",
+  "Copper": "1359945149307711488"
  }
 }
