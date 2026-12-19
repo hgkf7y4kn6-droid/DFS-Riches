@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 
@@ -17,8 +18,9 @@ interface Option {
 /**
  * The slate half of the header's picker card ("Sunday Main ▾"), beside the
  * week. Tap to switch slates. `scope="model"` lists only the Classic
- * slates the DFS model runs on (DFS Model, Safe Plays, Tournaments);
- * otherwise every slate this week (Home, Lineups).
+ * slates the DFS model runs on (DFS Model, Safe Plays, Tournaments), then
+ * the Showdowns, which open in Lineups; otherwise every slate this week
+ * (Home, Lineups).
  */
 /** The slate options for a header scope and which one is selected (null `current` while none is available). */
 export function useSlateSummary(scope: 'week' | 'model' = 'week', modelSlates?: { slate_id: string; label: string }[]) {
@@ -34,6 +36,12 @@ export function useSlateSummary(scope: 'week' | 'model' = 'week', modelSlates?: 
           const s = all.find((x) => x.slate_id === m.slate_id);
           return { id: m.slate_id, kicker: 'Classic', title: s ? slateTitle(s) : m.label, meta: s ? slateMeta(s) : m.label };
         });
+  // The model has no Showdown view, but the picker still offers them (as Home's does): choosing one opens Lineups.
+  if (scope === 'model') {
+    for (const s of all) {
+      if (s.slate_type === 'showdown' && s.available) options.push({ id: s.slate_id, kicker: 'Showdown', title: slateTitle(s), meta: `${slateMeta(s)} · opens in Lineups` });
+    }
+  }
   const selectedId = scope === 'week' ? selectedSlate?.slate_id : slateId ?? model?.slate?.slate_id;
   return { options, selectedId, current: options.find((o) => o.id === selectedId) };
 }
@@ -65,7 +73,7 @@ export default function SlatePill({ scope = 'week', slates: modelSlates }: { sco
               A <Term id="slate">slate</Term> is the set of games a contest uses.{' '}
               {scope === 'model' ? (
                 <>
-                  The model runs on <Term id="classic">Classic</Term> slates; open Lineups for <Term id="showdown">Showdowns</Term>.
+                  The model runs on <Term id="classic">Classic</Term> slates; <Term id="showdown">Showdowns</Term> open in Lineups.
                 </>
               ) : (
                 'Every tab follows the slate you pick.'
@@ -81,6 +89,7 @@ export default function SlatePill({ scope = 'week', slates: modelSlates }: { sco
                     onPress={() => {
                       choose(o.id);
                       setOpen(false);
+                      if (scope === 'model' && o.kicker === 'Showdown') router.push('/lineups');
                     }}
                     accessibilityRole="radio"
                     aria-checked={active}>
