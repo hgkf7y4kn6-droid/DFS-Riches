@@ -1039,6 +1039,21 @@ Big Picture workflow reads stored lines straight from the database.
 to the site's own domain. Locally, `REQUIRE_SIGN_IN=0` turns the
 check off (Clerk's production sign-in only works on the site's own domain).
 
+### The Foundry (admin-only pilot)
+
+The Foundry tab (master accounts only, in the slot the Big Picture tab had) tracks
+the 50-team promotion/relegation league from the 2026 charter (`app/foundry.py`,
+`GET /api/foundry`): the Alloy Cup standings and cut schedule
+(`data/foundry/alloy_cup_2026.json`, typed in from the commissioners' Week 14
+report), the charter's Foundry Rankings and next-season ladder (the Alloy Cup
+champion takes the reserved ranking 5 and pushes everyone below their old
+position up one), and payouts. Live league tables with payouts and projected
+next-season tiers switch on once the five Sleeper league ids are in
+`data/foundry/leagues.json` (or run `python -m scripts.foundry_discover <sleeper
+username>`). The Big Picture report itself now shows per game inside the game
+cards (admin accounts only); the full desk report (runs, versions, track record)
+is reached from the Foundry tab.
+
 ### Plans and accounts
 
 Accounts are Free, Pro or Admin (`app/accounts.py`): masters are Admin; otherwise

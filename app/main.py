@@ -1392,6 +1392,18 @@ async def _big_picture_lookahead(report: dict | None) -> dict | None:
     return {"season": season, "week": week, "games": bp_writer.lookahead(odds_module.summarize(history))}
 
 
+@app.get("/api/foundry")
+async def api_foundry(authorization: Annotated[str | None, Header()] = None):
+    """The Foundry promotion/relegation league (app.foundry; admin-only pilot): charter tables, Alloy Cup standings
+    and, once the Sleeper league ids are filled in, live league standings with projected next-season tiers."""
+    await _require_master(authorization)
+    from app import foundry
+    try:
+        return await foundry.build()
+    except Exception as exc:
+        raise _upstream_failure("Could not load the Foundry", exc) from exc
+
+
 NEWS_PER_USER_WEEK = 25       # entries one Hall of Fame account can add to a week (masters are not limited)
 
 

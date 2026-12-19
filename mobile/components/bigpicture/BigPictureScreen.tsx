@@ -11,9 +11,8 @@ import StatusView from '@/components/StatusView';
 import { FLOATING_TAB_BAR, useThemeColors } from '@/constants/theme';
 import { useAccountSync } from '@/lib/account-sync';
 import { getBigPicture, runBigPicture } from '@/lib/api';
-import { createFetchCache, useCachedFetch } from '@/lib/cached-fetch';
-
-const CACHE = createFetchCache<BigPictureResponse>();
+import { useCachedFetch } from '@/lib/cached-fetch';
+import { BIG_PICTURE_CACHE as CACHE } from '@/lib/big-picture';
 
 const CLASS_STYLE: Record<BigPictureRow['class'], string> = {
   strongest: 'bp-class-strong',

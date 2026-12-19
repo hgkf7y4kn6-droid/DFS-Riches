@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import BigPictureGame from '@/components/bigpicture/BigPictureGame';
 import PostgameSection from '@/components/breakdown/PostgameSection';
 import TrenchSection from '@/components/breakdown/TrenchSection';
 import UnitMatchups from '@/components/breakdown/UnitMatchups';
@@ -146,6 +147,8 @@ export default function GameDetailPanel({ gameId, slateId }: { gameId: string; s
           ) : null}
         </View>
       </Section>
+
+      <BigPictureGame away={g.away} home={g.home} />
 
       {w ? (
         <Section title="Weather" insight={ins.weather}>

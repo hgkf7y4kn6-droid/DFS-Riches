@@ -10,7 +10,7 @@ interface AppTab {
   /** Stable id, used as the React key. */
   id: string;
   /** Route file name inside app/(tabs) (e.g. "index" for app/(tabs)/index.tsx). */
-  name: 'index' | 'dfs-model' | 'cash' | 'gpp' | 'big-picture' | 'lineups';
+  name: 'index' | 'dfs-model' | 'cash' | 'gpp' | 'foundry' | 'lineups';
   /** Label under the icon and the screen title. */
   title: string;
   /** Icon from constants/icons.ts, tinted with the active/inactive color. */
@@ -1409,6 +1409,64 @@ interface BigPictureLookahead {
   total_open: string | null;
   moneyline: string | null;
   captured_at: string | null;
+}
+
+// ------------------------------------------------------------- The Foundry (admin-only pilot)
+type FoundryTier = 'Platinum' | 'Gold' | 'Silver' | 'Bronze' | 'Copper';
+
+interface FoundryMove {
+  label: string;
+  rank: number;
+  next_tier: FoundryTier | 'Out';
+  /** Tiers climbed (positive) or dropped (negative) next season. */
+  moves: number;
+}
+
+interface FoundryRow {
+  roster_id: number;
+  team: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  points_for: number;
+  seed: number;
+  finish: number;
+  decided: boolean;
+  move: FoundryMove;
+  payout: string | null;
+}
+
+interface FoundryLeague {
+  tier: FoundryTier;
+  league_id: string;
+  name: string | null;
+  status: string | null;
+  rows: FoundryRow[];
+}
+
+interface FoundryAlloy {
+  season: number;
+  through_week: number;
+  source: string;
+  remaining: number;
+  next_cut: number | null;
+  alive_by_tier: Record<string, number>;
+  alive: { place: number; team: string; tier: string; score: number }[];
+  eliminated: { place: number; team: string; tier: string; week: number }[];
+  schedule: { week: number; alive: number; cuts: number; left: number }[];
+}
+
+interface FoundryResponse {
+  tiers: FoundryTier[];
+  teams_per_league: number;
+  payouts: Record<string, Record<string, string>>;
+  rankings: Record<FoundryTier, number[]>;
+  /** Next season's leagues as position labels (1P = 1st in Platinum), Platinum first, before the Alloy Cup champion is known. */
+  distribution: string[][];
+  alloy: FoundryAlloy | null;
+  leagues: FoundryLeague[];
+  leagues_missing: FoundryTier[];
+  league_errors: Record<string, string>;
 }
 
 /** One team's side of a recap game (app.recap): its tag, the repeatable play (signal) and the situational swings (noise). */
