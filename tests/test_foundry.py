@@ -134,3 +134,11 @@ def test_foundry_endpoint_is_master_only(monkeypatch):
     body = r.json()
     assert body["alloy"]["remaining"] == 6 and len(body["distribution"]) == 5
     assert body["leagues"] == [] and body["leagues_missing"] == f.TIERS      # no Sleeper ids configured yet
+
+
+def test_production_image_ships_the_foundry_data():
+    """The Dockerfile copies data files one by one; the Foundry tab is empty on the server without these."""
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "Dockerfile").read_text()
+    assert "COPY data/foundry/ data/foundry/" in text
+    assert (f.DATA_DIR / "leagues.json").exists() and (f.DATA_DIR / "alloy_cup_2026.json").exists()
