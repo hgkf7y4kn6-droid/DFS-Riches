@@ -29330,7 +29330,7 @@
     },
     "15": {
       "classic_sunday": {
-        "saved_at": "2026-12-20T16:38:30+00:00",
+        "saved_at": "2026-12-20T19:43:19+00:00",
         "draft_group_id": 157983,
         "lineups": [
           {
@@ -29351,7 +29351,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327350,
-                "dk_fppg": 20.0
+                "dk_fppg": 20.0,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -29367,7 +29368,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327440,
-                "dk_fppg": 13.5
+                "dk_fppg": 13.5,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -29383,7 +29385,8 @@
                 "game_info": "MIA @ GB",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327442,
-                "dk_fppg": 14.5
+                "dk_fppg": 14.5,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29399,7 +29402,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327678,
-                "dk_fppg": 20.0
+                "dk_fppg": 20.0,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29415,7 +29419,8 @@
                 "game_info": "ATL @ WAS",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327702,
-                "dk_fppg": 16.9
+                "dk_fppg": 16.9,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29431,7 +29436,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327716,
-                "dk_fppg": 12.4
+                "dk_fppg": 12.4,
+                "locked": true
               },
               {
                 "slot": "TE",
@@ -29447,7 +29453,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328128,
-                "dk_fppg": 8.0
+                "dk_fppg": 8.0,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -29463,7 +29470,8 @@
                 "game_info": "NO @ TB",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327528,
-                "dk_fppg": 2.2
+                "dk_fppg": 2.2,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -29479,7 +29487,8 @@
                 "game_info": "BAL @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328383,
-                "dk_fppg": 9.0
+                "dk_fppg": 9.0,
+                "locked": true
               }
             ],
             "salary": 49900,
@@ -29504,7 +29513,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327350,
-                "dk_fppg": 20.0
+                "dk_fppg": 20.0,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -29520,7 +29530,8 @@
                 "game_info": "IND @ TEN",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327430,
-                "dk_fppg": 16.5
+                "dk_fppg": 16.5,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -29552,7 +29563,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327690,
-                "dk_fppg": 18.2
+                "dk_fppg": 18.2,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29568,7 +29580,8 @@
                 "game_info": "ATL @ WAS",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327702,
-                "dk_fppg": 16.9
+                "dk_fppg": 16.9,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29584,7 +29597,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327716,
-                "dk_fppg": 12.4
+                "dk_fppg": 12.4,
+                "locked": true
               },
               {
                 "slot": "TE",
@@ -29600,7 +29614,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328128,
-                "dk_fppg": 8.0
+                "dk_fppg": 8.0,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -29616,7 +29631,8 @@
                 "game_info": "NO @ TB",
                 "injury": "Healthy",
                 "dk_draftable_id": 45327528,
-                "dk_fppg": 2.2
+                "dk_fppg": 2.2,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -29632,19 +29648,20 @@
                 "game_info": "JAX @ HOU",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328387,
-                "dk_fppg": 6.5
+                "dk_fppg": 6.5,
+                "locked": true
               }
             ],
             "salary": 50000,
             "proj_points": 147.06,
             "ceiling": 234.9,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 107.7
+            "ownership": 93.7
           }
         ]
       },
       "classic": {
-        "saved_at": "2026-12-20T16:39:01+00:00",
+        "saved_at": "2026-12-20T19:43:45+00:00",
         "draft_group_id": 158279,
         "lineups": [
           {
@@ -29699,7 +29716,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328533,
-                "dk_fppg": 13.5
+                "dk_fppg": 13.5,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29715,7 +29733,8 @@
                 "game_info": "ATL @ WAS",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328923,
-                "dk_fppg": 16.9
+                "dk_fppg": 16.9,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29731,7 +29750,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328951,
-                "dk_fppg": 12.4
+                "dk_fppg": 12.4,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29763,7 +29783,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45329549,
-                "dk_fppg": 8.0
+                "dk_fppg": 8.0,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -29779,7 +29800,8 @@
                 "game_info": "NO @ TB",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328661,
-                "dk_fppg": 2.2
+                "dk_fppg": 2.2,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -29821,7 +29843,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328404,
-                "dk_fppg": 20.0
+                "dk_fppg": 20.0,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -29853,7 +29876,8 @@
                 "game_info": "NO @ TB",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328661,
-                "dk_fppg": 2.2
+                "dk_fppg": 2.2,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29869,7 +29893,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328909,
-                "dk_fppg": 18.2
+                "dk_fppg": 18.2,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29885,7 +29910,8 @@
                 "game_info": "ATL @ WAS",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328923,
-                "dk_fppg": 16.9
+                "dk_fppg": 16.9,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -29918,7 +29944,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45329549,
-                "dk_fppg": 8.0
+                "dk_fppg": 8.0,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -29934,7 +29961,8 @@
                 "game_info": "CIN @ CAR",
                 "injury": "Healthy",
                 "dk_draftable_id": 45328951,
-                "dk_fppg": 12.4
+                "dk_fppg": 12.4,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -29950,14 +29978,15 @@
                 "game_info": "MIA @ GB",
                 "injury": "Healthy",
                 "dk_draftable_id": 45329897,
-                "dk_fppg": 6.6
+                "dk_fppg": 6.6,
+                "locked": true
               }
             ],
             "salary": 49900,
             "proj_points": 145.01,
             "ceiling": 230.8,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 72.7
+            "ownership": 62.4
           }
         ]
       },
@@ -30898,7 +30927,7 @@
         "results_at": "2026-12-20T12:13:43+00:00"
       },
       "classic_afternoon": {
-        "saved_at": "2026-12-20T16:38:59+00:00",
+        "saved_at": "2026-12-20T19:43:43+00:00",
         "draft_group_id": 158282,
         "lineups": [
           {
@@ -30977,8 +31006,8 @@
                 "opponent": "ARI",
                 "roster_slot": "",
                 "salary": 6200,
-                "proj_points": 14.46,
-                "ceiling": 23.9,
+                "proj_points": 14.51,
+                "ceiling": 24.0,
                 "sleeper_proj": 14.73,
                 "game_info": "NYJ @ ARI",
                 "injury": "Healthy",
@@ -31025,8 +31054,8 @@
                 "opponent": "NYJ",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 13.55,
-                "ceiling": 23.0,
+                "proj_points": 13.58,
+                "ceiling": 23.1,
                 "sleeper_proj": 13.04,
                 "game_info": "NYJ @ ARI",
                 "injury": "Healthy",
@@ -31041,7 +31070,7 @@
                 "opponent": "ARI",
                 "roster_slot": "",
                 "salary": 3100,
-                "proj_points": 7.47,
+                "proj_points": 7.28,
                 "ceiling": 12.8,
                 "sleeper_proj": 7.21,
                 "game_info": "NYJ @ ARI",
@@ -31051,8 +31080,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 129.62,
-            "ceiling": 208.5
+            "proj_points": 129.51,
+            "ceiling": 208.7
           },
           {
             "metric": "tournament",
@@ -31114,8 +31143,8 @@
                 "opponent": "ARI",
                 "roster_slot": "",
                 "salary": 6200,
-                "proj_points": 14.46,
-                "ceiling": 23.9,
+                "proj_points": 14.51,
+                "ceiling": 24.0,
                 "sleeper_proj": 14.73,
                 "game_info": "NYJ @ ARI",
                 "injury": "Healthy",
@@ -31178,8 +31207,8 @@
                 "opponent": "NYJ",
                 "roster_slot": "",
                 "salary": 5100,
-                "proj_points": 13.55,
-                "ceiling": 23.0,
+                "proj_points": 13.58,
+                "ceiling": 23.1,
                 "sleeper_proj": 13.04,
                 "game_info": "NYJ @ ARI",
                 "injury": "Healthy",
@@ -31204,10 +31233,10 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 122.67,
-            "ceiling": 202.5,
+            "proj_points": 122.75,
+            "ceiling": 202.7,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 122.7
+            "ownership": 123.4
           }
         ]
       },
@@ -31428,7 +31457,7 @@
         ]
       },
       "showdown_mon_night": {
-        "saved_at": "2026-12-20T16:39:06+00:00",
+        "saved_at": "2026-12-20T19:43:48+00:00",
         "draft_group_id": 158301,
         "lineups": [
           {
@@ -31469,35 +31498,19 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Rashee Rice",
-                "position": "WR",
-                "team": "KC",
-                "opponent": "NE",
-                "roster_slot": "FLEX",
-                "salary": 7400,
-                "proj_points": 9.63,
-                "ceiling": 16.8,
-                "sleeper_proj": 10.31,
-                "game_info": "NE @ KC",
-                "injury": "Healthy",
-                "dk_draftable_id": 45389386,
-                "dk_fppg": 9.9
-              },
-              {
-                "slot": "FLEX",
-                "name": "Mack Hollins",
-                "position": "WR",
+                "name": "Rhamondre Stevenson",
+                "position": "RB",
                 "team": "NE",
                 "opponent": "KC",
                 "roster_slot": "FLEX",
-                "salary": 5800,
-                "proj_points": 5.99,
-                "ceiling": 11.5,
-                "sleeper_proj": 6.72,
+                "salary": 9800,
+                "proj_points": 11.46,
+                "ceiling": 20.4,
+                "sleeper_proj": 13.48,
                 "game_info": "NE @ KC",
                 "injury": "Healthy",
-                "dk_draftable_id": 45389391,
-                "dk_fppg": 9.2
+                "dk_draftable_id": 45389380,
+                "dk_fppg": 14.3
               },
               {
                 "slot": "FLEX",
@@ -31530,11 +31543,27 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45389400,
                 "dk_fppg": 11.9
+              },
+              {
+                "slot": "FLEX",
+                "name": "Patriots",
+                "position": "DST",
+                "team": "NE",
+                "opponent": "KC",
+                "roster_slot": "FLEX",
+                "salary": 3200,
+                "proj_points": 4.52,
+                "ceiling": 11.1,
+                "sleeper_proj": 4.28,
+                "game_info": "NE @ KC",
+                "injury": "Healthy",
+                "dk_draftable_id": 45389403,
+                "dk_fppg": 6.2
               }
             ],
-            "salary": 49900,
-            "proj_points": 80.53,
-            "ceiling": 130.0
+            "salary": 49700,
+            "proj_points": 80.89,
+            "ceiling": 133.2
           },
           {
             "metric": "ceiling",
@@ -31574,19 +31603,19 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Travis Kelce",
-                "position": "TE",
-                "team": "KC",
-                "opponent": "NE",
+                "name": "Rhamondre Stevenson",
+                "position": "RB",
+                "team": "NE",
+                "opponent": "KC",
                 "roster_slot": "FLEX",
-                "salary": 8600,
-                "proj_points": 10.75,
-                "ceiling": 20.1,
-                "sleeper_proj": 11.77,
+                "salary": 9800,
+                "proj_points": 11.46,
+                "ceiling": 20.4,
+                "sleeper_proj": 13.48,
                 "game_info": "NE @ KC",
                 "injury": "Healthy",
-                "dk_draftable_id": 45389383,
-                "dk_fppg": 13.6
+                "dk_draftable_id": 45389380,
+                "dk_fppg": 14.3
               },
               {
                 "slot": "FLEX",
@@ -31597,7 +31626,7 @@
                 "roster_slot": "FLEX",
                 "salary": 5200,
                 "proj_points": 6.6,
-                "ceiling": 16.3,
+                "ceiling": 16.2,
                 "sleeper_proj": null,
                 "game_info": "NE @ KC",
                 "injury": "Healthy",
@@ -31637,9 +31666,9 @@
                 "dk_fppg": 6.2
               }
             ],
-            "salary": 48700,
-            "proj_points": 76.35,
-            "ceiling": 136.1
+            "salary": 49900,
+            "proj_points": 77.06,
+            "ceiling": 136.3
           }
         ]
       }
