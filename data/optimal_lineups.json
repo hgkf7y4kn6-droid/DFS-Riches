@@ -29330,7 +29330,7 @@
     },
     "15": {
       "classic_sunday": {
-        "saved_at": "2026-12-20T19:43:19+00:00",
+        "saved_at": "2026-12-20T20:03:06+00:00",
         "draft_group_id": 157983,
         "lineups": [
           {
@@ -29656,12 +29656,12 @@
             "proj_points": 147.06,
             "ceiling": 234.9,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 93.7
+            "ownership": 95.3
           }
         ]
       },
       "classic": {
-        "saved_at": "2026-12-20T19:43:45+00:00",
+        "saved_at": "2026-12-20T20:03:29+00:00",
         "draft_group_id": 158279,
         "lineups": [
           {
@@ -29986,7 +29986,7 @@
             "proj_points": 145.01,
             "ceiling": 230.8,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 62.4
+            "ownership": 61.9
           }
         ]
       },
@@ -30927,7 +30927,7 @@
         "results_at": "2026-12-20T12:13:43+00:00"
       },
       "classic_afternoon": {
-        "saved_at": "2026-12-20T19:43:43+00:00",
+        "saved_at": "2026-12-20T20:03:28+00:00",
         "draft_group_id": 158282,
         "lineups": [
           {
@@ -30990,8 +30990,8 @@
                 "opponent": "LAR",
                 "roster_slot": "",
                 "salary": 8800,
-                "proj_points": 18.84,
-                "ceiling": 29.8,
+                "proj_points": 19.34,
+                "ceiling": 30.6,
                 "sleeper_proj": 19.46,
                 "game_info": "DAL @ LAR",
                 "injury": "Healthy",
@@ -31080,8 +31080,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 129.51,
-            "ceiling": 208.7
+            "proj_points": 130.01,
+            "ceiling": 209.5
           },
           {
             "metric": "tournament",
@@ -31121,35 +31121,35 @@
               },
               {
                 "slot": "RB",
-                "name": "Jonah Coleman",
+                "name": "Tyler Allgeier",
                 "position": "RB",
-                "team": "DEN",
-                "opponent": "LV",
+                "team": "ARI",
+                "opponent": "NYJ",
                 "roster_slot": "",
-                "salary": 6700,
-                "proj_points": 16.32,
-                "ceiling": 25.6,
-                "sleeper_proj": 16.02,
-                "game_info": "DEN @ LV",
+                "salary": 5100,
+                "proj_points": 13.58,
+                "ceiling": 23.1,
+                "sleeper_proj": 13.04,
+                "game_info": "NYJ @ ARI",
                 "injury": "Healthy",
-                "dk_draftable_id": 45379084,
-                "dk_fppg": 15.9
+                "dk_draftable_id": 45379098,
+                "dk_fppg": 10.7
               },
               {
                 "slot": "WR",
-                "name": "Garrett Wilson",
+                "name": "CeeDee Lamb",
                 "position": "WR",
-                "team": "NYJ",
-                "opponent": "ARI",
+                "team": "DAL",
+                "opponent": "LAR",
                 "roster_slot": "",
-                "salary": 6200,
-                "proj_points": 14.51,
-                "ceiling": 24.0,
-                "sleeper_proj": 14.73,
-                "game_info": "NYJ @ ARI",
+                "salary": 8800,
+                "proj_points": 19.34,
+                "ceiling": 30.6,
+                "sleeper_proj": 19.46,
+                "game_info": "DAL @ LAR",
                 "injury": "Healthy",
-                "dk_draftable_id": 45379160,
-                "dk_fppg": 14.0
+                "dk_draftable_id": 45379154,
+                "dk_fppg": 24.0
               },
               {
                 "slot": "WR",
@@ -31169,19 +31169,19 @@
               },
               {
                 "slot": "WR",
-                "name": "Tre Tucker",
+                "name": "Jaylen Waddle",
                 "position": "WR",
-                "team": "LV",
-                "opponent": "DEN",
+                "team": "DEN",
+                "opponent": "LV",
                 "roster_slot": "",
-                "salary": 4600,
-                "proj_points": 9.51,
-                "ceiling": 17.4,
-                "sleeper_proj": 9.0,
+                "salary": 5100,
+                "proj_points": 11.75,
+                "ceiling": 19.9,
+                "sleeper_proj": 11.24,
                 "game_info": "DEN @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45379170,
-                "dk_fppg": 11.3
+                "dk_draftable_id": 45379166,
+                "dk_fppg": 9.6
               },
               {
                 "slot": "TE",
@@ -31201,42 +31201,42 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Tyler Allgeier",
-                "position": "RB",
-                "team": "ARI",
-                "opponent": "NYJ",
+                "name": "Tre Tucker",
+                "position": "WR",
+                "team": "LV",
+                "opponent": "DEN",
                 "roster_slot": "",
-                "salary": 5100,
-                "proj_points": 13.58,
-                "ceiling": 23.1,
-                "sleeper_proj": 13.04,
-                "game_info": "NYJ @ ARI",
+                "salary": 4600,
+                "proj_points": 9.91,
+                "ceiling": 18.1,
+                "sleeper_proj": 9.0,
+                "game_info": "DEN @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45379098,
-                "dk_fppg": 10.7
+                "dk_draftable_id": 45379170,
+                "dk_fppg": 11.3
               },
               {
                 "slot": "DST",
-                "name": "Rams",
+                "name": "Cardinals",
                 "position": "DST",
-                "team": "LAR",
-                "opponent": "DAL",
+                "team": "ARI",
+                "opponent": "NYJ",
                 "roster_slot": "",
-                "salary": 3300,
-                "proj_points": 5.12,
-                "ceiling": 10.4,
-                "sleeper_proj": 5.53,
-                "game_info": "DAL @ LAR",
+                "salary": 2500,
+                "proj_points": 5.06,
+                "ceiling": 4.5,
+                "sleeper_proj": 5.26,
+                "game_info": "NYJ @ ARI",
                 "injury": "Healthy",
-                "dk_draftable_id": 45379339,
-                "dk_fppg": 6.3
+                "dk_draftable_id": 45379342,
+                "dk_fppg": 3.2
               }
             ],
-            "salary": 49800,
-            "proj_points": 122.75,
-            "ceiling": 202.7,
+            "salary": 50000,
+            "proj_points": 123.35,
+            "ceiling": 198.4,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 123.4
+            "ownership": 125.0
           }
         ]
       },
