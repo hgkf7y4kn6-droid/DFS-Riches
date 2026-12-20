@@ -109,31 +109,34 @@ def test_project_adds_payout_and_next_tier():
     assert t[0]["rows"][0]["move"]["next_tier"] == "Platinum" and t[0]["rows"][2]["move"]["label"] == "3G"
 
 
-def test_foundry_endpoint_is_master_only(monkeypatch):
+def test_foundry_endpoint_is_for_pro_hof_and_admin(monkeypatch):
     from fastapi.testclient import TestClient
 
     from app import main
 
     client = TestClient(main.app)
+    who = {"plan": "free"}
 
     async def user(authorization):
         return "someone"
 
-    async def is_master(user_id):
-        return user_id == "master"
-    monkeypatch.setattr(main, "_user", user)
-    monkeypatch.setattr(main.accounts, "is_master", is_master)
-    assert client.get("/api/foundry").status_code == 403
+    async def claims(authorization):
+        return {"sub": "someone"}
 
-    async def master(authorization):
-        return "master"
-    monkeypatch.setattr(main, "_user", master)
+    async def plan(user_id, claims=None):
+        return who["plan"]
+    monkeypatch.setattr(main, "_user", user)
+    monkeypatch.setattr(main.accounts, "verify_claims", claims)
+    monkeypatch.setattr(main.accounts, "plan", plan)
     monkeypatch.setattr(f, "load_leagues", lambda: {})           # no network: league ids not set
-    r = client.get("/api/foundry")
-    assert r.status_code == 200
+    assert client.get("/api/foundry").status_code == 402          # free accounts are locked out
+    for allowed in ("pro", "hof", "admin"):
+        who["plan"] = allowed
+        r = client.get("/api/foundry")
+        assert r.status_code == 200, allowed
     body = r.json()
     assert body["alloy"]["remaining"] == 6 and len(body["distribution"]) == 5
-    assert body["leagues"] == [] and body["leagues_missing"] == f.TIERS      # no Sleeper ids configured yet
+    assert body["leagues"] == [] and body["leagues_missing"] == f.TIERS      # no Sleeper ids configured
 
 
 def test_production_image_ships_the_foundry_data():

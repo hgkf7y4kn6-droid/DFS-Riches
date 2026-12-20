@@ -8,7 +8,7 @@ import BrandHeader from '@/components/BrandHeader';
 import SafeAreaView from '@/components/SafeAreaView';
 import StatusView from '@/components/StatusView';
 import { FLOATING_TAB_BAR, useThemeColors } from '@/constants/theme';
-import { useAccountSync } from '@/lib/account-sync';
+import { PLAN_RANK, useAccountSync } from '@/lib/account-sync';
 import { getFoundry } from '@/lib/api';
 import { createFetchCache, useCachedFetch } from '@/lib/cached-fetch';
 import { formatPercent, ordinal } from '@/lib/utils';
@@ -229,16 +229,17 @@ function Payouts({ p }: { p: Record<string, Record<string, string>> }) {
 }
 
 /**
- * The Foundry: the 50-team promotion/relegation league from the 2026 charter (admin accounts only while it's
- * piloted; it replaced the Big Picture tab, whose report now sits in the game cards). Read-only; the server
+ * The Foundry: the 50-team promotion/relegation league from the 2026 charter (Pro, Hall of Fame and Admin
+ * accounts; it replaced the Big Picture tab, whose report now sits in the game cards). Read-only; the server
  * pulls Sleeper standings once the league ids are configured.
  */
 export default function FoundryScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const { isSignedIn, getToken } = useAuth();
-  const { master } = useAccountSync();
-  const { data, error, loading, refreshing, refresh } = useCachedFetch(CACHE, isSignedIn && master ? 'foundry' : '', async () => {
+  const { master, plan } = useAccountSync();
+  const allowed = PLAN_RANK[plan] >= PLAN_RANK.pro;
+  const { data, error, loading, refreshing, refresh } = useCachedFetch(CACHE, isSignedIn && allowed ? 'foundry' : '', async () => {
     const token = await getToken();
     if (!token) throw new Error('Sign in again to load the Foundry.');
     return getFoundry(token);
@@ -252,14 +253,14 @@ export default function FoundryScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + FLOATING_TAB_BAR.space }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.accent} />}>
         <BrandHeader title="Foundry" />
-        {!isSignedIn || !master ? (
+        {!isSignedIn || !allowed ? (
           <View className="bp-section">
-            <Text className="bp-section-title">Private pilot</Text>
-            <Text className="bp-md-p">The Foundry tracker is being piloted with admin accounts.</Text>
+            <Text className="bp-section-title">Pro feature</Text>
+            <Text className="bp-md-p">The Foundry tracker is for Pro and Hall of Fame members.</Text>
           </View>
         ) : (
           <>
-            <Text className="screen-subtitle">Promotion & relegation league · 5 tiers, 50 teams · admin-only pilot</Text>
+            <Text className="screen-subtitle">Promotion & relegation league · 5 tiers, 50 teams</Text>
             <StatusView loading={loading} error={error} onRetry={refresh} />
             {data?.alloy ? <AlloyCup a={data.alloy} /> : null}
             {data?.leagues.map((l) => <League key={l.tier} l={l} payouts={data.payouts[l.tier]} />)}
@@ -277,9 +278,11 @@ export default function FoundryScreen() {
             {data?.managers.length ? <Managers list={data.managers} since={data.first_season} /> : null}
             {data ? <Ladder d={data} /> : null}
             {data ? <Payouts p={data.payouts} /> : null}
-            <Pressable className="btn-outline mt-1" onPress={() => router.push('/big-picture')} accessibilityRole="button">
-              <Text className="btn-outline-text">Open the desk report (runs, versions, track record)</Text>
-            </Pressable>
+            {master ? (
+              <Pressable className="btn-outline mt-1" onPress={() => router.push('/big-picture')} accessibilityRole="button">
+                <Text className="btn-outline-text">Open the desk report (runs, versions, track record)</Text>
+              </Pressable>
+            ) : null}
           </>
         )}
       </ScrollView>

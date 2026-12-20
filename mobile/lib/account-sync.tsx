@@ -13,6 +13,8 @@ interface AccountSyncValue {
   master: boolean;
   /** The account's plan (free until it loads). */
   plan: Plan;
+  /** When a promotional Pro ends (ISO), else null. */
+  planUntil: string | null;
   /** A Pro feature this account can't use yet (always false while gating is off). */
   locked: (feature: ProFeature) => boolean;
   storage: AccountData['storage'] | null;
@@ -26,7 +28,7 @@ interface AccountSyncValue {
 
 const AccountSyncContext = createContext<AccountSyncValue | null>(null);
 /** Plans lowest first: a feature is open to its tier and above. */
-const PLAN_RANK: Record<Plan, number> = { free: 0, pro: 1, hof: 2, admin: 3 };
+export const PLAN_RANK: Record<Plan, number> = { free: 0, pro: 1, hof: 2, admin: 3 };
 
 const LINKED = (key: SyncKey) => `dfsriches:sync-linked:${key}`;
 const PUSH_DELAY_MS = 800;
@@ -122,6 +124,7 @@ export function AccountSyncProvider({ children }: { children: ReactNode }) {
       error: err ?? (mine?.storage === 'none' ? 'Account storage is not set up on the server yet.' : null),
       master: mine?.master ?? false,
       plan: mine?.plan ?? 'free',
+      planUntil: mine?.plan_until ?? null,
       locked: (feature: ProFeature) =>
         Boolean(
           mine?.pro_gating &&

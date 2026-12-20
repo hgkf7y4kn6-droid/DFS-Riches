@@ -15,8 +15,8 @@ interface AppTab {
   title: string;
   /** Icon from constants/icons.ts, tinted with the active/inactive color. */
   icon: import('react-native').ImageSourcePropType;
-  /** Shown only to master accounts (hidden from the tab bar for everyone else). */
-  masterOnly?: boolean;
+  /** Shown only to this plan and above (hidden from the tab bar for everyone else). */
+  minPlan?: Plan;
 }
 
 /** The signed-in user shown in the Home header. */
@@ -1236,6 +1236,8 @@ interface AccountData {
   data: Partial<Record<SyncKey, SyncedDoc>>;
   /** free / pro / hof (Hall of Fame) / admin (masters); app.accounts.plan. */
   plan?: Plan;
+  /** When a promotional Pro (the free account's complimentary Pro) ends, ISO; null for a plan the account holds itself. */
+  plan_until?: string | null;
   /** Pro features are locked for free accounts (billing is on). */
   pro_gating?: boolean;
   pro_features?: ProFeature[];

@@ -3,9 +3,9 @@ import icons from '@/constants/icons';
 // Bottom tabs: app/(tabs)/_layout.tsx maps over these, one Tabs.Screen each.
 export const tabs: AppTab[] = [
   { id: 'home', name: 'index', title: 'Home', icon: icons.home },
-  // Master accounts only while it's piloted (the tab is hidden for everyone else). It took the
+  // Pro, Hall of Fame and Admin members (hidden from the tab bar for free accounts). It took the
   // Big Picture tab's slot: that report now lives in the game cards (see BigPictureGame).
-  { id: 'foundry', name: 'foundry', title: 'Foundry', icon: icons.bigpicture, masterOnly: true },
+  { id: 'foundry', name: 'foundry', title: 'Foundry', icon: icons.bigpicture, minPlan: 'pro' },
   { id: 'dfs-model', name: 'dfs-model', title: 'DFS Model', icon: icons.dfs },
   // Plain-language names; each screen shows the contest term under its title.
   { id: 'cash', name: 'cash', title: 'Safe Plays', icon: icons.cash },

@@ -1394,9 +1394,12 @@ async def _big_picture_lookahead(report: dict | None) -> dict | None:
 
 @app.get("/api/foundry")
 async def api_foundry(authorization: Annotated[str | None, Header()] = None):
-    """The Foundry promotion/relegation league (app.foundry; admin-only pilot): charter tables, Alloy Cup standings
-    and, once the Sleeper league ids are filled in, live league standings with projected next-season tiers."""
-    await _require_master(authorization)
+    """The Foundry promotion/relegation league (app.foundry) for Pro, Hall of Fame and Admin accounts: charter tables,
+    Alloy Cup standings, live league standings with projected next-season tiers, and manager histories."""
+    user_id = await _user(authorization)
+    plan = await accounts.plan(user_id, await accounts.verify_claims(authorization))
+    if accounts.RANK[plan] < accounts.RANK[accounts.FOUNDRY_MIN_PLAN]:
+        raise HTTPException(status_code=402, detail="The Foundry is a Riches Analytics Pro feature.")
     from app import foundry
     try:
         return await foundry.build()
