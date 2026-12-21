@@ -1,0 +1,11 @@
+{
+ "season": 2026,
+ "note": "Sleeper league id per tier (2026 leagues); history is followed through each league's previous_league_id.",
+ "leagues": {
+  "Platinum": "1385291538254290944",
+  "Gold": "1385291568461664256",
+  "Silver": "1385291616624844800",
+  "Bronze": "1385291668403523584",
+  "Copper": "1359945149307711488"
+ }
+}

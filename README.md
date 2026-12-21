@@ -1039,6 +1039,27 @@ Big Picture workflow reads stored lines straight from the database.
 to the site's own domain. Locally, `REQUIRE_SIGN_IN=0` turns the
 check off (Clerk's production sign-in only works on the site's own domain).
 
+### The Foundry (Pro and Hall of Fame)
+
+The Foundry tab (Pro, Hall of Fame and Admin accounts, in the slot the Big Picture tab had) tracks
+the 50-team promotion/relegation league from the 2026 charter (`app/foundry.py`,
+`GET /api/foundry`): the Alloy Cup standings and cut schedule
+(`data/foundry/alloy_cup_2026.json`, typed in from the commissioners' Week 14
+report), the charter's Foundry Rankings and next-season ladder (the Alloy Cup
+champion takes the reserved ranking 5 and pushes everyone below their old
+position up one), and payouts. Live league tables with payouts and projected
+next-season tiers come from the five Sleeper league ids in
+`data/foundry/leagues.json` (or run `python -m scripts.foundry_discover <sleeper
+username>`). Manager histories follow each league's `previous_league_id` back to
+the 2024 formation and match managers by Sleeper user across tiers: regular-season
+records, each season's tier and final finish (playoff games decide 1st-6th, the
+consolation bracket 7th-10th), titles, promotions and relegations. Past seasons are
+cached for a week. The Big Picture report itself now shows per game inside the game
+cards (master accounts only); the full desk report (runs, versions, track record)
+is reached from the Foundry tab (masters).
+
+`GET /api/foundry` answers free accounts with 402 whatever `PRO_GATING` is.
+
 ### Plans and accounts
 
 Accounts are Free, Pro or Admin (`app/accounts.py`): masters are Admin; otherwise
@@ -1050,7 +1071,11 @@ and alerts. Locked for free accounts now: the optimal lineups (`DEFAULT_GATED`);
 `PRO_GATING=1` locks every Pro feature, `0` none, or a comma list picks them.
 Locked endpoints answer free accounts with 402 and the app shows a faded preview
 with "Unlock with Pro". Accounts created before `FOUNDING_PRO_BEFORE` get Pro at
-server start (`grant_founding_pro`); masters stay Admin. `DELETE /api/me`
+server start (`grant_founding_pro`); masters stay Admin.
+Promotion: every account that joined before the end of 2026 (`PROMO_PRO_JOINED_BEFORE`,
+Eastern) is Pro through January 2027 (`PROMO_PRO_UNTIL`) unless it has a better plan; it is
+worked out per request from the Clerk account's creation date, so nothing is written to
+the account and it simply stops applying (Settings shows "free through January 31"). `DELETE /api/me`
 (Settings > Delete account) deletes the account's data and, with
 `CLERK_SECRET_KEY`, the Clerk account. Legal drafts for review are in `docs/legal/`.
 

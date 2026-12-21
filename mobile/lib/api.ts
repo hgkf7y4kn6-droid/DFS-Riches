@@ -385,6 +385,11 @@ export function getBigPicture(token: string, id?: number | null) {
   return authed<BigPictureResponse>(token, `/api/big-picture${id ? `?id=${id}` : ''}`);
 }
 
+/** Master accounts: The Foundry league tracker (charter tables, Alloy Cup standings, live league standings). */
+export function getFoundry(token: string) {
+  return authed<FoundryResponse>(token, '/api/foundry');
+}
+
 /** Master accounts: start a research run now (when on-demand runs are configured). */
 export function runBigPicture(token: string) {
   return authed<{ started: boolean }>(token, '/api/big-picture/run', 'POST');

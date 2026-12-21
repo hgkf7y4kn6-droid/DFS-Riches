@@ -12,20 +12,21 @@ import SessionGuard from '@/components/SessionGuard';
 import WhatsNew from '@/components/WhatsNew';
 import { HIDDEN_TAB_ROUTES, tabs } from '@/constants/data';
 import { FLOATING_TAB_BAR, fonts, useThemeColors } from '@/constants/theme';
-import { useAccountSync } from '@/lib/account-sync';
+import { PLAN_RANK, useAccountSync } from '@/lib/account-sync';
 
 export default function TabLayout() {
   // The tab bar floats above the device's bottom inset (home indicator /
   // gesture bar) on every phone.
   const insets = useSafeAreaInsets();
   const theme = useThemeColors();
-  const { master } = useAccountSync();
+  const { plan } = useAccountSync();
+  const open = (t: AppTab) => !t.minPlan || PLAN_RANK[plan] >= PLAN_RANK[t.minPlan];
   const { isLoaded, isSignedIn } = useAuth();
   const pathname = usePathname();
   // Labels as large as their slot allows (up to 11px) so the longest,
   // "Tournaments", fits on narrow phones and when the master-only tab makes six.
   const { width } = useWindowDimensions();
-  const visible = tabs.filter((t) => !t.masterOnly || master).length;
+  const visible = tabs.filter(open).length;
   const perTab = (Math.min(width, FLOATING_TAB_BAR.maxWidth + 2 * FLOATING_TAB_BAR.margin) - 2 * FLOATING_TAB_BAR.margin - 2) / visible;
   const labelSize = Math.max(8.5, Math.min(11, Math.floor(((perTab - 2) / 6.3) * 2) / 2));
   // On web, the stylesheet's theme variables (they follow the device's light/dark
@@ -102,7 +103,7 @@ export default function TabLayout() {
             name={tab.name}
             options={{
               title: tab.title,
-              ...(tab.masterOnly && !master ? { href: null } : null),
+              ...(open(tab) ? null : { href: null }),
               tabBarIcon: ({ focused }) => (
                 <View className={`tabs-pill ${focused ? 'tabs-active' : ''}`}>
                   <Image

@@ -3,8 +3,9 @@ import icons from '@/constants/icons';
 // Bottom tabs: app/(tabs)/_layout.tsx maps over these, one Tabs.Screen each.
 export const tabs: AppTab[] = [
   { id: 'home', name: 'index', title: 'Home', icon: icons.home },
-  // Master accounts only while it's piloted (the tab is hidden for everyone else).
-  { id: 'big-picture', name: 'big-picture', title: 'Big Picture', icon: icons.bigpicture, masterOnly: true },
+  // Pro, Hall of Fame and Admin members (hidden from the tab bar for free accounts). It took the
+  // Big Picture tab's slot: that report now lives in the game cards (see BigPictureGame).
+  { id: 'foundry', name: 'foundry', title: 'Foundry', icon: icons.bigpicture, minPlan: 'pro' },
   { id: 'dfs-model', name: 'dfs-model', title: 'DFS Model', icon: icons.dfs },
   // Plain-language names; each screen shows the contest term under its title.
   { id: 'cash', name: 'cash', title: 'Safe Plays', icon: icons.cash },
@@ -14,8 +15,9 @@ export const tabs: AppTab[] = [
 
 // Screens in app/(tabs) that aren't in the tab bar: Settings (the header's
 // gear), Lines & Performance (Home and Settings), the glossary (Settings
-// and any definition sheet) and How we did (Home's More and Settings).
-export const HIDDEN_TAB_ROUTES = ['settings', 'lines', 'glossary', 'results'] as const;
+// and any definition sheet), How we did (Home's More and Settings) and the
+// Big Picture desk report (run, versions, track record; linked from the Foundry tab).
+export const HIDDEN_TAB_ROUTES = ['settings', 'lines', 'glossary', 'results', 'big-picture'] as const;
 
 // Home header greeting (above the signed-in user's username).
 export const HOME_GREETING = 'Welcome back';

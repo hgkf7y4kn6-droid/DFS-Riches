@@ -241,12 +241,18 @@ def pro_gating() -> bool:
     return bool(gated_features())
 
 
-async def plan(user_id: str, claims: dict | None = None) -> str:
-    """free / pro / admin. Masters are admin; otherwise the session token's "plan" claim (Clerk session
-    token customization: {"plan": "{{user.public_metadata.plan}}"}) and, without one, the account's
-    public_metadata.plan (looked up and cached), else free."""
-    if await is_master(user_id):
-        return "admin"
+# Promotion: every account that joined before PROMO_PRO_JOINED_BEFORE (end of 2026, Eastern) is Pro until
+# PROMO_PRO_UNTIL (through January 2027, Eastern) unless it already has a better plan. Worked out per request from
+# the Clerk account's created_at, so nothing is written to the account and it simply stops applying.
+PROMO_PRO_JOINED_BEFORE = os.environ.get("PROMO_PRO_JOINED_BEFORE", "2027-01-01T05:00:00+00:00")
+PROMO_PRO_UNTIL = os.environ.get("PROMO_PRO_UNTIL", "2027-02-01T05:00:00+00:00")
+
+
+def promo_pro_open(now: datetime | None = None) -> bool:
+    return (now or datetime.now(timezone.utc)) < datetime.fromisoformat(PROMO_PRO_UNTIL)
+
+
+async def _base_plan(user_id: str, claims: dict | None) -> str:
     claimed = (claims or {}).get("plan")
     if claimed in PLANS:
         return claimed
@@ -256,6 +262,34 @@ async def plan(user_id: str, claims: dict | None = None) -> str:
         return "free"
     value = (user.get("public_metadata") or {}).get("plan")
     return value if value in ("free", "pro", "hof") else "free"
+
+
+async def plan_info(user_id: str, claims: dict | None = None) -> tuple[str, str | None]:
+    """(plan, promo_until): free / pro / hof / admin, and when a promotional Pro ends (None when the plan is the
+    account's own). Masters are admin; otherwise the session token's "plan" claim (Clerk session token
+    customization: {"plan": "{{user.public_metadata.plan}}"}) and, without one, the account's public_metadata.plan
+    (looked up and cached), else free; a free account that joined before PROMO_PRO_JOINED_BEFORE is Pro until
+    PROMO_PRO_UNTIL."""
+    if await is_master(user_id):
+        return "admin", None
+    base = await _base_plan(user_id, claims)
+    if RANK[base] >= RANK["pro"] or not promo_pro_open():
+        return base, None
+    try:
+        created_ms = (await clerk_user(user_id)).get("created_at") or 0
+    except Exception:
+        return base, None
+    if created_ms and created_ms < datetime.fromisoformat(PROMO_PRO_JOINED_BEFORE).timestamp() * 1000:
+        return "pro", PROMO_PRO_UNTIL
+    return base, None
+
+
+async def plan(user_id: str, claims: dict | None = None) -> str:
+    return (await plan_info(user_id, claims))[0]
+
+
+# The Foundry league tracker is for Pro and Hall of Fame members (and Admin), whatever PRO_GATING says.
+FOUNDRY_MIN_PLAN = "pro"
 
 
 def required_plan(feature: str) -> str:
@@ -439,10 +473,11 @@ def _profile(docs: dict[str, dict], master: bool) -> dict:
 # -------------------------------------------------------------------- api
 async def load(user_id: str, claims: dict | None = None) -> dict:
     master = await is_master(user_id)
+    plan_name, plan_until = await plan_info(user_id, claims)
     mode = storage_mode()
     docs = await _db_load(user_id) if mode == "neon" else await _meta_load(user_id) if mode == "clerk" else {}
     return {"user_id": user_id, "master": master, "storage": mode, "data": docs,
-            "plan": await plan(user_id, claims), "pro_gating": pro_gating(), "pro_features": list(gated_features()),
+            "plan": plan_name, "plan_until": plan_until, "pro_gating": pro_gating(), "pro_features": list(gated_features()),
             "feature_tiers": {f: required_plan(f) for f in gated_features()}}
 
 

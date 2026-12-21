@@ -296,3 +296,35 @@ def test_the_founding_grant_never_downgrades_a_hall_of_fame_member(monkeypatch):
         return users if method == "GET" else {}
     monkeypatch.setattr(accounts, "_clerk", clerk)
     assert asyncio.run(accounts.grant_founding_pro())["granted"] == 0 and "PATCH" not in calls
+
+
+def test_promotional_pro_for_accounts_that_joined_before_2027_until_the_end_of_january(monkeypatch):
+    from datetime import datetime, timezone
+
+    # the real window: open through the end of January 31 (Eastern), closed after
+    assert accounts.promo_pro_open(datetime(2027, 2, 1, 4, 0, tzinfo=timezone.utc)) is True
+    assert accounts.promo_pro_open(datetime(2027, 2, 1, 6, 0, tzinfo=timezone.utc)) is False
+    ms = lambda iso: datetime.fromisoformat(iso).timestamp() * 1000     # noqa: E731
+    users = {
+        "early": {"created_at": ms("2026-12-30T12:00:00+00:00"), "public_metadata": {}},
+        "early_free": {"created_at": ms("2026-12-11T12:00:00+00:00"), "public_metadata": {"plan": "free"}},
+        "early_hof": {"created_at": ms("2026-06-01T00:00:00+00:00"), "public_metadata": {"plan": "hof"}},
+        "late": {"created_at": ms("2027-01-02T12:00:00+00:00"), "public_metadata": {}},
+    }
+
+    async def fake_user(user_id):
+        return users[user_id]
+    async def not_master(user_id):
+        return False
+    monkeypatch.setattr(accounts, "clerk_user", fake_user)
+    monkeypatch.setattr(accounts, "is_master", not_master)
+    monkeypatch.setattr(accounts, "promo_pro_open", lambda now=None: True)
+    info = lambda uid, claims=None: asyncio.run(accounts.plan_info(uid, claims))     # noqa: E731
+    assert info("early") == ("pro", accounts.PROMO_PRO_UNTIL)
+    assert info("early_free") == ("pro", accounts.PROMO_PRO_UNTIL)         # joined since Hall of Fame launched
+    assert info("early", {"plan": "free"}) == ("pro", accounts.PROMO_PRO_UNTIL)      # the token says free; the promo still applies
+    assert info("early_hof") == ("hof", None)                              # a better plan is never lowered
+    assert info("late") == ("free", None)                                  # joined after the cutoff
+    # once the promotion ends it stops applying, with no change to the account
+    monkeypatch.setattr(accounts, "promo_pro_open", lambda now=None: False)
+    assert info("early") == ("free", None)

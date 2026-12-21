@@ -1,0 +1,309 @@
+{
+ "season": 2026,
+ "through_week": 14,
+ "source": "2026 Alloy Cup Standings (the commissioners' Week 14 report), typed in by hand",
+ "alive": [
+  {
+   "place": 1,
+   "team": "Klemm",
+   "tier": "G",
+   "score": 193.84
+  },
+  {
+   "place": 2,
+   "team": "Chasing Pennies",
+   "tier": "C",
+   "score": 163.54
+  },
+  {
+   "place": 3,
+   "team": "nedrowyourboat",
+   "tier": "P",
+   "score": 151.14
+  },
+  {
+   "place": 4,
+   "team": "RxGambler",
+   "tier": "G",
+   "score": 130.12
+  },
+  {
+   "place": 5,
+   "team": "GBLonestar",
+   "tier": "B",
+   "score": 123.96
+  },
+  {
+   "place": 6,
+   "team": "Kraft Singles",
+   "tier": "C",
+   "score": 114.94
+  }
+ ],
+ "eliminated": [
+  {
+   "place": 7,
+   "team": "Quest_4_6_7",
+   "tier": "C",
+   "week": 14
+  },
+  {
+   "place": 8,
+   "team": "Dud Muffins",
+   "tier": "P",
+   "week": 14
+  },
+  {
+   "place": 9,
+   "team": "Fumble Rooskie",
+   "tier": "S",
+   "week": 13
+  },
+  {
+   "place": 10,
+   "team": "Jacky_Moon",
+   "tier": "S",
+   "week": 13
+  },
+  {
+   "place": 11,
+   "team": "Turn Your Head and Goff",
+   "tier": "C",
+   "week": 12
+  },
+  {
+   "place": 12,
+   "team": "kelspolaski",
+   "tier": "P",
+   "week": 12
+  },
+  {
+   "place": 13,
+   "team": "Rowdy Roadrunners",
+   "tier": "P",
+   "week": 12
+  },
+  {
+   "place": 14,
+   "team": "benaretz",
+   "tier": "S",
+   "week": 11
+  },
+  {
+   "place": 15,
+   "team": "Minor Threat",
+   "tier": "C",
+   "week": 11
+  },
+  {
+   "place": 16,
+   "team": "Bijan Mustard",
+   "tier": "B",
+   "week": 11
+  },
+  {
+   "place": 17,
+   "team": "Sn0wman44",
+   "tier": "S",
+   "week": 10
+  },
+  {
+   "place": 18,
+   "team": "GibbsEricJ1",
+   "tier": "G",
+   "week": 10
+  },
+  {
+   "place": 19,
+   "team": "Now Waddle Baby",
+   "tier": "C",
+   "week": 10
+  },
+  {
+   "place": 20,
+   "team": "Purdy's Brock Hard",
+   "tier": "B",
+   "week": 9
+  },
+  {
+   "place": 21,
+   "team": "MagicMajed",
+   "tier": "S",
+   "week": 9
+  },
+  {
+   "place": 22,
+   "team": "2m1nutedrill",
+   "tier": "C",
+   "week": 9
+  },
+  {
+   "place": 23,
+   "team": "mitcht73",
+   "tier": "G",
+   "week": 8
+  },
+  {
+   "place": 24,
+   "team": "Bob Loblaw's Ball Blog",
+   "tier": "S",
+   "week": 8
+  },
+  {
+   "place": 25,
+   "team": "One in a McMillan",
+   "tier": "B",
+   "week": 8
+  },
+  {
+   "place": 26,
+   "team": "LEATHERHEADSUSC",
+   "tier": "C",
+   "week": 7
+  },
+  {
+   "place": 27,
+   "team": "10veStory",
+   "tier": "S",
+   "week": 7
+  },
+  {
+   "place": 28,
+   "team": "K9s Gonna Cook",
+   "tier": "B",
+   "week": 7
+  },
+  {
+   "place": 29,
+   "team": "skypolaski",
+   "tier": "P",
+   "week": 6
+  },
+  {
+   "place": 30,
+   "team": "AustinDoingWork",
+   "tier": "B",
+   "week": 6
+  },
+  {
+   "place": 31,
+   "team": "Can't is Won't",
+   "tier": "C",
+   "week": 6
+  },
+  {
+   "place": 32,
+   "team": "BergMandR0689",
+   "tier": "S",
+   "week": 5
+  },
+  {
+   "place": 33,
+   "team": "The SnakePit",
+   "tier": "P",
+   "week": 5
+  },
+  {
+   "place": 34,
+   "team": "sAmBoLiN18",
+   "tier": "G",
+   "week": 5
+  },
+  {
+   "place": 35,
+   "team": "Lambs of God",
+   "tier": "B",
+   "week": 4
+  },
+  {
+   "place": 36,
+   "team": "Thrillingkeyz",
+   "tier": "G",
+   "week": 4
+  },
+  {
+   "place": 37,
+   "team": "powerbroker",
+   "tier": "B",
+   "week": 4
+  },
+  {
+   "place": 38,
+   "team": "Blitz6",
+   "tier": "G",
+   "week": 4
+  },
+  {
+   "place": 39,
+   "team": "Platinum Bundy",
+   "tier": "P",
+   "week": 3
+  },
+  {
+   "place": 40,
+   "team": "NCAA's secret clock",
+   "tier": "S",
+   "week": 3
+  },
+  {
+   "place": 41,
+   "team": "Lloyd, Ladd, Love",
+   "tier": "G",
+   "week": 3
+  },
+  {
+   "place": 42,
+   "team": "DrPayne25",
+   "tier": "P",
+   "week": 3
+  },
+  {
+   "place": 43,
+   "team": "Buzzdabuilder",
+   "tier": "S",
+   "week": 2
+  },
+  {
+   "place": 44,
+   "team": "Kelpies",
+   "tier": "G",
+   "week": 2
+  },
+  {
+   "place": 45,
+   "team": "No Chick-fil-A w/ RedZone",
+   "tier": "P",
+   "week": 2
+  },
+  {
+   "place": 46,
+   "team": "aretz14",
+   "tier": "B",
+   "week": 2
+  },
+  {
+   "place": 47,
+   "team": "Mill City Machine",
+   "tier": "P",
+   "week": 1
+  },
+  {
+   "place": 48,
+   "team": "SamWise30",
+   "tier": "C",
+   "week": 1
+  },
+  {
+   "place": 49,
+   "team": "ryankieff",
+   "tier": "G",
+   "week": 1
+  },
+  {
+   "place": 50,
+   "team": "Mazda Marvs",
+   "tier": "B",
+   "week": 1
+  }
+ ]
+}
