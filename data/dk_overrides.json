@@ -485,6 +485,36 @@
         "first_kickoff": "2026-12-20T21:05:00+00:00",
         "last_kickoff": "2026-12-20T21:25:00+00:00"
       }
+    },
+    "16": {
+      "classic_sunday": {
+        "draft_group_id": 158533,
+        "label": "Classic - Sunday Main (8 games)",
+        "first_kickoff": "2026-12-27T18:00:00+00:00",
+        "last_kickoff": "2026-12-27T21:25:00+00:00"
+      },
+      "classic": {
+        "draft_group_id": 158532,
+        "label": "Full Week 16 Slate (16 games)"
+      },
+      "showdown": {
+        "FRI_EARLY": {
+          "draft_group_id": 158539,
+          "label": "Showdown - Fri Early (GB @ CHI)"
+        },
+        "FRI_LATE": {
+          "draft_group_id": 158540,
+          "label": "Showdown - Fri Late (BUF @ DEN)"
+        },
+        "FRI_NIGHT": {
+          "draft_group_id": 158541,
+          "label": "Showdown - Fri Night (LAR @ SEA)"
+        },
+        "THU_NIGHT": {
+          "draft_group_id": 158538,
+          "label": "Showdown - Thu Night (HOU @ PHI)"
+        }
+      }
     }
   }
 }
