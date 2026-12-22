@@ -258,7 +258,7 @@ POSTHOG_HOSTS = "https://us.i.posthog.com https://us-assets.i.posthog.com"      
 def _csp() -> str:
     clerk = f"https://{accounts.frontend_api()}"
     return "; ".join([
-        "default-src 'self'", f"script-src 'self' 'unsafe-inline' {clerk} https://challenges.cloudflare.com",
+        "default-src 'self'", f"script-src 'self' 'unsafe-inline' {clerk} https://challenges.cloudflare.com https://us-assets.i.posthog.com",
         "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https:", "font-src 'self' data:",
         f"connect-src 'self' {clerk} https://*.clerk.accounts.dev https://clerk-telemetry.com {POSTHOG_HOSTS}",
         f"frame-src {clerk} https://challenges.cloudflare.com", "worker-src 'self' blob:",

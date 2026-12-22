@@ -1,6 +1,7 @@
 import { useAuth } from '@clerk/expo';
 import { usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
+import { Platform } from 'react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 
 import { POSTHOG_HOST, POSTHOG_KEY } from '@/constants/config';
@@ -11,29 +12,52 @@ type Client = {
   identify(id: string, props?: Record<string, string>): unknown;
   reset(): unknown;
   captureException(error: unknown, props?: Record<string, string>): unknown;
+  capture(event: string, props?: object): unknown;
 };
+
+/** Web uses posthog-js (the React Native SDK can't record replay in a browser); iOS and Android
+ *  use posthog-react-native with its native plugin. Both record session replay. */
+async function createClient(): Promise<Client> {
+  if (Platform.OS === 'web') {
+    const { default: posthog } = await import('posthog-js');
+    posthog.init(POSTHOG_KEY!, {
+      api_host: POSTHOG_HOST,
+      capture_pageview: false, // screen views are sent by Tracking below
+      capture_exceptions: true,
+      disable_session_recording: false,
+      session_recording: { maskAllInputs: true },
+    });
+    return {
+      screen: (name) => posthog.capture('$screen', { $screen_name: name }),
+      identify: (id, props) => posthog.identify(id, props),
+      reset: () => posthog.reset(),
+      captureException: (error, props) => posthog.captureException(error, props),
+      capture: (event, props) => posthog.capture(event, props),
+    };
+  }
+  const { PostHog } = await import('posthog-react-native');
+  return new PostHog(POSTHOG_KEY!, {
+    host: POSTHOG_HOST,
+    // Error tracking: uncaught errors and unhandled promise rejections go to PostHog too.
+    errorTracking: { autocapture: { uncaughtExceptions: true, unhandledRejections: true } },
+    // Session replay (needs @posthog/react-native-plugin in a native build). Text inputs and images stay masked.
+    enableSessionReplay: true,
+    sessionReplayConfig: { maskAllTextInputs: true, maskAllImages: true, captureLog: false },
+  }) as unknown as Client;
+}
 
 // PostHog is a large module: it loads as its own chunk after the app renders,
 // so it never delays first paint. Calls made before then wait for it, in order.
 let client: Promise<Client | null> | null = null;
 function send(fn: (c: Client) => unknown) {
   if (!POSTHOG_KEY) return;
-  client ??= import('posthog-react-native')
-    // Error tracking: uncaught errors and unhandled promise rejections go to PostHog too.
-    .then(
-      ({ PostHog }) =>
-        new PostHog(POSTHOG_KEY!, {
-          host: POSTHOG_HOST,
-          errorTracking: { autocapture: { uncaughtExceptions: true, unhandledRejections: true } },
-        }) as unknown as Client,
-    )
-    .catch(() => null);
+  client ??= createClient().catch(() => null);
   client.then((c) => c && fn(c));
 }
 
 /** A one-off analytics event (no-op without a PostHog key). */
 export function track(event: string, properties?: Record<string, string | number | boolean>) {
-  send((c) => (c as Client & { capture(e: string, p?: object): unknown }).capture(event, properties));
+  send((c) => c.capture(event, properties));
 }
 
 /** A caught error (e.g. one a screen's error boundary showed) for PostHog's error tracking. */

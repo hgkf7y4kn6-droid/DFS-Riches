@@ -1,10 +1,11 @@
 {
   "name": "mobile",
   "main": "expo-router/entry",
-  "version": "1.1.126",
+  "version": "1.1.127",
   "dependencies": {
     "@clerk/expo": "^4.8.0",
     "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
+    "@posthog/react-native-plugin": "^3.1.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "dayjs": "^1.11.23",
     "expo": "~57.0.26",
@@ -27,7 +28,8 @@
     "expo-updates": "~57.0.26",
     "expo-web-browser": "~57.0.3",
     "nativewind": "^4.2.7",
-    "posthog-react-native": "^4.85.3",
+    "posthog-js": "^1.467.3",
+    "posthog-react-native": "^4.89.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
