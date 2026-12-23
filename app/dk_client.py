@@ -23,6 +23,7 @@ Two endpoints matter:
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -30,6 +31,7 @@ import httpx
 
 from app.cache import cached_fetch
 from app.config import (
+    ET,
     DK_BASE,
     DK_CLASSIC_CONTEST_TYPE_ID,
     DK_OVERRIDES_PATH,
@@ -71,6 +73,24 @@ def thursday_label(n_games: int, thanksgiving: bool) -> str:
 
 def afternoon_label(n_games: int) -> str:
     return f"Classic - Sunday Afternoon Only ({n_games} games)"
+
+
+_WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def extra_classic_name(suffix: str | None, first_kickoff: datetime, last_kickoff: datetime) -> str:
+    """The short name of a Classic slate DraftKings posts under a suffix such as "(Fri)", "(Afternoon)" or "(Sat-Sun)": the
+    suffix, led by the weekday when the suffix doesn't start with one and every game falls on that one day ("Fri Afternoon",
+    "Sun Early Only"; "Primetime" spans Sunday and Monday night, so it stays as DraftKings names it)."""
+    text = (suffix or "").strip().strip("()").strip()
+    first, last = first_kickoff.astimezone(ET), last_kickoff.astimezone(ET)
+    if text.split("-")[0].split(" ")[0] in _WEEKDAYS or first.date() != last.date():
+        return text
+    return f"{_WEEKDAYS[first.weekday()]} {text}".strip()
+
+
+def extra_classic_id(name: str) -> str:
+    return "classic_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 async def _get_json(url: str) -> Any:
@@ -139,7 +159,7 @@ async def discover_draft_groups(schedule: WeekSchedule) -> dict[str, Any]:
     is the full-week (Thu-Mon) group; "classic_sunday" is DraftKings' Sunday
     Main group, whose leaf also carries its first/last kickoff (ISO UTC).
     """
-    result: dict[str, Any] = {"classic": None, "classic_sunday": None, "classic_afternoon": None, "classic_thursday": None, "showdown": {}}
+    result: dict[str, Any] = {"classic": None, "classic_sunday": None, "classic_afternoon": None, "classic_thursday": None, "classic_extra": {}, "showdown": {}}
 
     try:
         nfl_groups = await _fetch_all_nfl_draft_groups()
@@ -256,6 +276,32 @@ async def discover_draft_groups(schedule: WeekSchedule) -> dict[str, Any]:
                 "last_kickoff": end.isoformat(),
             }
 
+    # --- Every other multi-game Classic group DraftKings posts for the week: Friday and Saturday holiday slates, "Sat-Sun",
+    # "Sun-Mon", "Primetime", "Early Only" and so on. Each is a window of the week's kickoffs under DraftKings' own suffix; one whose
+    # game count doesn't match the games in its window is skipped rather than guessed at.
+    claimed = {leaf["draft_group_id"] for key in ("classic", "classic_sunday", "classic_afternoon", "classic_thursday")
+               if (leaf := result[key]) and leaf.get("draft_group_id")}
+    for g in nfl_groups:
+        if (g.get("contestType") or {}).get("contestTypeId") != DK_CLASSIC_CONTEST_TYPE_ID:
+            continue
+        if g["draftGroupId"] in claimed or len(g.get("games") or []) < 2 or not _in_week_window(g):
+            continue
+        start = _parse_dk_timestamp(g.get("minStartTime", ""))
+        end = _parse_dk_timestamp(g.get("maxStartTime", ""))
+        if not start or not end:
+            continue
+        in_window = [x for x in schedule.games if start <= x.kickoff_utc <= end]
+        if len(in_window) != len(g["games"]):
+            continue
+        name = extra_classic_name(g.get("startTimeSuffix"), start, end)
+        result["classic_extra"][extra_classic_id(name)] = {
+            "draft_group_id": g["draftGroupId"],
+            "label": f"Classic - {name} ({len(in_window)} games)",
+            "source": "live",
+            "first_kickoff": start.isoformat(),
+            "last_kickoff": end.isoformat(),
+        }
+
     # --- Showdown: one live "Upcoming" Showdown Captain Mode group per
     # isolated game, matched by team pair.
     showdown_by_pair: dict[tuple[str, str], dict] = {}
@@ -316,6 +362,11 @@ async def discover_draft_groups(schedule: WeekSchedule) -> dict[str, Any]:
             live_first = _iso(live.get("first_kickoff")) if live else None
             if live is None or (ov_first and live_first and live_first > ov_first):
                 result[key] = {**ov, "source": "override"}
+
+    # A recorded extra slate keeps its place once DraftKings drops the group at its first kickoff.
+    for slate_id, ov in (season_overrides.get("classic_extra") or {}).items():
+        if slate_id not in result["classic_extra"]:
+            result["classic_extra"][slate_id] = {**ov, "source": "override"}
 
     for game in schedule.isolated_games:
         if game.day_part in result["showdown"]:

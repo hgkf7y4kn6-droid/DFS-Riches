@@ -521,6 +521,64 @@
         "SAT_NIGHT": {
           "draft_group_id": 158543,
           "label": "Showdown - Sat Night (WAS @ MIN)"
+        },
+        "MON_NIGHT": {
+          "draft_group_id": 158553,
+          "label": "Showdown - Mon Night (NYG @ DET)"
+        },
+        "SUN_NIGHT": {
+          "draft_group_id": 158552,
+          "label": "Showdown - Sun Night (JAX @ DAL)"
+        }
+      },
+      "classic_afternoon": {
+        "draft_group_id": 158536,
+        "label": "Classic - Sunday Afternoon Only (2 games)",
+        "first_kickoff": "2026-12-27T21:05:00+00:00",
+        "last_kickoff": "2026-12-27T21:25:00+00:00"
+      },
+      "classic_extra": {
+        "classic_fri": {
+          "draft_group_id": 158575,
+          "label": "Classic - Fri (3 games)",
+          "first_kickoff": "2026-12-25T18:00:00+00:00",
+          "last_kickoff": "2026-12-26T01:15:00+00:00"
+        },
+        "classic_fri_afternoon": {
+          "draft_group_id": 158576,
+          "label": "Classic - Fri Afternoon (2 games)",
+          "first_kickoff": "2026-12-25T21:30:00+00:00",
+          "last_kickoff": "2026-12-26T01:15:00+00:00"
+        },
+        "classic_primetime": {
+          "draft_group_id": 158537,
+          "label": "Classic - Primetime (2 games)",
+          "first_kickoff": "2026-12-28T01:20:00+00:00",
+          "last_kickoff": "2026-12-29T01:15:00+00:00"
+        },
+        "classic_sat": {
+          "draft_group_id": 158577,
+          "label": "Classic - Sat (2 games)",
+          "first_kickoff": "2026-12-26T21:30:00+00:00",
+          "last_kickoff": "2026-12-27T01:00:00+00:00"
+        },
+        "classic_sat_sun": {
+          "draft_group_id": 158578,
+          "label": "Classic - Sat-Sun (10 games)",
+          "first_kickoff": "2026-12-27T01:00:00+00:00",
+          "last_kickoff": "2026-12-28T01:20:00+00:00"
+        },
+        "classic_sun_early_only": {
+          "draft_group_id": 158534,
+          "label": "Classic - Sun Early Only (6 games)",
+          "first_kickoff": "2026-12-27T18:00:00+00:00",
+          "last_kickoff": "2026-12-27T18:00:00+00:00"
+        },
+        "classic_sun_mon": {
+          "draft_group_id": 158535,
+          "label": "Classic - Sun-Mon (10 games)",
+          "first_kickoff": "2026-12-27T18:00:00+00:00",
+          "last_kickoff": "2026-12-29T01:15:00+00:00"
         }
       }
     }

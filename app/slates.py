@@ -128,6 +128,27 @@ async def list_slates(season: int, week: int) -> tuple[WeekSchedule, list[Slate]
             )
         )
 
+    # The week's other Classic slates under DraftKings' own names (Fri, Sat, Sat-Sun, Sun-Mon, Primetime...), in kickoff order.
+    for slate_id, extra in sorted((discovery.get("classic_extra") or {}).items(), key=lambda kv: kv[1].get("first_kickoff") or ""):
+        e_first, e_last = extra.get("first_kickoff"), extra.get("last_kickoff")
+        extra_games = [
+            g for g in schedule.games
+            if (e_first is None or g.kickoff_utc >= datetime.fromisoformat(e_first))
+            and (e_last is None or g.kickoff_utc <= datetime.fromisoformat(e_last))
+        ]
+        slates.append(
+            Slate(
+                slate_id=slate_id,
+                label=extra["label"],
+                slate_type="classic",
+                day_part=None,
+                draft_group_id=extra["draft_group_id"],
+                games=extra_games,
+                available=extra["draft_group_id"] is not None,
+                source=extra["source"],
+            )
+        )
+
     classic = discovery["classic"]
     slates.append(
         Slate(

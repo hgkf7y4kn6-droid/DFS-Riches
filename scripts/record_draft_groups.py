@@ -52,6 +52,10 @@ def merge_discovery(overrides: dict, season: int, week: int, discovery: dict, ha
             continue                                  # most weeks have no separate afternoon or Thursday slate
         consider(key, "classic", discovery.get(key), week_entry.get(key),
                  lambda v, k=key: week_entry.__setitem__(k, v))
+    extras = week_entry.get("classic_extra", {})
+    for slate_id, found in sorted((discovery.get("classic_extra") or {}).items()):
+        consider(slate_id, "classic", found, extras.get(slate_id),
+                 lambda v, sid=slate_id: week_entry.setdefault("classic_extra", {}).__setitem__(sid, v))
     for day_part, found in sorted(discovery.get("showdown", {}).items()):
         existing = week_entry.get("showdown", {}).get(day_part)
         consider(f"showdown {day_part}", "showdown", found, existing,
@@ -77,6 +81,7 @@ async def record(season: int, week: int) -> list[str]:
     salaried: dict[int, bool] = {}
     leaves = [("classic", discovery["classic"]), ("classic", discovery["classic_sunday"]), ("classic", discovery.get("classic_afternoon")),
               ("classic", discovery.get("classic_thursday"))]
+    leaves += [("classic", leaf) for leaf in (discovery.get("classic_extra") or {}).values()]
     leaves += [("showdown", leaf) for leaf in discovery["showdown"].values()]
     for slate_type, leaf in leaves:
         if leaf and leaf["source"] == "live":

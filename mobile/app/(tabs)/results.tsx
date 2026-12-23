@@ -14,7 +14,7 @@ const cache = createFetchCache<{ slates: TrackRecordSlate[] }>();
 
 const SLATE_NAME: Record<string, string> = { classic_thursday: 'Thursday', classic_sunday: 'Sunday Main', classic_afternoon: 'Sunday Afternoon', classic: 'Full Week' };
 const slateName = (id: string) =>
-  SLATE_NAME[id] ?? id.replace(/^showdown_/, 'Showdown · ').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  SLATE_NAME[id] ?? id.replace(/^showdown_/, 'Showdown · ').replace(/^classic_/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
 /**
  * "How we did": every finished slate's saved optimal lineups, what they were
