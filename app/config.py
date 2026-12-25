@@ -8,6 +8,7 @@ CACHE_DIR = DATA_DIR / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 DK_OVERRIDES_PATH = DATA_DIR / "dk_overrides.json"
+BACKFIELD_OVERRIDES_PATH = DATA_DIR / "backfield_overrides.json"
 NAME_ALIASES_PATH = DATA_DIR / "name_aliases.json"
 OPTIMAL_LINEUPS_PATH = DATA_DIR / "optimal_lineups.json"
 

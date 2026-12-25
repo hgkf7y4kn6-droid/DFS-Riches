@@ -36,7 +36,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 
-from app import dk_scoring, weather
+from app import backfield, dk_scoring, weather
 from app import nflverse_client as nc
 from app import sleeper_client
 from app.cache import cached_fetch, memoize_async
@@ -140,6 +140,7 @@ async def build_context(season: int, week: int) -> ProjectionContext:
         lines = await sleeper_client.get_projection_lines(season, week)
     except Exception:
         lines = {}
+    lines = await backfield.apply(lines, season, week)         # a backfield split set by hand (data/backfield_overrides.json)
     return ProjectionContext(lines=lines, vs_expectation=await defense_vs_expectation(season, week))
 
 
