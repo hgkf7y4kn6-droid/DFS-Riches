@@ -10,7 +10,6 @@ import { PLAYABLE_STATUSES } from '@/constants/data';
 import icons from '@/constants/icons';
 import { useThemeColors } from '@/constants/theme';
 import { addPlayer, placeAt, removeAt, slotFitChecker, slotTakes, summarize, template } from '@/lib/lineups';
-import { sortByMatchup } from '@/lib/matchup-sort';
 import { useSlateOwnership } from '@/lib/slate-ownership';
 import { useLeverage } from '@/lib/leverage-context';
 import { useSubmissions } from '@/lib/submissions-context';
@@ -26,7 +25,7 @@ import { evenWeights, type Factor, setWeight, totalWeight, type Weights, weighte
 import { useSite } from '@/lib/site-context';
 import { type LineupScope, useLineups, useWeek } from '@/lib/week-context';
 
-type SortKey = 'proj' | 'floor' | 'ceiling' | 'value' | 'salary' | 'own' | 'lev' | 'env' | 'touch' | 'l3' | 'l6' | 'l9' | 'matchup';
+type SortKey = 'proj' | 'floor' | 'ceiling' | 'value' | 'salary' | 'own' | 'lev' | 'env' | 'touch' | 'l3' | 'l6' | 'l9' | 'matchup' | 'matchup_fp' | 'matchup_eff';
 const SORTS: { key: SortKey; label: string }[] = [
   { key: 'proj', label: 'Projection' },
   { key: 'floor', label: 'Floor' },
@@ -41,7 +40,11 @@ const SORTS: { key: SortKey; label: string }[] = [
   { key: 'l6', label: 'Last 6' },
   { key: 'l9', label: 'Last 9' },
   { key: 'matchup', label: 'Matchup' },
+  { key: 'matchup_fp', label: 'Matchup pts' },
+  { key: 'matchup_eff', label: 'Matchup yds/touch' },
 ];
+/** The matchup sorts rank by how soft the opponent's defense is for the player's position; their direction reads Softest / Toughest. */
+const isMatchup = (k: SortKey) => k.startsWith('matchup');
 const SORT_LABEL = Object.fromEntries(SORTS.map((o) => [o.key, o.label])) as Record<SortKey, string>;
 const STEP = 5;
 // "Build for me" builds around the user's own picks: at least this many players in the lineup first.
@@ -59,8 +62,9 @@ const SORT_NOTE: Record<SortKey, string> = {
   l3: 'DK points per game over his last 3 games this season (shown once he has played 3)',
   l6: 'DK points per game over his last 6 games this season (shown once he has played 6)',
   l9: 'DK points per game over his last 9 games this season (shown once he has played 9)',
-  matchup:
-    'Softest matchups first (#32 = allows the most), starters and rotation players (committee backs, every-down WRs) ahead of backups.',
+  matchup: "Matchup: the average of the defense's fantasy-points-allowed rank and yards-per-touch rank vs his position (#32 = allows the most). Softest first; tap to flip",
+  matchup_fp: "Matchup pts: the defense's rank in fantasy points allowed to his position (#32 = allows the most). Softest first; tap to flip",
+  matchup_eff: "Matchup yds/touch: the defense's rank in yards allowed per touch to his position (#32 = allows the most). Softest first; tap to flip",
 };
 
 /** Expected ownership (and model floor) for the field a lineup is being built for, by DK draftable id. */
@@ -232,12 +236,13 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
         const m = lookup(p.opponent, p.position);
         return m ? matchupScore(m) : null;
       },
+      matchup_fp: (p) => lookup(p.opponent, p.position)?.fp_rank ?? null,
+      matchup_eff: (p) => lookup(p.opponent, p.position)?.eff_rank ?? null,
     };
     if (blended) {
       const factors: Factor<Player>[] = selected.map((k) => ({ weight: weights[k] ?? 0, value: value[k], ascending: Boolean(lowFirst[k]) }));
       return weightedRank(list, factors).map(({ item, score }) => ({ player: item, blend: score }));
     }
-    if (sortBy === 'matchup') return sortByMatchup(list, lookup, (p) => p.proj_points).map((p) => ({ player: p, blend: null }));
     const get = value[sortBy];
     const dir = ascending ? 1 : -1;
     // Players with no value for the sort (no ceiling, no ownership, no games) go last either way.
@@ -293,7 +298,7 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
       return;
     }
     if (selected.length === 1) {
-      if (key !== 'matchup') setLowFirst((d) => ({ ...d, [key]: !d[key] }));
+      setLowFirst((d) => ({ ...d, [key]: !d[key] }));
       return;
     }
     const next = selected.filter((k) => k !== key);
@@ -371,7 +376,7 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
         <Text className="matchup-toggle-label mr-1 self-center">Sort</Text>
         {sorts.map((o) => {
           const active = selected.includes(o.key);
-          const showDir = active && !blended && o.key !== 'matchup';
+          const showDir = active && !blended;
           return (
             <Pressable
               key={o.key}
@@ -406,17 +411,17 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
               <Text className="weight-label" numberOfLines={1}>
                 {SORT_LABEL[k]}
               </Text>
-              {k !== 'matchup' ? (
-                <Pressable
-                  className="weight-dir"
-                  onPress={() => setLowFirst((d) => ({ ...d, [k]: !d[k] }))}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${SORT_LABEL[k]}: ${lowFirst[k] ? 'lower is better' : 'higher is better'}; tap to flip`}>
-                  <Text className="weight-dir-text">{lowFirst[k] ? 'Low ▲' : 'High ▼'}</Text>
-                </Pressable>
-              ) : (
-                <Text className="weight-dir-text px-2">Softest</Text>
-              )}
+              <Pressable
+                className="weight-dir"
+                onPress={() => setLowFirst((d) => ({ ...d, [k]: !d[k] }))}
+                accessibilityRole="button"
+                accessibilityLabel={`${SORT_LABEL[k]}: ${
+                  isMatchup(k) ? (lowFirst[k] ? 'toughest matchups first' : 'softest matchups first') : lowFirst[k] ? 'lower is better' : 'higher is better'
+                }; tap to flip`}>
+                <Text className="weight-dir-text">
+                  {isMatchup(k) ? (lowFirst[k] ? 'Toughest ▲' : 'Softest ▼') : lowFirst[k] ? 'Low ▲' : 'High ▼'}
+                </Text>
+              </Pressable>
               <Pressable className="weight-step" onPress={() => changeWeight(k, (weights[k] ?? 0) - STEP)} accessibilityRole="button" accessibilityLabel={`Lower ${SORT_LABEL[k]} weight`}>
                 <Text className="weight-step-text">−</Text>
               </Pressable>
@@ -445,7 +450,11 @@ export default function LineupBuilder({ scope = '', field }: { scope?: LineupSco
           : sortBy === 'own' && field
             ? `Expected ${field.label.toLowerCase()} ownership`
             : SORT_NOTE[sortBy]}
-        {!blended && sortBy !== 'matchup' ? (ascending ? ' · lowest first (tap again to flip)' : ' · highest first (tap again to flip)') : ''}
+        {!blended
+          ? isMatchup(sortBy)
+            ? ascending ? ' · toughest first (tap again to flip)' : ' · softest first (tap again to flip)'
+            : ascending ? ' · lowest first (tap again to flip)' : ' · highest first (tap again to flip)'
+          : ''}
         {!blended ? ' · tap more sorts to blend them' : ''}
         {selected.includes('own') && !own.available ? ' · ownership not available for Showdown slates (no DFS model)' : ''}
         {selected.includes('own') && own.loading ? ' · loading the DFS model…' : ''}
