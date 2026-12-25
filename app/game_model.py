@@ -599,6 +599,16 @@ async def week_games(season: int, week: int, lines: dict[str, tuple[float | None
     snaps, dsnaps = await _line_snaps(season)
     news = {**news_overrides.as_news(await news_overrides.entries(season, week)),
             **(await injury_news.espn_statuses())} if injuries else {}
+    if injuries:
+        # The club sites' injury reports also count: they post Out / Doubtful a day or so before ESPN's feed shows it, and
+        # a player ESPN has since moved to IR is out either way. Only teams whose game hasn't been played (no snap counts yet).
+        upcoming = sorted({nc.to_app_team(t) for r in raw if r.get("game_type") == "REG" and _i(r.get("week")) == week
+                           for t in (r["away_team"], r["home_team"]) if (week, t) not in snaps})
+        for team, report in (await injury_news.practice_reports(upcoming, week)).items():
+            for norm, e in report.items():
+                code = {"Out": "OUT", "Doubtful": "D"}.get(e.get("game_status"))
+                if code and (team, norm) not in news:
+                    news[(team, norm)] = {"code": code, "status": e["game_status"], "source": "club report"}
     points = {}
     for r in raw:
         if r.get("game_type") == "REG" and r.get("home_score") not in (None, ""):

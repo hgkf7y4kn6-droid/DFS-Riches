@@ -65,6 +65,31 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
+/** Starters out for the game from ESPN, the club injury reports and breaking news (app.starters_out), linemen and defenders by how much they play. */
+function StartersOut({ out, away, home }: { out: NonNullable<GameDetail['starters_out']>; away: string; home: string }) {
+  const teams = [away, home].filter((t) => out[t]);
+  const any = teams.some((t) => out[t].starters.length || out[t].questionable.length);
+  return (
+    <>
+      {teams.map((t) => {
+        const o = out[t];
+        const items = [
+          ...o.starters.map((p) => `${p.position} ${p.name}: ${p.status} · ${p.share}% of ${p.unit === 'OL' ? 'offensive' : 'defensive'} snaps when he plays`),
+          ...o.questionable.map((p) => `${p.position} ${p.name}: Questionable · ${p.share}% of snaps when he plays`),
+        ];
+        return (
+          <View key={t} className="mt-1">
+            <Text className="detail-text">{t}</Text>
+            {items.length ? <Bullets items={items} /> : <Text className="detail-text">No starting linemen or defenders out.</Text>}
+            {o.others.length ? <Text className="detail-insight">Also out: {o.others.join(', ')}</Text> : null}
+          </View>
+        );
+      })}
+      {!any ? <Text className="detail-insight">Counts a lineman or defender as a starter at 70% (offensive line) or 50% (defense) of snaps over his last three games played.</Text> : null}
+    </>
+  );
+}
+
 function Targets({ team, players, slateId }: { team: string; players: TopPlayer[]; slateId?: string | null }) {
   if (!players.length) return null;
   return (
@@ -149,6 +174,12 @@ export default function GameDetailPanel({ gameId, slateId }: { gameId: string; s
       </Section>
 
       <BigPictureGame away={g.away} home={g.home} />
+
+      {detail.starters_out ? (
+        <Section title="Starters out">
+          <StartersOut out={detail.starters_out} away={g.away} home={g.home} />
+        </Section>
+      ) : null}
 
       {w ? (
         <Section title="Weather" insight={ins.weather}>

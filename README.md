@@ -1265,6 +1265,17 @@ Where it is used:
 | Schedule-driven surges don't carry on; the team's own move does | Styles and cards use season-long rates, not the last game's; the card text says "schedule, not momentum" |
 | Opponent-adjusting past games (error -0.1% to -0.5%) | **Not adopted** for totals/spreads: held out against the closing line, adjusted ratings were +0.09% (spread) and -0.32% (total) vs raw ratings' +0.09% and -0.35%, i.e. no edge over the line |
 
+## Starters out (game card)
+
+Each game card has a **Starters out** section built by `app/starters_out.py`: every lineman and defender who is Out, on IR or Doubtful
+(or only Questionable) for either team, from ESPN's injury feed, the club sites' injury reports (a day or so ahead of ESPN) and any
+breaking news a master entered. A player counts if any source has him; IR players are included, because they never appear on an
+inactives list. A **starter** is judged by how much he plays when he plays: his average snap share over his last three games *played*
+(within the team's last eight), offensive linemen 70%+ of offensive snaps and defenders 50%+ of defensive snaps, so a starter who has
+been hurt for weeks isn't forgotten. Everyone else listed out (backups, special teamers, skill players, players with no 2026 snaps)
+appears under "Also out". The game model's own starters-out counts keep their fitted definition (25% of snaps over the team's last
+three games, a missed game counting zero) and now also read the club reports; its predictions weren't refit.
+
 ## Injured and traded-away teammates (vacated volume)
 
 Two layers (`app/vacated.py`). Before Sleeper has processed an Out, the out player's projected targets and carries go to his

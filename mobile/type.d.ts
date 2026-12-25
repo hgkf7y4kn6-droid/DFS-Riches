@@ -608,6 +608,25 @@ interface GameDetail {
   units?: GameUnits | null;
   /** Seconds per drive, explosive pass rate and drive velocity (app.advanced_env pace_card). */
   pace?: GamePace | null;
+  /** {team: ...}: starters out (Out / IR / Doubtful) from ESPN, the club reports and breaking news, the ones who are only Questionable, and everyone else out. */
+  starters_out?: Record<string, StartersOutTeam> | null;
+}
+
+interface StarterOut {
+  name: string;
+  /** CB, DB, DL, LB or OL. */
+  position: string;
+  unit: 'OL' | 'DL' | 'LB' | 'DB';
+  status: 'Out' | 'IR' | 'Doubtful' | 'Questionable';
+  /** His average share of snaps over his last three games played, in percent. */
+  share: number;
+  sources: string[];
+}
+
+interface StartersOutTeam {
+  starters: StarterOut[];
+  questionable: StarterOut[];
+  others: string[];
 }
 
 /** One offense's drive pace: season-to-date seconds per drive and explosive pass rate, league ranks (1 = quickest / most explosive). */

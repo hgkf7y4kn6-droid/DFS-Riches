@@ -253,6 +253,7 @@ class GameDetail(BaseModel):
     trenches: dict | None = None             # unit ranks, scheme rates and matchup edges (app.trenches); None if unavailable
     units: dict | None = None                # offense/defense yards, DK points, giveaways: ranks + L3/L6/L9 (app.team_units)
     pace: dict | None = None                 # seconds per drive, explosive pass rate, drive velocity (app.advanced_env pace_card)
+    starters_out: dict | None = None         # {team: {starters, questionable, others}}: who's out and who of them starts (app.starters_out)
 
 
 class WeekBreakdown(BaseModel):

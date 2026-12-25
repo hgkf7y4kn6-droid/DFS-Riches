@@ -9,7 +9,7 @@ import dataclasses
 import statistics
 
 from app import nflverse_client as nc
-from app import advanced_env, slates as slates_module, targets, team_units, trenches
+from app import advanced_env, slates as slates_module, starters_out, targets, team_units, trenches
 from app.breakdown import WeekData, game_breakdown, load_week
 from app.models import Game, GameDetail, LeagueContext, PositionMatchup, TeamStatLine, UsageShare
 
@@ -288,6 +288,10 @@ async def build_game_detail(season: int, week: int, game_id: str, slate_id: str 
         pace = advanced_env.pace_card(game.away, game.home, *await advanced_env.week_features(season, week))
     except Exception:
         pace = None
+    try:
+        out = await starters_out.for_teams(season, week, [game.away, game.home])
+    except Exception:
+        out = None
     if trench:
         insights["trenches"] = trench["insight"]
     return GameDetail(
@@ -301,4 +305,5 @@ async def build_game_detail(season: int, week: int, game_id: str, slate_id: str 
         trenches=trench,
         units=units,
         pace=pace,
+        starters_out=out,
     )
