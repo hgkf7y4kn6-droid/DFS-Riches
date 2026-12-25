@@ -32283,7 +32283,7 @@
     },
     "16": {
       "classic_sunday": {
-        "saved_at": "2026-12-24T23:53:22+00:00",
+        "saved_at": "2026-12-25T12:13:00+00:00",
         "draft_group_id": 158533,
         "lineups": [
           {
@@ -32314,9 +32314,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432270,
@@ -32346,9 +32346,9 @@
                 "opponent": "MIA",
                 "roster_slot": "",
                 "salary": 6100,
-                "proj_points": 14.95,
-                "ceiling": 24.6,
-                "sleeper_proj": 14.48,
+                "proj_points": 15.26,
+                "ceiling": 25.0,
+                "sleeper_proj": 14.49,
                 "game_info": "LAC @ MIA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432478,
@@ -32362,9 +32362,9 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 4400,
-                "proj_points": 10.87,
-                "ceiling": 19.4,
-                "sleeper_proj": 11.93,
+                "proj_points": 11.09,
+                "ceiling": 19.6,
+                "sleeper_proj": 11.94,
                 "game_info": "LAC @ MIA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432518,
@@ -32436,8 +32436,8 @@
               }
             ],
             "salary": 49900,
-            "proj_points": 138.76,
-            "ceiling": 215.2
+            "proj_points": 139.28,
+            "ceiling": 215.8
           },
           {
             "metric": "tournament",
@@ -32467,9 +32467,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432270,
@@ -32509,22 +32509,6 @@
               },
               {
                 "slot": "WR",
-                "name": "Denzel Boston",
-                "position": "WR",
-                "team": "CLE",
-                "opponent": "BAL",
-                "roster_slot": "",
-                "salary": 4600,
-                "proj_points": 10.96,
-                "ceiling": 19.4,
-                "sleeper_proj": 10.64,
-                "game_info": "CLE @ BAL",
-                "injury": "Healthy",
-                "dk_draftable_id": 45432510,
-                "dk_fppg": 8.8
-              },
-              {
-                "slot": "WR",
                 "name": "Tre Tucker",
                 "position": "WR",
                 "team": "LV",
@@ -32538,6 +32522,22 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432514,
                 "dk_fppg": 11.2
+              },
+              {
+                "slot": "WR",
+                "name": "Caleb Douglas",
+                "position": "WR",
+                "team": "MIA",
+                "opponent": "LAC",
+                "roster_slot": "",
+                "salary": 4400,
+                "proj_points": 11.09,
+                "ceiling": 19.6,
+                "sleeper_proj": 11.94,
+                "game_info": "LAC @ MIA",
+                "injury": "Healthy",
+                "dk_draftable_id": 45432518,
+                "dk_fppg": 10.1
               },
               {
                 "slot": "TE",
@@ -32588,16 +32588,16 @@
                 "dk_fppg": 5.4
               }
             ],
-            "salary": 49900,
-            "proj_points": 136.31,
-            "ceiling": 214.9,
+            "salary": 49700,
+            "proj_points": 136.43,
+            "ceiling": 215.1,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 127.3
+            "ownership": 126.9
           }
         ]
       },
       "classic": {
-        "saved_at": "2026-12-24T23:53:58+00:00",
+        "saved_at": "2026-12-25T12:13:29+00:00",
         "draft_group_id": 158532,
         "lineups": [
           {
@@ -32740,7 +32740,7 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 2200,
-                "proj_points": 6.25,
+                "proj_points": 6.09,
                 "ceiling": 7.0,
                 "sleeper_proj": 5.17,
                 "game_info": "LAC @ MIA",
@@ -32750,7 +32750,7 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 148.95,
+            "proj_points": 148.79,
             "ceiling": 229.5
           },
           {
@@ -32781,9 +32781,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45433822,
@@ -32899,14 +32899,15 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435215,
-                "dk_fppg": 6.3
+                "dk_fppg": 6.3,
+                "locked": true
               }
             ],
             "salary": 50000,
-            "proj_points": 141.39,
+            "proj_points": 141.38,
             "ceiling": 218.4,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 79.2
+            "ownership": 78.9
           }
         ]
       },
@@ -32932,7 +32933,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45436012,
-                "dk_fppg": 20.7
+                "dk_fppg": 20.7,
+                "actual": 21.09
               },
               {
                 "slot": "FLEX",
@@ -32948,7 +32950,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435959,
-                "dk_fppg": 15.1
+                "dk_fppg": 15.1,
+                "actual": 4.3
               },
               {
                 "slot": "FLEX",
@@ -32964,7 +32967,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435962,
-                "dk_fppg": 8.3
+                "dk_fppg": 8.3,
+                "actual": 9.9
               },
               {
                 "slot": "FLEX",
@@ -32980,7 +32984,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435964,
-                "dk_fppg": 3.3
+                "dk_fppg": 3.3,
+                "actual": 13.7
               },
               {
                 "slot": "FLEX",
@@ -32996,7 +33001,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435967,
-                "dk_fppg": 6.3
+                "dk_fppg": 6.3,
+                "actual": 9.0
               },
               {
                 "slot": "FLEX",
@@ -33012,12 +33018,14 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435989,
-                "dk_fppg": 1.4
+                "dk_fppg": 1.4,
+                "actual": 7.2
               }
             ],
             "salary": 49000,
             "proj_points": 73.55,
-            "ceiling": 124.4
+            "ceiling": 124.4,
+            "actual": 65.19
           },
           {
             "metric": "ceiling",
@@ -33037,7 +33045,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45436012,
-                "dk_fppg": 20.7
+                "dk_fppg": 20.7,
+                "actual": 21.09
               },
               {
                 "slot": "FLEX",
@@ -33053,7 +33062,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435958,
-                "dk_fppg": 18.1
+                "dk_fppg": 18.1,
+                "actual": 7.4
               },
               {
                 "slot": "FLEX",
@@ -33069,7 +33079,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435959,
-                "dk_fppg": 15.1
+                "dk_fppg": 15.1,
+                "actual": 4.3
               },
               {
                 "slot": "FLEX",
@@ -33085,7 +33096,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435964,
-                "dk_fppg": 3.3
+                "dk_fppg": 3.3,
+                "actual": 13.7
               },
               {
                 "slot": "FLEX",
@@ -33101,7 +33113,8 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435975,
-                "dk_fppg": 10.6
+                "dk_fppg": 10.6,
+                "actual": 6.0
               },
               {
                 "slot": "FLEX",
@@ -33117,17 +33130,101 @@
                 "game_info": "HOU @ PHI",
                 "injury": "Healthy",
                 "dk_draftable_id": 45435989,
-                "dk_fppg": 1.4
+                "dk_fppg": 1.4,
+                "actual": 7.2
               }
             ],
             "salary": 49800,
             "proj_points": 69.9,
-            "ceiling": 127.9
+            "ceiling": 127.9,
+            "actual": 59.69
           }
-        ]
+        ],
+        "hindsight": {
+          "metric": "actual",
+          "label": "Best possible (actual)",
+          "players": [
+            {
+              "slot": "CPT",
+              "name": "Marvin Harrison Jr.",
+              "position": "WR",
+              "team": "HOU",
+              "opponent": "PHI",
+              "roster_slot": "CPT",
+              "salary": 11700,
+              "game_info": "HOU @ PHI",
+              "dk_draftable_id": 45436018,
+              "actual": 27.9
+            },
+            {
+              "slot": "FLEX",
+              "name": "C.J. Stroud",
+              "position": "QB",
+              "team": "HOU",
+              "opponent": "PHI",
+              "roster_slot": "FLEX",
+              "salary": 10400,
+              "game_info": "HOU @ PHI",
+              "dk_draftable_id": 45435957,
+              "actual": 14.06
+            },
+            {
+              "slot": "FLEX",
+              "name": "Woody Marks",
+              "position": "RB",
+              "team": "HOU",
+              "opponent": "PHI",
+              "roster_slot": "FLEX",
+              "salary": 8200,
+              "game_info": "HOU @ PHI",
+              "dk_draftable_id": 45435962,
+              "actual": 9.9
+            },
+            {
+              "slot": "FLEX",
+              "name": "Tank Bigsby",
+              "position": "RB",
+              "team": "PHI",
+              "opponent": "HOU",
+              "roster_slot": "FLEX",
+              "salary": 7600,
+              "game_info": "HOU @ PHI",
+              "dk_draftable_id": 45435964,
+              "actual": 13.7
+            },
+            {
+              "slot": "FLEX",
+              "name": "Texans",
+              "position": "DST",
+              "team": "HOU",
+              "opponent": "PHI",
+              "roster_slot": "FLEX",
+              "salary": 6400,
+              "game_info": "HOU @ PHI",
+              "dk_draftable_id": 45435967,
+              "actual": 9.0
+            },
+            {
+              "slot": "FLEX",
+              "name": "Jake Elliott",
+              "position": "K",
+              "team": "PHI",
+              "opponent": "HOU",
+              "roster_slot": "FLEX",
+              "salary": 5000,
+              "game_info": "HOU @ PHI",
+              "dk_draftable_id": 45435977,
+              "actual": 9.0
+            }
+          ],
+          "salary": 49300,
+          "actual": 83.56,
+          "no_box_score": []
+        },
+        "results_at": "2026-12-25T12:13:32+00:00"
       },
       "showdown_fri_early": {
-        "saved_at": "2026-12-24T23:54:04+00:00",
+        "saved_at": "2026-12-25T12:13:33+00:00",
         "draft_group_id": 158539,
         "lineups": [
           {
@@ -33142,8 +33239,8 @@
                 "opponent": "CHI",
                 "roster_slot": "CPT",
                 "salary": 14400,
-                "proj_points": 24.7,
-                "ceiling": 41.8,
+                "proj_points": 26.03,
+                "ceiling": 43.5,
                 "sleeper_proj": 26.54,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33158,8 +33255,8 @@
                 "opponent": "CHI",
                 "roster_slot": "FLEX",
                 "salary": 10000,
-                "proj_points": 16.4,
-                "ceiling": 24.7,
+                "proj_points": 17.02,
+                "ceiling": 25.2,
                 "sleeper_proj": 19.31,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33174,8 +33271,8 @@
                 "opponent": "CHI",
                 "roster_slot": "FLEX",
                 "salary": 9400,
-                "proj_points": 16.06,
-                "ceiling": 26.8,
+                "proj_points": 16.94,
+                "ceiling": 27.9,
                 "sleeper_proj": 16.78,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33190,8 +33287,8 @@
                 "opponent": "CHI",
                 "roster_slot": "FLEX",
                 "salary": 8800,
-                "proj_points": 14.21,
-                "ceiling": 22.7,
+                "proj_points": 14.49,
+                "ceiling": 23.2,
                 "sleeper_proj": 15.54,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33206,8 +33303,8 @@
                 "opponent": "GB",
                 "roster_slot": "FLEX",
                 "salary": 4000,
-                "proj_points": 6.22,
-                "ceiling": 12.2,
+                "proj_points": 6.45,
+                "ceiling": 12.5,
                 "sleeper_proj": 5.89,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33222,8 +33319,8 @@
                 "opponent": "GB",
                 "roster_slot": "FLEX",
                 "salary": 3400,
-                "proj_points": 5.46,
-                "ceiling": 10.2,
+                "proj_points": 5.61,
+                "ceiling": 10.3,
                 "sleeper_proj": 3.93,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33232,8 +33329,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 83.05,
-            "ceiling": 138.4
+            "proj_points": 86.54,
+            "ceiling": 142.6
           },
           {
             "metric": "ceiling",
@@ -33247,8 +33344,8 @@
                 "opponent": "CHI",
                 "roster_slot": "CPT",
                 "salary": 14400,
-                "proj_points": 24.7,
-                "ceiling": 41.8,
+                "proj_points": 26.03,
+                "ceiling": 43.5,
                 "sleeper_proj": 26.54,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33263,8 +33360,8 @@
                 "opponent": "CHI",
                 "roster_slot": "FLEX",
                 "salary": 10000,
-                "proj_points": 16.4,
-                "ceiling": 24.7,
+                "proj_points": 17.02,
+                "ceiling": 25.2,
                 "sleeper_proj": 19.31,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33279,8 +33376,8 @@
                 "opponent": "CHI",
                 "roster_slot": "FLEX",
                 "salary": 9400,
-                "proj_points": 16.06,
-                "ceiling": 26.8,
+                "proj_points": 16.94,
+                "ceiling": 27.9,
                 "sleeper_proj": 16.78,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33295,8 +33392,8 @@
                 "opponent": "GB",
                 "roster_slot": "FLEX",
                 "salary": 8200,
-                "proj_points": 13.09,
-                "ceiling": 22.7,
+                "proj_points": 13.78,
+                "ceiling": 23.6,
                 "sleeper_proj": 13.84,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33311,8 +33408,8 @@
                 "opponent": "GB",
                 "roster_slot": "FLEX",
                 "salary": 5000,
-                "proj_points": 6.17,
-                "ceiling": 15.9,
+                "proj_points": 6.18,
+                "ceiling": 15.8,
                 "sleeper_proj": null,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33327,8 +33424,8 @@
                 "opponent": "CHI",
                 "roster_slot": "FLEX",
                 "salary": 3000,
-                "proj_points": 5.34,
-                "ceiling": 10.6,
+                "proj_points": 5.59,
+                "ceiling": 10.7,
                 "sleeper_proj": 6.88,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -33337,8 +33434,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 81.76,
-            "ceiling": 142.5
+            "proj_points": 85.54,
+            "ceiling": 146.7
           }
         ]
       },
@@ -33991,7 +34088,7 @@
         ]
       },
       "showdown_sat_night": {
-        "saved_at": "2026-12-24T23:54:04+00:00",
+        "saved_at": "2026-12-25T12:13:33+00:00",
         "draft_group_id": 158543,
         "lineups": [
           {
@@ -34087,7 +34184,7 @@
                 "roster_slot": "FLEX",
                 "salary": 3400,
                 "proj_points": 5.3,
-                "ceiling": 11.4,
+                "ceiling": 11.3,
                 "sleeper_proj": 4.99,
                 "game_info": "WAS @ MIN",
                 "injury": "Healthy",
@@ -34097,7 +34194,7 @@
             ],
             "salary": 48500,
             "proj_points": 84.44,
-            "ceiling": 138.0
+            "ceiling": 137.9
           },
           {
             "metric": "ceiling",
@@ -34192,7 +34289,7 @@
                 "roster_slot": "FLEX",
                 "salary": 3400,
                 "proj_points": 5.3,
-                "ceiling": 11.4,
+                "ceiling": 11.3,
                 "sleeper_proj": 4.99,
                 "game_info": "WAS @ MIN",
                 "injury": "Healthy",
@@ -34202,12 +34299,12 @@
             ],
             "salary": 49500,
             "proj_points": 83.3,
-            "ceiling": 141.1
+            "ceiling": 141.0
           }
         ]
       },
       "classic_afternoon": {
-        "saved_at": "2026-12-24T23:53:39+00:00",
+        "saved_at": "2026-12-25T12:13:15+00:00",
         "draft_group_id": 158536,
         "lineups": [
           {
@@ -34238,9 +34335,9 @@
                 "opponent": "SF",
                 "roster_slot": "",
                 "salary": 7700,
-                "proj_points": 17.88,
-                "ceiling": 27.6,
-                "sleeper_proj": 19.12,
+                "proj_points": 17.79,
+                "ceiling": 27.5,
+                "sleeper_proj": 19.01,
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481838,
@@ -34360,8 +34457,8 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 129.95,
-            "ceiling": 208.3
+            "proj_points": 129.86,
+            "ceiling": 208.2
           },
           {
             "metric": "tournament",
@@ -34391,9 +34488,9 @@
                 "opponent": "SF",
                 "roster_slot": "",
                 "salary": 7700,
-                "proj_points": 17.88,
-                "ceiling": 27.6,
-                "sleeper_proj": 19.12,
+                "proj_points": 17.79,
+                "ceiling": 27.5,
+                "sleeper_proj": 19.01,
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481838,
@@ -34423,9 +34520,9 @@
                 "opponent": "SF",
                 "roster_slot": "",
                 "salary": 4900,
-                "proj_points": 10.1,
-                "ceiling": 17.0,
-                "sleeper_proj": 10.03,
+                "proj_points": 10.19,
+                "ceiling": 17.1,
+                "sleeper_proj": 10.12,
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481892,
@@ -34521,7 +34618,7 @@
         ]
       },
       "classic_fri": {
-        "saved_at": "2026-12-24T23:53:40+00:00",
+        "saved_at": "2026-12-25T12:13:16+00:00",
         "draft_group_id": 158575,
         "lineups": [
           {
@@ -34546,19 +34643,19 @@
               },
               {
                 "slot": "RB",
-                "name": "Jonah Coleman",
+                "name": "Josh Jacobs",
                 "position": "RB",
-                "team": "DEN",
-                "opponent": "BUF",
+                "team": "GB",
+                "opponent": "CHI",
                 "roster_slot": "",
-                "salary": 6200,
-                "proj_points": 14.38,
-                "ceiling": 22.0,
-                "sleeper_proj": 14.06,
-                "game_info": "BUF @ DEN",
+                "salary": 6300,
+                "proj_points": 14.49,
+                "ceiling": 23.2,
+                "sleeper_proj": 15.54,
+                "game_info": "GB @ CHI",
                 "injury": "Healthy",
-                "dk_draftable_id": 45431951,
-                "dk_fppg": 16.1
+                "dk_draftable_id": 45431949,
+                "dk_fppg": 15.0
               },
               {
                 "slot": "RB",
@@ -34578,19 +34675,35 @@
               },
               {
                 "slot": "WR",
-                "name": "Jaxon Smith-Njigba",
+                "name": "Matthew Golden",
                 "position": "WR",
-                "team": "SEA",
-                "opponent": "LAR",
+                "team": "GB",
+                "opponent": "CHI",
                 "roster_slot": "",
-                "salary": 9000,
-                "proj_points": 21.12,
-                "ceiling": 33.9,
-                "sleeper_proj": 23.03,
-                "game_info": "LAR @ SEA",
+                "salary": 7000,
+                "proj_points": 17.35,
+                "ceiling": 29.0,
+                "sleeper_proj": 17.69,
+                "game_info": "GB @ CHI",
                 "injury": "Healthy",
-                "dk_draftable_id": 45432013,
-                "dk_fppg": 27.5
+                "dk_draftable_id": 45432015,
+                "dk_fppg": 18.2
+              },
+              {
+                "slot": "WR",
+                "name": "Christian Watson",
+                "position": "WR",
+                "team": "GB",
+                "opponent": "CHI",
+                "roster_slot": "",
+                "salary": 6900,
+                "proj_points": 16.94,
+                "ceiling": 27.9,
+                "sleeper_proj": 16.78,
+                "game_info": "GB @ CHI",
+                "injury": "Healthy",
+                "dk_draftable_id": 45432017,
+                "dk_fppg": 19.3
               },
               {
                 "slot": "WR",
@@ -34609,36 +34722,20 @@
                 "dk_fppg": 14.2
               },
               {
-                "slot": "WR",
-                "name": "Khalil Shakir",
-                "position": "WR",
-                "team": "BUF",
-                "opponent": "DEN",
-                "roster_slot": "",
-                "salary": 5200,
-                "proj_points": 12.36,
-                "ceiling": 20.4,
-                "sleeper_proj": 11.11,
-                "game_info": "BUF @ DEN",
-                "injury": "Healthy",
-                "dk_draftable_id": 45432027,
-                "dk_fppg": 12.8
-              },
-              {
                 "slot": "TE",
-                "name": "Evan Engram",
+                "name": "Jonnu Smith",
                 "position": "TE",
-                "team": "DEN",
-                "opponent": "BUF",
+                "team": "GB",
+                "opponent": "CHI",
                 "roster_slot": "",
-                "salary": 2700,
-                "proj_points": 5.04,
-                "ceiling": 10.1,
-                "sleeper_proj": 5.31,
-                "game_info": "BUF @ DEN",
+                "salary": 3000,
+                "proj_points": 5.59,
+                "ceiling": 10.7,
+                "sleeper_proj": 6.88,
+                "game_info": "GB @ CHI",
                 "injury": "Healthy",
-                "dk_draftable_id": 45432143,
-                "dk_fppg": 4.9
+                "dk_draftable_id": 45432137,
+                "dk_fppg": 1.4
               },
               {
                 "slot": "FLEX",
@@ -34673,9 +34770,9 @@
                 "dk_fppg": 6.2
               }
             ],
-            "salary": 49900,
-            "proj_points": 127.07,
-            "ceiling": 202.6
+            "salary": 50000,
+            "proj_points": 128.54,
+            "ceiling": 207.0
           },
           {
             "metric": "tournament",
@@ -34737,8 +34834,8 @@
                 "opponent": "CHI",
                 "roster_slot": "",
                 "salary": 7000,
-                "proj_points": 16.47,
-                "ceiling": 27.9,
+                "proj_points": 17.35,
+                "ceiling": 29.0,
                 "sleeper_proj": 17.69,
                 "game_info": "GB @ CHI",
                 "injury": "Healthy",
@@ -34827,15 +34924,15 @@
               }
             ],
             "salary": 49900,
-            "proj_points": 126.43,
-            "ceiling": 207.0,
+            "proj_points": 127.31,
+            "ceiling": 208.1,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 163.1
+            "ownership": 163.9
           }
         ]
       },
       "classic_fri_afternoon": {
-        "saved_at": "2026-12-24T23:53:43+00:00",
+        "saved_at": "2026-12-25T12:13:18+00:00",
         "draft_group_id": 158576,
         "lineups": [
           {
@@ -35144,12 +35241,12 @@
             "proj_points": 125.99,
             "ceiling": 206.5,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 178.7
+            "ownership": 178.8
           }
         ]
       },
       "classic_sat": {
-        "saved_at": "2026-12-24T23:53:44+00:00",
+        "saved_at": "2026-12-25T12:13:19+00:00",
         "draft_group_id": 158577,
         "lineups": [
           {
@@ -35458,12 +35555,12 @@
             "proj_points": 129.92,
             "ceiling": 216.6,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 193.8
+            "ownership": 194.5
           }
         ]
       },
       "classic_sat_sun": {
-        "saved_at": "2026-12-24T23:53:45+00:00",
+        "saved_at": "2026-12-25T12:13:20+00:00",
         "draft_group_id": 158578,
         "lineups": [
           {
@@ -35494,9 +35591,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45465855,
@@ -35616,7 +35713,7 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 141.33,
+            "proj_points": 141.32,
             "ceiling": 218.7
           },
           {
@@ -35625,19 +35722,19 @@
             "players": [
               {
                 "slot": "QB",
-                "name": "Trevor Lawrence",
+                "name": "Fernando Mendoza",
                 "position": "QB",
-                "team": "JAX",
-                "opponent": "DAL",
+                "team": "LV",
+                "opponent": "TEN",
                 "roster_slot": "",
-                "salary": 6300,
-                "proj_points": 22.07,
-                "ceiling": 30.5,
-                "sleeper_proj": 21.31,
-                "game_info": "JAX @ DAL",
+                "salary": 5700,
+                "proj_points": 22.63,
+                "ceiling": 31.0,
+                "sleeper_proj": 19.53,
+                "game_info": "TEN @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45465785,
-                "dk_fppg": 18.9
+                "dk_draftable_id": 45465792,
+                "dk_fppg": 15.2
               },
               {
                 "slot": "RB",
@@ -35647,9 +35744,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45465855,
@@ -35673,19 +35770,19 @@
               },
               {
                 "slot": "WR",
-                "name": "Parker Washington",
+                "name": "Ladd McConkey",
                 "position": "WR",
-                "team": "JAX",
-                "opponent": "DAL",
+                "team": "LAC",
+                "opponent": "MIA",
                 "roster_slot": "",
-                "salary": 6700,
-                "proj_points": 17.94,
-                "ceiling": 29.0,
-                "sleeper_proj": 16.31,
-                "game_info": "JAX @ DAL",
+                "salary": 6100,
+                "proj_points": 15.26,
+                "ceiling": 25.0,
+                "sleeper_proj": 14.49,
+                "game_info": "LAC @ MIA",
                 "injury": "Healthy",
-                "dk_draftable_id": 45466117,
-                "dk_fppg": 15.8
+                "dk_draftable_id": 45466121,
+                "dk_fppg": 11.1
               },
               {
                 "slot": "WR",
@@ -35705,79 +35802,79 @@
               },
               {
                 "slot": "WR",
-                "name": "Ryan Flournoy",
+                "name": "Tre Tucker",
                 "position": "WR",
-                "team": "DAL",
-                "opponent": "JAX",
+                "team": "LV",
+                "opponent": "TEN",
                 "roster_slot": "",
-                "salary": 3500,
-                "proj_points": 8.99,
-                "ceiling": 15.3,
-                "sleeper_proj": 8.3,
-                "game_info": "JAX @ DAL",
+                "salary": 4500,
+                "proj_points": 10.51,
+                "ceiling": 18.5,
+                "sleeper_proj": 9.99,
+                "game_info": "TEN @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45466217,
-                "dk_fppg": 8.6
+                "dk_draftable_id": 45466167,
+                "dk_fppg": 11.2
               },
               {
                 "slot": "TE",
-                "name": "Trey McBride",
+                "name": "Brock Bowers",
                 "position": "TE",
-                "team": "ARI",
-                "opponent": "NO",
+                "team": "LV",
+                "opponent": "TEN",
                 "roster_slot": "",
-                "salary": 6500,
-                "proj_points": 16.9,
-                "ceiling": 26.6,
-                "sleeper_proj": 16.49,
-                "game_info": "ARI @ NO",
+                "salary": 6800,
+                "proj_points": 16.74,
+                "ceiling": 29.3,
+                "sleeper_proj": 18.41,
+                "game_info": "TEN @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45466497,
-                "dk_fppg": 16.8
+                "dk_draftable_id": 45466495,
+                "dk_fppg": 19.2
               },
               {
                 "slot": "FLEX",
-                "name": "Brenton Strange",
-                "position": "TE",
-                "team": "JAX",
-                "opponent": "DAL",
+                "name": "Xavier Restrepo",
+                "position": "WR",
+                "team": "TEN",
+                "opponent": "LV",
                 "roster_slot": "",
-                "salary": 3700,
-                "proj_points": 10.49,
-                "ceiling": 17.7,
-                "sleeper_proj": 10.61,
-                "game_info": "JAX @ DAL",
+                "salary": 4100,
+                "proj_points": 10.73,
+                "ceiling": 18.2,
+                "sleeper_proj": 8.91,
+                "game_info": "TEN @ LV",
                 "injury": "Healthy",
-                "dk_draftable_id": 45466519,
-                "dk_fppg": 7.7
+                "dk_draftable_id": 45466183,
+                "dk_fppg": 6.0
               },
               {
                 "slot": "DST",
-                "name": "Chargers",
+                "name": "Panthers",
                 "position": "DST",
-                "team": "LAC",
-                "opponent": "MIA",
+                "team": "CAR",
+                "opponent": "PIT",
                 "roster_slot": "",
-                "salary": 3000,
-                "proj_points": 7.93,
-                "ceiling": 15.2,
-                "sleeper_proj": 7.23,
-                "game_info": "LAC @ MIA",
+                "salary": 2600,
+                "proj_points": 7.49,
+                "ceiling": 10.2,
+                "sleeper_proj": 6.94,
+                "game_info": "CAR @ PIT",
                 "injury": "Healthy",
-                "dk_draftable_id": 45466732,
-                "dk_fppg": 5.1
+                "dk_draftable_id": 45466740,
+                "dk_fppg": 5.4
               }
             ],
-            "salary": 49800,
-            "proj_points": 137.62,
-            "ceiling": 217.4,
+            "salary": 49900,
+            "proj_points": 136.65,
+            "ceiling": 215.3,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 112.1
+            "ownership": 107.2
           }
         ]
       },
       "classic_sun_early_only": {
-        "saved_at": "2026-12-24T23:53:48+00:00",
+        "saved_at": "2026-12-25T12:13:23+00:00",
         "draft_group_id": 158534,
         "lineups": [
           {
@@ -35808,9 +35905,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45467746,
@@ -35840,9 +35937,9 @@
                 "opponent": "MIA",
                 "roster_slot": "",
                 "salary": 6100,
-                "proj_points": 14.95,
-                "ceiling": 24.6,
-                "sleeper_proj": 14.48,
+                "proj_points": 15.26,
+                "ceiling": 25.0,
+                "sleeper_proj": 14.49,
                 "game_info": "LAC @ MIA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45467906,
@@ -35866,19 +35963,172 @@
               },
               {
                 "slot": "WR",
-                "name": "Denzel Boston",
+                "name": "Caleb Douglas",
                 "position": "WR",
-                "team": "CLE",
-                "opponent": "BAL",
+                "team": "MIA",
+                "opponent": "LAC",
+                "roster_slot": "",
+                "salary": 4400,
+                "proj_points": 11.09,
+                "ceiling": 19.6,
+                "sleeper_proj": 11.94,
+                "game_info": "LAC @ MIA",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467932,
+                "dk_fppg": 10.1
+              },
+              {
+                "slot": "TE",
+                "name": "Trey McBride",
+                "position": "TE",
+                "team": "ARI",
+                "opponent": "NO",
+                "roster_slot": "",
+                "salary": 6500,
+                "proj_points": 16.9,
+                "ceiling": 26.6,
+                "sleeper_proj": 16.49,
+                "game_info": "ARI @ NO",
+                "injury": "Healthy",
+                "dk_draftable_id": 45468122,
+                "dk_fppg": 16.8
+              },
+              {
+                "slot": "FLEX",
+                "name": "Rico Dowdle",
+                "position": "RB",
+                "team": "PIT",
+                "opponent": "CAR",
+                "roster_slot": "",
+                "salary": 5000,
+                "proj_points": 11.19,
+                "ceiling": 18.6,
+                "sleeper_proj": 10.88,
+                "game_info": "CAR @ PIT",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467784,
+                "dk_fppg": 7.0
+              },
+              {
+                "slot": "DST",
+                "name": "Panthers",
+                "position": "DST",
+                "team": "CAR",
+                "opponent": "PIT",
+                "roster_slot": "",
+                "salary": 2600,
+                "proj_points": 7.49,
+                "ceiling": 10.2,
+                "sleeper_proj": 6.94,
+                "game_info": "CAR @ PIT",
+                "injury": "Healthy",
+                "dk_draftable_id": 45468263,
+                "dk_fppg": 5.4
+              }
+            ],
+            "salary": 50000,
+            "proj_points": 135.93,
+            "ceiling": 212.0
+          },
+          {
+            "metric": "tournament",
+            "label": "Tournament lineup (stacked)",
+            "players": [
+              {
+                "slot": "QB",
+                "name": "Justin Herbert",
+                "position": "QB",
+                "team": "LAC",
+                "opponent": "MIA",
+                "roster_slot": "",
+                "salary": 5600,
+                "proj_points": 18.07,
+                "ceiling": 26.5,
+                "sleeper_proj": 18.61,
+                "game_info": "LAC @ MIA",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467704,
+                "dk_fppg": 15.0
+              },
+              {
+                "slot": "RB",
+                "name": "Chuba Hubbard",
+                "position": "RB",
+                "team": "CAR",
+                "opponent": "PIT",
+                "roster_slot": "",
+                "salary": 8200,
+                "proj_points": 21.49,
+                "ceiling": 32.8,
+                "sleeper_proj": 19.63,
+                "game_info": "CAR @ PIT",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467746,
+                "dk_fppg": 24.8
+              },
+              {
+                "slot": "RB",
+                "name": "Sean Tucker",
+                "position": "RB",
+                "team": "TB",
+                "opponent": "ATL",
+                "roster_slot": "",
+                "salary": 5900,
+                "proj_points": 17.16,
+                "ceiling": 26.3,
+                "sleeper_proj": 17.1,
+                "game_info": "TB @ ATL",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467760,
+                "dk_fppg": 3.8
+              },
+              {
+                "slot": "WR",
+                "name": "Ladd McConkey",
+                "position": "WR",
+                "team": "LAC",
+                "opponent": "MIA",
+                "roster_slot": "",
+                "salary": 6100,
+                "proj_points": 15.26,
+                "ceiling": 25.0,
+                "sleeper_proj": 14.49,
+                "game_info": "LAC @ MIA",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467906,
+                "dk_fppg": 11.1
+              },
+              {
+                "slot": "WR",
+                "name": "Garrett Wilson",
+                "position": "WR",
+                "team": "NYJ",
+                "opponent": "NE",
+                "roster_slot": "",
+                "salary": 6000,
+                "proj_points": 14.64,
+                "ceiling": 24.0,
+                "sleeper_proj": 14.14,
+                "game_info": "NE @ NYJ",
+                "injury": "Healthy",
+                "dk_draftable_id": 45467908,
+                "dk_fppg": 14.3
+              },
+              {
+                "slot": "WR",
+                "name": "Quentin Johnston",
+                "position": "WR",
+                "team": "LAC",
+                "opponent": "MIA",
                 "roster_slot": "",
                 "salary": 4600,
-                "proj_points": 10.96,
-                "ceiling": 19.4,
-                "sleeper_proj": 10.64,
-                "game_info": "CLE @ BAL",
+                "proj_points": 9.41,
+                "ceiling": 17.4,
+                "sleeper_proj": 8.76,
+                "game_info": "LAC @ MIA",
                 "injury": "Healthy",
-                "dk_draftable_id": 45467928,
-                "dk_fppg": 8.8
+                "dk_draftable_id": 45467926,
+                "dk_fppg": 7.4
               },
               {
                 "slot": "TE",
@@ -35904,162 +36154,9 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 4400,
-                "proj_points": 10.87,
-                "ceiling": 19.4,
-                "sleeper_proj": 11.93,
-                "game_info": "LAC @ MIA",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467932,
-                "dk_fppg": 10.1
-              },
-              {
-                "slot": "DST",
-                "name": "Chargers",
-                "position": "DST",
-                "team": "LAC",
-                "opponent": "MIA",
-                "roster_slot": "",
-                "salary": 3000,
-                "proj_points": 7.93,
-                "ceiling": 15.2,
-                "sleeper_proj": 7.23,
-                "game_info": "LAC @ MIA",
-                "injury": "Healthy",
-                "dk_draftable_id": 45468259,
-                "dk_fppg": 5.1
-              }
-            ],
-            "salary": 50000,
-            "proj_points": 135.62,
-            "ceiling": 217.2
-          },
-          {
-            "metric": "tournament",
-            "label": "Tournament lineup (stacked)",
-            "players": [
-              {
-                "slot": "QB",
-                "name": "Shedeur Sanders",
-                "position": "QB",
-                "team": "CLE",
-                "opponent": "BAL",
-                "roster_slot": "",
-                "salary": 5200,
-                "proj_points": 19.08,
-                "ceiling": 27.4,
-                "sleeper_proj": 16.38,
-                "game_info": "CLE @ BAL",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467708,
-                "dk_fppg": 9.8
-              },
-              {
-                "slot": "RB",
-                "name": "Chuba Hubbard",
-                "position": "RB",
-                "team": "CAR",
-                "opponent": "PIT",
-                "roster_slot": "",
-                "salary": 8200,
-                "proj_points": 21.5,
-                "ceiling": 32.8,
-                "sleeper_proj": 19.64,
-                "game_info": "CAR @ PIT",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467746,
-                "dk_fppg": 24.8
-              },
-              {
-                "slot": "RB",
-                "name": "Sean Tucker",
-                "position": "RB",
-                "team": "TB",
-                "opponent": "ATL",
-                "roster_slot": "",
-                "salary": 5900,
-                "proj_points": 17.16,
-                "ceiling": 26.3,
-                "sleeper_proj": 17.1,
-                "game_info": "TB @ ATL",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467760,
-                "dk_fppg": 3.8
-              },
-              {
-                "slot": "WR",
-                "name": "Zay Flowers",
-                "position": "WR",
-                "team": "BAL",
-                "opponent": "CLE",
-                "roster_slot": "",
-                "salary": 7200,
-                "proj_points": 16.28,
-                "ceiling": 26.5,
-                "sleeper_proj": 15.87,
-                "game_info": "CLE @ BAL",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467900,
-                "dk_fppg": 17.2
-              },
-              {
-                "slot": "WR",
-                "name": "Garrett Wilson",
-                "position": "WR",
-                "team": "NYJ",
-                "opponent": "NE",
-                "roster_slot": "",
-                "salary": 6000,
-                "proj_points": 14.64,
-                "ceiling": 24.0,
-                "sleeper_proj": 14.14,
-                "game_info": "NE @ NYJ",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467908,
-                "dk_fppg": 14.3
-              },
-              {
-                "slot": "WR",
-                "name": "Denzel Boston",
-                "position": "WR",
-                "team": "CLE",
-                "opponent": "BAL",
-                "roster_slot": "",
-                "salary": 4600,
-                "proj_points": 10.96,
-                "ceiling": 19.4,
-                "sleeper_proj": 10.64,
-                "game_info": "CLE @ BAL",
-                "injury": "Healthy",
-                "dk_draftable_id": 45467928,
-                "dk_fppg": 8.8
-              },
-              {
-                "slot": "TE",
-                "name": "Harold Fannin Jr.",
-                "position": "TE",
-                "team": "CLE",
-                "opponent": "BAL",
-                "roster_slot": "",
-                "salary": 5600,
-                "proj_points": 12.02,
-                "ceiling": 22.1,
-                "sleeper_proj": 12.56,
-                "game_info": "CLE @ BAL",
-                "injury": "Healthy",
-                "dk_draftable_id": 45468124,
-                "dk_fppg": 13.1
-              },
-              {
-                "slot": "FLEX",
-                "name": "Caleb Douglas",
-                "position": "WR",
-                "team": "MIA",
-                "opponent": "LAC",
-                "roster_slot": "",
-                "salary": 4400,
-                "proj_points": 10.87,
-                "ceiling": 19.4,
-                "sleeper_proj": 11.93,
+                "proj_points": 11.09,
+                "ceiling": 19.6,
+                "sleeper_proj": 11.94,
                 "game_info": "LAC @ MIA",
                 "injury": "Healthy",
                 "dk_draftable_id": 45467932,
@@ -36082,16 +36179,16 @@
                 "dk_fppg": 5.4
               }
             ],
-            "salary": 49700,
-            "proj_points": 130.0,
-            "ceiling": 208.1,
+            "salary": 49900,
+            "proj_points": 131.51,
+            "ceiling": 208.4,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 119.3
+            "ownership": 138.0
           }
         ]
       },
       "classic_sun_mon": {
-        "saved_at": "2026-12-24T23:53:51+00:00",
+        "saved_at": "2026-12-25T12:13:25+00:00",
         "draft_group_id": 158535,
         "lineups": [
           {
@@ -36138,9 +36235,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466821,
@@ -36234,7 +36331,7 @@
                 "opponent": "LAC",
                 "roster_slot": "",
                 "salary": 2200,
-                "proj_points": 6.25,
+                "proj_points": 6.09,
                 "ceiling": 7.0,
                 "sleeper_proj": 5.17,
                 "game_info": "LAC @ MIA",
@@ -36244,7 +36341,7 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 144.24,
+            "proj_points": 144.07,
             "ceiling": 220.5
           },
           {
@@ -36275,9 +36372,9 @@
                 "opponent": "PIT",
                 "roster_slot": "",
                 "salary": 8200,
-                "proj_points": 21.5,
+                "proj_points": 21.49,
                 "ceiling": 32.8,
-                "sleeper_proj": 19.64,
+                "sleeper_proj": 19.63,
                 "game_info": "CAR @ PIT",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466821,
@@ -36333,19 +36430,19 @@
               },
               {
                 "slot": "WR",
-                "name": "Denzel Boston",
+                "name": "Caleb Douglas",
                 "position": "WR",
-                "team": "CLE",
-                "opponent": "BAL",
+                "team": "MIA",
+                "opponent": "LAC",
                 "roster_slot": "",
-                "salary": 4600,
-                "proj_points": 10.96,
-                "ceiling": 19.4,
-                "sleeper_proj": 10.64,
-                "game_info": "CLE @ BAL",
+                "salary": 4400,
+                "proj_points": 11.09,
+                "ceiling": 19.6,
+                "sleeper_proj": 11.94,
+                "game_info": "LAC @ MIA",
                 "injury": "Healthy",
-                "dk_draftable_id": 45467125,
-                "dk_fppg": 8.8
+                "dk_draftable_id": 45467131,
+                "dk_fppg": 10.1
               },
               {
                 "slot": "TE",
@@ -36396,11 +36493,11 @@
                 "dk_fppg": 5.4
               }
             ],
-            "salary": 50000,
-            "proj_points": 136.34,
-            "ceiling": 214.8,
+            "salary": 49800,
+            "proj_points": 136.46,
+            "ceiling": 215.0,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 77.8
+            "ownership": 77.4
           }
         ]
       },
