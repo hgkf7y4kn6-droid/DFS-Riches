@@ -208,7 +208,7 @@ async def team_report(client: httpx.AsyncClient, team: str, week: int) -> dict |
     if not domain:
         return None
     r = await client.get(f"https://www.{domain}/team/injury-report/week/REG-{week}", timeout=30, follow_redirects=True)
-    return parse_team_injury_report(r.text, week) if r.status_code == 200 else None
+    return await asyncio.to_thread(parse_team_injury_report, r.text, week) if r.status_code == 200 else None
 
 
 async def team_site(client: httpx.AsyncClient, team: str, week: int) -> dict:

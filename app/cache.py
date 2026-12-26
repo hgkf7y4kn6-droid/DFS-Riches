@@ -66,8 +66,17 @@ def _write_disk(key: str, value: Any) -> None:
     try:
         with _cache_path(key).open("w") as f:
             json.dump(value, f)
-    except OSError:
-        pass
+    except (OSError, TypeError, ValueError, RuntimeError):
+        pass                # best effort: a value another task changed mid-write just isn't cached on disk this time
+
+
+async def _read_disk_async(key: str, ttl_seconds: float | None) -> Any | None:
+    """_read_disk off the event loop: parsing a big cached payload took seconds on the small instance, long enough for
+    the health check to time out. A missing or stale file is still answered without a thread hop."""
+    path = _cache_path(key)
+    if not path.exists() or (ttl_seconds is not None and time.time() - path.stat().st_mtime > ttl_seconds):
+        return None
+    return await asyncio.to_thread(_read_disk, key, ttl_seconds)
 
 
 async def _fetch_and_store(key: str, fetch_fn: Callable[[], Awaitable[Any]], memory: bool = True) -> Any:
@@ -75,7 +84,7 @@ async def _fetch_and_store(key: str, fetch_fn: Callable[[], Awaitable[Any]], mem
     try:
         value = await fetch_fn()
     except Exception:
-        stale = _read_disk(key, ttl_seconds=None)
+        stale = await _read_disk_async(key, None)
         if stale is not None:
             metrics.cache_event(key, "stale")
             _stale_served[key] = time.time()
@@ -84,8 +93,8 @@ async def _fetch_and_store(key: str, fetch_fn: Callable[[], Awaitable[Any]], mem
         metrics.cache_event(key, "error")
         raise
     metrics.cache_event(key, "fetch", time.perf_counter() - started)
-    _write_disk(key, value)
     _remember(key, value, memory)
+    await asyncio.to_thread(_write_disk, key, value)
     return value
 
 
@@ -120,7 +129,7 @@ async def cached_fetch(
         metrics.cache_event(key, "memory")
         return hit[1]
 
-    disk = _read_disk(key, ttl_seconds)
+    disk = await _read_disk_async(key, ttl_seconds)
     if disk is not None:
         metrics.cache_event(key, "disk")
         _remember(key, disk, memory)
