@@ -78,5 +78,9 @@ async def test_the_game_model_counts_a_club_report_out_that_espn_does_not_list(m
         seen["teams"] = list(teams)
         return {}
     monkeypatch.setattr(injury_news, "practice_reports", reports)
+
+    async def lines(season):                     # snaps through week 15 only, so week 16 reads as unplayed whatever today's date
+        return _snaps()
+    monkeypatch.setattr(game_model, "_line_snaps", lines)
     await game_model.week_games(2026, 16)
     assert {"GB", "CHI"} <= set(seen["teams"])                   # asked for the club reports of the unplayed games
