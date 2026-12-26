@@ -10,6 +10,8 @@ Endpoints used:
 """
 from __future__ import annotations
 
+import asyncio
+
 from typing import Any
 
 import httpx
@@ -25,7 +27,7 @@ _HEADERS = {"User-Agent": "DFSRiches/1.0 (+https://github.com/)"}
 async def _get_json(client: httpx.AsyncClient, url: str) -> Any:
     resp = await client.get(url, headers=_HEADERS, timeout=30)
     resp.raise_for_status()
-    return resp.json()
+    return await asyncio.to_thread(resp.json)      # a big payload parses off the event loop
 
 
 async def get_nfl_state() -> dict:

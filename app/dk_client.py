@@ -22,6 +22,8 @@ Two endpoints matter:
 """
 from __future__ import annotations
 
+import asyncio
+
 import json
 import re
 from datetime import datetime, timedelta
@@ -97,7 +99,7 @@ async def _get_json(url: str) -> Any:
     async with httpx.AsyncClient() as client:
         resp = await client.get(url, headers=_HEADERS, timeout=30)
         resp.raise_for_status()
-        return resp.json()
+        return await asyncio.to_thread(resp.json)
 
 
 async def _fetch_all_nfl_draft_groups() -> list[dict]:

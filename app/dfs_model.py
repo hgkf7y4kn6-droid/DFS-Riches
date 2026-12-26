@@ -457,7 +457,9 @@ async def build(season: int, week: int, slate_id: str | None = None, contest: st
             await outside_sources.ensure_ownership(season, week, slate.slate_id)
         except Exception:                 # outside ownership is an extra input: never take the model down
             pass
-    own_state = ownership_report.compute(season, week, slate, rows, contest=contest, showdowns=showdowns)
+    # The CPU-heavy steps run in worker threads (the contextvars, e.g. the site, travel with them), so the server keeps
+    # answering health checks and other requests while a cold model builds.
+    own_state = await asyncio.to_thread(ownership_report.compute, season, week, slate, rows, contest=contest, showdowns=showdowns)
     gpp_own = ownership_report.own_pct_by_id(own_state, "gpp")
     pool = [r for r in rows if _eligible(r)]
     for r in rows:
@@ -483,11 +485,11 @@ async def build(season: int, week: int, slate_id: str | None = None, contest: st
             v["model_v2"] = {x: v2[k][x] for x in ("fair_total", "total_adj", "fair_home_margin", "margin_adj", "qbs", "ol_out")}
             v["checklist"] = v2[k]["checklist"]
             v["style_matchup"] = v2[k].get("style_matchup")
-    strategy = dfs_strategy.run(pool, rows, slate, wd, profiles, True, season, week, adv, adv_bt)
+    strategy = await asyncio.to_thread(dfs_strategy.run, pool, rows, slate, wd, profiles, True, season, week, adv, adv_bt)
     lineup_ids = {lu["label"]: [p["id"] for p in lu["players"]]
                   for grp in ("cash", "gpp", "contrarian") for lu in strategy["lineups"][grp]}
     tournament_ids = {k: v for k, v in lineup_ids.items() if not k.startswith(("Recommended", "Cash"))}
-    own_report = ownership_report.report(own_state, contest=contest, contest_size=contest_size,
+    own_report = await asyncio.to_thread(ownership_report.report, own_state, contest=contest, contest_size=contest_size,
                                          model_lineups=lineup_ids, exposure_lineups=list(tournament_ids.values()))
     _keep_state((season, week, slate.slate_id, contest), own_state)
 

@@ -24,6 +24,7 @@ from typing import Any, AsyncIterator, Awaitable, Callable
 
 from app import metrics
 from app.config import CACHE_DIR
+from app import http_tuning  # noqa: F401  (shares one TLS context across httpx clients)
 
 # In-memory layer, least recently used first; capped at MAX_MEMORY_ENTRIES
 # (evicted entries are re-read from disk) so browsing many weeks and slates
