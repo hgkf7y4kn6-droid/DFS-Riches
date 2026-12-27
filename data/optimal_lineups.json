@@ -32283,7 +32283,7 @@
     },
     "16": {
       "classic_sunday": {
-        "saved_at": "2026-12-27T19:42:49+00:00",
+        "saved_at": "2026-12-27T20:02:46+00:00",
         "draft_group_id": 158533,
         "lineups": [
           {
@@ -32601,12 +32601,12 @@
             "proj_points": 139.63,
             "ceiling": 223.7,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 132.1
+            "ownership": 132.4
           }
         ]
       },
       "classic": {
-        "saved_at": "2026-12-27T19:43:23+00:00",
+        "saved_at": "2026-12-27T20:03:21+00:00",
         "draft_group_id": 158532,
         "lineups": [
           {
@@ -32928,7 +32928,7 @@
             "proj_points": 146.55,
             "ceiling": 229.0,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 81.9
+            "ownership": 82.0
           }
         ]
       },
@@ -36522,7 +36522,7 @@
         "results_at": "2026-12-27T12:13:14+00:00"
       },
       "classic_sat_sun": {
-        "saved_at": "2026-12-27T19:43:13+00:00",
+        "saved_at": "2026-12-27T20:03:11+00:00",
         "draft_group_id": 158578,
         "lineups": [
           {
@@ -36839,7 +36839,7 @@
             "proj_points": 135.89,
             "ceiling": 213.9,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 84.3
+            "ownership": 84.5
           }
         ]
       },
@@ -37158,7 +37158,7 @@
         ]
       },
       "classic_sun_mon": {
-        "saved_at": "2026-12-27T19:43:17+00:00",
+        "saved_at": "2026-12-27T20:03:14+00:00",
         "draft_group_id": 158535,
         "lineups": [
           {
@@ -37472,7 +37472,7 @@
             "proj_points": 142.75,
             "ceiling": 225.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 83.9
+            "ownership": 84.1
           }
         ]
       },
