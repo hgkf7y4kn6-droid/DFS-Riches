@@ -32746,7 +32746,7 @@
         "results_at": "2026-12-28T12:13:01+00:00"
       },
       "classic": {
-        "saved_at": "2026-12-28T12:13:26+00:00",
+        "saved_at": "2026-12-28T23:53:31+00:00",
         "draft_group_id": 158532,
         "lineups": [
           {
@@ -32778,9 +32778,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.7,
-                "ceiling": 46.4,
-                "sleeper_proj": 27.44,
+                "proj_points": 28.81,
+                "ceiling": 46.6,
+                "sleeper_proj": 27.47,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45433818,
@@ -32907,8 +32907,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 155.67,
-            "ceiling": 249.7
+            "proj_points": 155.78,
+            "ceiling": 249.9
           },
           {
             "metric": "tournament",
@@ -33072,7 +33072,7 @@
             "proj_points": 146.55,
             "ceiling": 229.0,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 81.8
+            "ownership": 80.5
           }
         ]
       },
@@ -37727,7 +37727,7 @@
         "results_at": "2026-12-27T23:58:18+00:00"
       },
       "classic_sun_mon": {
-        "saved_at": "2026-12-28T12:13:12+00:00",
+        "saved_at": "2026-12-28T23:53:08+00:00",
         "draft_group_id": 158535,
         "lineups": [
           {
@@ -37759,9 +37759,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.7,
-                "ceiling": 46.4,
-                "sleeper_proj": 27.44,
+                "proj_points": 28.81,
+                "ceiling": 46.6,
+                "sleeper_proj": 27.47,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466817,
@@ -37888,8 +37888,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 148.98,
-            "ceiling": 235.6
+            "proj_points": 149.09,
+            "ceiling": 235.8
           },
           {
             "metric": "tournament",
@@ -37920,9 +37920,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.7,
-                "ceiling": 46.4,
-                "sleeper_proj": 27.44,
+                "proj_points": 28.81,
+                "ceiling": 46.6,
+                "sleeper_proj": 27.47,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466817,
@@ -38049,15 +38049,15 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 143.42,
-            "ceiling": 226.0,
+            "proj_points": 143.53,
+            "ceiling": 226.2,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 85.7
+            "ownership": 84.7
           }
         ]
       },
       "classic_primetime": {
-        "saved_at": "2026-12-28T12:13:24+00:00",
+        "saved_at": "2026-12-28T23:53:29+00:00",
         "draft_group_id": 158537,
         "lineups": [
           {
@@ -38089,9 +38089,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.7,
-                "ceiling": 46.4,
-                "sleeper_proj": 27.44,
+                "proj_points": 28.81,
+                "ceiling": 46.6,
+                "sleeper_proj": 27.47,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482035,
@@ -38122,9 +38122,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 6700,
-                "proj_points": 16.93,
-                "ceiling": 27.7,
-                "sleeper_proj": 14.14,
+                "proj_points": 17.21,
+                "ceiling": 28.2,
+                "sleeper_proj": 14.13,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482091,
@@ -38206,9 +38206,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 3200,
-                "proj_points": 6.22,
-                "ceiling": 14.2,
-                "sleeper_proj": 6.14,
+                "proj_points": 6.32,
+                "ceiling": 14.3,
+                "sleeper_proj": 6.19,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482201,
@@ -38216,8 +38216,8 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 138.17,
-            "ceiling": 224.1
+            "proj_points": 138.66,
+            "ceiling": 224.9
           },
           {
             "metric": "tournament",
@@ -38248,9 +38248,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.7,
-                "ceiling": 46.4,
-                "sleeper_proj": 27.44,
+                "proj_points": 28.81,
+                "ceiling": 46.6,
+                "sleeper_proj": 27.47,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482035,
@@ -38281,9 +38281,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 6700,
-                "proj_points": 16.93,
-                "ceiling": 27.7,
-                "sleeper_proj": 14.14,
+                "proj_points": 17.21,
+                "ceiling": 28.2,
+                "sleeper_proj": 14.13,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482091,
@@ -38365,9 +38365,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 3200,
-                "proj_points": 6.22,
-                "ceiling": 14.2,
-                "sleeper_proj": 6.14,
+                "proj_points": 6.32,
+                "ceiling": 14.3,
+                "sleeper_proj": 6.19,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482201,
@@ -38375,10 +38375,10 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 138.17,
-            "ceiling": 224.1,
+            "proj_points": 138.66,
+            "ceiling": 224.9,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 238.3
+            "ownership": 240.5
           }
         ]
       },
@@ -38695,7 +38695,7 @@
         "results_at": "2026-12-28T12:13:31+00:00"
       },
       "showdown_mon_night": {
-        "saved_at": "2026-12-28T12:13:31+00:00",
+        "saved_at": "2026-12-28T23:53:34+00:00",
         "draft_group_id": 158553,
         "lineups": [
           {
@@ -38710,9 +38710,9 @@
                 "opponent": "NYG",
                 "roster_slot": "CPT",
                 "salary": 15600,
-                "proj_points": 31.52,
-                "ceiling": 44.2,
-                "sleeper_proj": 27.75,
+                "proj_points": 31.77,
+                "ceiling": 44.4,
+                "sleeper_proj": 27.84,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485739,
@@ -38726,9 +38726,9 @@
                 "opponent": "NYG",
                 "roster_slot": "FLEX",
                 "salary": 12800,
-                "proj_points": 28.7,
-                "ceiling": 46.4,
-                "sleeper_proj": 27.44,
+                "proj_points": 28.81,
+                "ceiling": 46.6,
+                "sleeper_proj": 27.47,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485684,
@@ -38742,9 +38742,9 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 9000,
-                "proj_points": 19.72,
-                "ceiling": 27.7,
-                "sleeper_proj": 16.91,
+                "proj_points": 19.59,
+                "ceiling": 27.5,
+                "sleeper_proj": 16.82,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485689,
@@ -38758,7 +38758,7 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 4800,
-                "proj_points": 8.94,
+                "proj_points": 8.93,
                 "ceiling": 16.9,
                 "sleeper_proj": 8.8,
                 "game_info": "NYG @ DET",
@@ -38774,9 +38774,9 @@
                 "opponent": "NYG",
                 "roster_slot": "FLEX",
                 "salary": 4200,
-                "proj_points": 6.22,
-                "ceiling": 14.2,
-                "sleeper_proj": 6.14,
+                "proj_points": 6.32,
+                "ceiling": 14.3,
+                "sleeper_proj": 6.19,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485704,
@@ -38790,9 +38790,9 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 3200,
-                "proj_points": 3.08,
+                "proj_points": 2.95,
                 "ceiling": 9.1,
-                "sleeper_proj": 3.27,
+                "sleeper_proj": 3.26,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485707,
@@ -38800,8 +38800,8 @@
               }
             ],
             "salary": 49600,
-            "proj_points": 98.18,
-            "ceiling": 158.5
+            "proj_points": 98.37,
+            "ceiling": 158.8
           },
           {
             "metric": "ceiling",
@@ -38815,9 +38815,9 @@
                 "opponent": "NYG",
                 "roster_slot": "CPT",
                 "salary": 19200,
-                "proj_points": 43.05,
-                "ceiling": 69.6,
-                "sleeper_proj": 41.16,
+                "proj_points": 43.21,
+                "ceiling": 69.9,
+                "sleeper_proj": 41.2,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485737,
@@ -38825,35 +38825,35 @@
               },
               {
                 "slot": "FLEX",
-                "name": "J.J. McCarthy",
-                "position": "QB",
-                "team": "NYG",
-                "opponent": "DET",
+                "name": "Jameson Williams",
+                "position": "WR",
+                "team": "DET",
+                "opponent": "NYG",
                 "roster_slot": "FLEX",
-                "salary": 9000,
-                "proj_points": 19.72,
-                "ceiling": 27.7,
-                "sleeper_proj": 16.91,
+                "salary": 9400,
+                "proj_points": 17.21,
+                "ceiling": 28.2,
+                "sleeper_proj": 14.13,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
-                "dk_draftable_id": 45485689,
-                "dk_fppg": 11.9
+                "dk_draftable_id": 45485688,
+                "dk_fppg": 14.5
               },
               {
                 "slot": "FLEX",
-                "name": "Isaiah Likely",
+                "name": "Sam LaPorta",
                 "position": "TE",
-                "team": "NYG",
-                "opponent": "DET",
+                "team": "DET",
+                "opponent": "NYG",
                 "roster_slot": "FLEX",
-                "salary": 8800,
-                "proj_points": 15.75,
-                "ceiling": 25.9,
-                "sleeper_proj": 14.88,
+                "salary": 6800,
+                "proj_points": 11.92,
+                "ceiling": 20.2,
+                "sleeper_proj": 10.84,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
-                "dk_draftable_id": 45485690,
-                "dk_fppg": 15.0
+                "dk_draftable_id": 45485693,
+                "dk_fppg": 9.8
               },
               {
                 "slot": "FLEX",
@@ -38863,8 +38863,8 @@
                 "opponent": "NYG",
                 "roster_slot": "FLEX",
                 "salary": 5000,
-                "proj_points": 6.55,
-                "ceiling": 17.5,
+                "proj_points": 6.6,
+                "ceiling": 17.6,
                 "sleeper_proj": null,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
@@ -38879,7 +38879,7 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 4800,
-                "proj_points": 8.94,
+                "proj_points": 8.93,
                 "ceiling": 16.9,
                 "sleeper_proj": 8.8,
                 "game_info": "NYG @ DET",
@@ -38889,24 +38889,24 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Giants",
+                "name": "Lions",
                 "position": "DST",
-                "team": "NYG",
-                "opponent": "DET",
+                "team": "DET",
+                "opponent": "NYG",
                 "roster_slot": "FLEX",
-                "salary": 3200,
-                "proj_points": 3.08,
-                "ceiling": 9.1,
-                "sleeper_proj": 3.27,
+                "salary": 4200,
+                "proj_points": 6.32,
+                "ceiling": 14.3,
+                "sleeper_proj": 6.19,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
-                "dk_draftable_id": 45485707,
-                "dk_fppg": 5.9
+                "dk_draftable_id": 45485704,
+                "dk_fppg": 6.7
               }
             ],
-            "salary": 50000,
-            "proj_points": 97.09,
-            "ceiling": 166.7
+            "salary": 49400,
+            "proj_points": 94.19,
+            "ceiling": 167.1
           }
         ]
       }
