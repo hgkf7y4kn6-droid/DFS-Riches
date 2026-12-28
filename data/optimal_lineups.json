@@ -32304,7 +32304,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432217,
-                "dk_fppg": 15.2
+                "dk_fppg": 15.2,
+                "actual": 11.24
               },
               {
                 "slot": "RB",
@@ -32321,7 +32322,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432270,
                 "dk_fppg": 24.8,
-                "locked": true
+                "locked": true,
+                "actual": 22.7
               },
               {
                 "slot": "RB",
@@ -32337,7 +32339,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432278,
-                "dk_fppg": 16.8
+                "dk_fppg": 16.8,
+                "actual": 20.5
               },
               {
                 "slot": "WR",
@@ -32353,7 +32356,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432494,
-                "dk_fppg": 7.6
+                "dk_fppg": 7.6,
+                "actual": 7.2
               },
               {
                 "slot": "WR",
@@ -32370,7 +32374,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432518,
                 "dk_fppg": 10.1,
-                "locked": true
+                "locked": true,
+                "actual": 29.0
               },
               {
                 "slot": "WR",
@@ -32386,7 +32391,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432532,
-                "dk_fppg": 6.0
+                "dk_fppg": 6.0,
+                "actual": 7.0
               },
               {
                 "slot": "TE",
@@ -32403,7 +32409,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432780,
                 "dk_fppg": 16.8,
-                "locked": true
+                "locked": true,
+                "actual": 4.2
               },
               {
                 "slot": "FLEX",
@@ -32420,7 +32427,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432290,
                 "dk_fppg": 3.8,
-                "locked": true
+                "locked": true,
+                "actual": 24.9
               },
               {
                 "slot": "DST",
@@ -32437,12 +32445,14 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432972,
                 "dk_fppg": 5.7,
-                "locked": true
+                "locked": true,
+                "actual": 15.0
               }
             ],
             "salary": 49700,
             "proj_points": 141.81,
-            "ceiling": 222.2
+            "ceiling": 222.2,
+            "actual": 141.74
           },
           {
             "metric": "tournament",
@@ -32462,7 +32472,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432217,
-                "dk_fppg": 15.2
+                "dk_fppg": 15.2,
+                "actual": 11.24
               },
               {
                 "slot": "RB",
@@ -32479,7 +32490,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432270,
                 "dk_fppg": 24.8,
-                "locked": true
+                "locked": true,
+                "actual": 22.7
               },
               {
                 "slot": "RB",
@@ -32496,7 +32508,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432290,
                 "dk_fppg": 3.8,
-                "locked": true
+                "locked": true,
+                "actual": 24.9
               },
               {
                 "slot": "WR",
@@ -32512,7 +32525,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432494,
-                "dk_fppg": 7.6
+                "dk_fppg": 7.6,
+                "actual": 7.2
               },
               {
                 "slot": "WR",
@@ -32528,7 +32542,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432514,
-                "dk_fppg": 11.2
+                "dk_fppg": 11.2,
+                "actual": 1.8
               },
               {
                 "slot": "WR",
@@ -32544,7 +32559,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432532,
-                "dk_fppg": 6.0
+                "dk_fppg": 6.0,
+                "actual": 7.0
               },
               {
                 "slot": "TE",
@@ -32560,7 +32576,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45432778,
-                "dk_fppg": 19.2
+                "dk_fppg": 19.2,
+                "actual": 19.0
               },
               {
                 "slot": "FLEX",
@@ -32577,7 +32594,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432780,
                 "dk_fppg": 16.8,
-                "locked": true
+                "locked": true,
+                "actual": 4.2
               },
               {
                 "slot": "DST",
@@ -32594,19 +32612,141 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45432965,
                 "dk_fppg": 8.4,
-                "locked": true
+                "locked": true,
+                "actual": 10.0
               }
             ],
             "salary": 49900,
             "proj_points": 139.63,
             "ceiling": 223.7,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 132.4
+            "ownership": 132.4,
+            "actual": 108.04
           }
-        ]
+        ],
+        "hindsight": {
+          "metric": "actual",
+          "label": "Best possible (actual)",
+          "players": [
+            {
+              "slot": "QB",
+              "name": "Spencer Rattler",
+              "position": "QB",
+              "team": "NO",
+              "opponent": "ARI",
+              "roster_slot": "",
+              "salary": 5300,
+              "game_info": "ARI @ NO",
+              "dk_draftable_id": 45432221,
+              "actual": 24.52
+            },
+            {
+              "slot": "RB",
+              "name": "Ashton Jeanty",
+              "position": "RB",
+              "team": "LV",
+              "opponent": "TEN",
+              "roster_slot": "",
+              "salary": 6400,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45432280,
+              "actual": 29.7
+            },
+            {
+              "slot": "RB",
+              "name": "Sean Tucker",
+              "position": "RB",
+              "team": "TB",
+              "opponent": "ATL",
+              "roster_slot": "",
+              "salary": 5900,
+              "game_info": "TB @ ATL",
+              "dk_draftable_id": 45432290,
+              "actual": 24.9
+            },
+            {
+              "slot": "WR",
+              "name": "Tetairoa McMillan",
+              "position": "WR",
+              "team": "CAR",
+              "opponent": "PIT",
+              "roster_slot": "",
+              "salary": 7400,
+              "game_info": "CAR @ PIT",
+              "dk_draftable_id": 45432468,
+              "actual": 24.7
+            },
+            {
+              "slot": "WR",
+              "name": "Garrett Wilson",
+              "position": "WR",
+              "team": "NYJ",
+              "opponent": "NE",
+              "roster_slot": "",
+              "salary": 6000,
+              "game_info": "NE @ NYJ",
+              "dk_draftable_id": 45432480,
+              "actual": 28.6
+            },
+            {
+              "slot": "WR",
+              "name": "Caleb Douglas",
+              "position": "WR",
+              "team": "MIA",
+              "opponent": "LAC",
+              "roster_slot": "",
+              "salary": 4400,
+              "game_info": "LAC @ MIA",
+              "dk_draftable_id": 45432518,
+              "actual": 29.0
+            },
+            {
+              "slot": "TE",
+              "name": "Brock Bowers",
+              "position": "TE",
+              "team": "LV",
+              "opponent": "TEN",
+              "roster_slot": "",
+              "salary": 6800,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45432778,
+              "actual": 19.0
+            },
+            {
+              "slot": "FLEX",
+              "name": "Audric Estime",
+              "position": "RB",
+              "team": "NO",
+              "opponent": "ARI",
+              "roster_slot": "",
+              "salary": 4300,
+              "game_info": "ARI @ NO",
+              "dk_draftable_id": 45432342,
+              "actual": 23.7
+            },
+            {
+              "slot": "DST",
+              "name": "Panthers",
+              "position": "DST",
+              "team": "CAR",
+              "opponent": "PIT",
+              "roster_slot": "",
+              "salary": 2600,
+              "game_info": "CAR @ PIT",
+              "dk_draftable_id": 45432971,
+              "actual": 18.0
+            }
+          ],
+          "salary": 49100,
+          "actual": 222.12,
+          "no_box_score": [
+            "Mack Hollins"
+          ]
+        },
+        "results_at": "2026-12-28T12:13:01+00:00"
       },
       "classic": {
-        "saved_at": "2026-12-27T23:58:24+00:00",
+        "saved_at": "2026-12-28T12:13:26+00:00",
         "draft_group_id": 158532,
         "lineups": [
           {
@@ -32638,9 +32778,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.54,
-                "ceiling": 46.1,
-                "sleeper_proj": 27.37,
+                "proj_points": 28.7,
+                "ceiling": 46.4,
+                "sleeper_proj": 27.44,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45433818,
@@ -32677,7 +32817,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45434230,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -32766,8 +32907,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 155.51,
-            "ceiling": 249.4
+            "proj_points": 155.67,
+            "ceiling": 249.7
           },
           {
             "metric": "tournament",
@@ -32931,7 +33072,7 @@
             "proj_points": 146.55,
             "ceiling": 229.0,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 77.2
+            "ownership": 81.8
           }
         ]
       },
@@ -34831,7 +34972,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481827,
-                "dk_fppg": 15.2
+                "dk_fppg": 15.2,
+                "actual": 11.24
               },
               {
                 "slot": "RB",
@@ -34847,7 +34989,8 @@
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481836,
-                "dk_fppg": 22.9
+                "dk_fppg": 22.9,
+                "actual": 9.7
               },
               {
                 "slot": "RB",
@@ -34863,7 +35006,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481840,
-                "dk_fppg": 16.8
+                "dk_fppg": 16.8,
+                "actual": 20.5
               },
               {
                 "slot": "WR",
@@ -34879,7 +35023,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481890,
-                "dk_fppg": 7.6
+                "dk_fppg": 7.6,
+                "actual": 7.2
               },
               {
                 "slot": "WR",
@@ -34895,7 +35040,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481900,
-                "dk_fppg": 6.0
+                "dk_fppg": 6.0,
+                "actual": 7.0
               },
               {
                 "slot": "WR",
@@ -34911,7 +35057,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481908,
-                "dk_fppg": 2.8
+                "dk_fppg": 2.8,
+                "actual": 19.1
               },
               {
                 "slot": "TE",
@@ -34927,7 +35074,8 @@
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481972,
-                "dk_fppg": 14.3
+                "dk_fppg": 14.3,
+                "actual": 4.7
               },
               {
                 "slot": "FLEX",
@@ -34943,7 +35091,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481842,
-                "dk_fppg": 16.4
+                "dk_fppg": 16.4,
+                "actual": 29.7
               },
               {
                 "slot": "DST",
@@ -34959,12 +35108,14 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482019,
-                "dk_fppg": 5.1
+                "dk_fppg": 5.1,
+                "actual": 12.0
               }
             ],
             "salary": 49700,
             "proj_points": 135.23,
-            "ceiling": 210.8
+            "ceiling": 210.8,
+            "actual": 121.14
           },
           {
             "metric": "tournament",
@@ -34984,7 +35135,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481827,
-                "dk_fppg": 15.2
+                "dk_fppg": 15.2,
+                "actual": 11.24
               },
               {
                 "slot": "RB",
@@ -35000,7 +35152,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481840,
-                "dk_fppg": 16.8
+                "dk_fppg": 16.8,
+                "actual": 20.5
               },
               {
                 "slot": "RB",
@@ -35016,7 +35169,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481842,
-                "dk_fppg": 16.4
+                "dk_fppg": 16.4,
+                "actual": 29.7
               },
               {
                 "slot": "WR",
@@ -35032,7 +35186,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481890,
-                "dk_fppg": 7.6
+                "dk_fppg": 7.6,
+                "actual": 7.2
               },
               {
                 "slot": "WR",
@@ -35048,7 +35203,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481896,
-                "dk_fppg": 11.2
+                "dk_fppg": 11.2,
+                "actual": 1.8
               },
               {
                 "slot": "WR",
@@ -35064,7 +35220,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481900,
-                "dk_fppg": 6.0
+                "dk_fppg": 6.0,
+                "actual": 7.0
               },
               {
                 "slot": "TE",
@@ -35080,7 +35237,8 @@
                 "game_info": "TEN @ LV",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481970,
-                "dk_fppg": 19.2
+                "dk_fppg": 19.2,
+                "actual": 19.0
               },
               {
                 "slot": "FLEX",
@@ -35096,7 +35254,8 @@
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45481972,
-                "dk_fppg": 14.3
+                "dk_fppg": 14.3,
+                "actual": 4.7
               },
               {
                 "slot": "DST",
@@ -35112,16 +35271,136 @@
                 "game_info": "SF @ KC",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482018,
-                "dk_fppg": 8.1
+                "dk_fppg": 8.1,
+                "actual": 4.0
               }
             ],
             "salary": 49400,
             "proj_points": 133.94,
             "ceiling": 219.6,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 183.0
+            "ownership": 183.0,
+            "actual": 105.14
           }
-        ]
+        ],
+        "hindsight": {
+          "metric": "actual",
+          "label": "Best possible (actual)",
+          "players": [
+            {
+              "slot": "QB",
+              "name": "Patrick Mahomes",
+              "position": "QB",
+              "team": "KC",
+              "opponent": "SF",
+              "roster_slot": "",
+              "salary": 6000,
+              "game_info": "SF @ KC",
+              "dk_draftable_id": 45481826,
+              "actual": 14.84
+            },
+            {
+              "slot": "RB",
+              "name": "Kenneth Walker III",
+              "position": "RB",
+              "team": "KC",
+              "opponent": "SF",
+              "roster_slot": "",
+              "salary": 7700,
+              "game_info": "SF @ KC",
+              "dk_draftable_id": 45481838,
+              "actual": 17.1
+            },
+            {
+              "slot": "RB",
+              "name": "Tony Pollard",
+              "position": "RB",
+              "team": "TEN",
+              "opponent": "LV",
+              "roster_slot": "",
+              "salary": 7200,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45481840,
+              "actual": 20.5
+            },
+            {
+              "slot": "WR",
+              "name": "Rashee Rice",
+              "position": "WR",
+              "team": "KC",
+              "opponent": "SF",
+              "roster_slot": "",
+              "salary": 4900,
+              "game_info": "SF @ KC",
+              "dk_draftable_id": 45481892,
+              "actual": 19.6
+            },
+            {
+              "slot": "WR",
+              "name": "Demarcus Robinson",
+              "position": "WR",
+              "team": "SF",
+              "opponent": "KC",
+              "roster_slot": "",
+              "salary": 3800,
+              "game_info": "SF @ KC",
+              "dk_draftable_id": 45481904,
+              "actual": 12.4
+            },
+            {
+              "slot": "WR",
+              "name": "Calvin Ridley",
+              "position": "WR",
+              "team": "TEN",
+              "opponent": "LV",
+              "roster_slot": "",
+              "salary": 3600,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45481908,
+              "actual": 19.1
+            },
+            {
+              "slot": "TE",
+              "name": "Brock Bowers",
+              "position": "TE",
+              "team": "LV",
+              "opponent": "TEN",
+              "roster_slot": "",
+              "salary": 6800,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45481970,
+              "actual": 19.0
+            },
+            {
+              "slot": "FLEX",
+              "name": "Ashton Jeanty",
+              "position": "RB",
+              "team": "LV",
+              "opponent": "TEN",
+              "roster_slot": "",
+              "salary": 6400,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45481842,
+              "actual": 29.7
+            },
+            {
+              "slot": "DST",
+              "name": "Chiefs",
+              "position": "DST",
+              "team": "KC",
+              "opponent": "SF",
+              "roster_slot": "",
+              "salary": 2700,
+              "game_info": "SF @ KC",
+              "dk_draftable_id": 45482020,
+              "actual": 13.0
+            }
+          ],
+          "salary": 49100,
+          "actual": 165.24,
+          "no_box_score": []
+        },
+        "results_at": "2026-12-28T12:13:10+00:00"
       },
       "classic_fri": {
         "saved_at": "2026-12-25T23:53:38+00:00",
@@ -36547,7 +36826,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45465792,
                 "dk_fppg": 15.2,
-                "locked": true
+                "locked": true,
+                "actual": 11.24
               },
               {
                 "slot": "RB",
@@ -36564,7 +36844,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45465855,
                 "dk_fppg": 24.8,
-                "locked": true
+                "locked": true,
+                "actual": 22.7
               },
               {
                 "slot": "RB",
@@ -36581,7 +36862,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45465879,
                 "dk_fppg": 3.8,
-                "locked": true
+                "locked": true,
+                "actual": 24.9
               },
               {
                 "slot": "WR",
@@ -36597,7 +36879,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466103,
-                "dk_fppg": 22.6
+                "dk_fppg": 22.6,
+                "actual": 11.2
               },
               {
                 "slot": "WR",
@@ -36613,7 +36896,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466117,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "actual": 1.4
               },
               {
                 "slot": "WR",
@@ -36630,7 +36914,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466183,
                 "dk_fppg": 6.0,
-                "locked": true
+                "locked": true,
+                "actual": 7.0
               },
               {
                 "slot": "TE",
@@ -36647,7 +36932,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466505,
                 "dk_fppg": 11.9,
-                "locked": true
+                "locked": true,
+                "actual": 10.4
               },
               {
                 "slot": "FLEX",
@@ -36663,7 +36949,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466519,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "actual": 7.5
               },
               {
                 "slot": "DST",
@@ -36680,12 +36967,14 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466740,
                 "dk_fppg": 5.4,
-                "locked": true
+                "locked": true,
+                "actual": 18.0
               }
             ],
             "salary": 50000,
             "proj_points": 144.62,
-            "ceiling": 223.3
+            "ceiling": 223.3,
+            "actual": 114.34
           },
           {
             "metric": "tournament",
@@ -36706,7 +36995,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45465788,
                 "dk_fppg": 17.4,
-                "locked": true
+                "locked": true,
+                "actual": 9.5
               },
               {
                 "slot": "RB",
@@ -36723,7 +37013,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45465855,
                 "dk_fppg": 24.8,
-                "locked": true
+                "locked": true,
+                "actual": 22.7
               },
               {
                 "slot": "RB",
@@ -36740,7 +37031,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45465879,
                 "dk_fppg": 3.8,
-                "locked": true
+                "locked": true,
+                "actual": 24.9
               },
               {
                 "slot": "WR",
@@ -36757,7 +37049,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466111,
                 "dk_fppg": 17.2,
-                "locked": true
+                "locked": true,
+                "actual": 10.9
               },
               {
                 "slot": "WR",
@@ -36774,7 +37067,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466141,
                 "dk_fppg": 7.6,
-                "locked": true
+                "locked": true,
+                "actual": 7.2
               },
               {
                 "slot": "WR",
@@ -36791,7 +37085,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466167,
                 "dk_fppg": 11.2,
-                "locked": true
+                "locked": true,
+                "actual": 1.8
               },
               {
                 "slot": "TE",
@@ -36808,7 +37103,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466499,
                 "dk_fppg": 14.3,
-                "locked": true
+                "locked": true,
+                "actual": 4.7
               },
               {
                 "slot": "FLEX",
@@ -36825,7 +37121,8 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466183,
                 "dk_fppg": 6.0,
-                "locked": true
+                "locked": true,
+                "actual": 7.0
               },
               {
                 "slot": "DST",
@@ -36842,16 +37139,138 @@
                 "injury": "Healthy",
                 "dk_draftable_id": 45466740,
                 "dk_fppg": 5.4,
-                "locked": true
+                "locked": true,
+                "actual": 18.0
               }
             ],
             "salary": 50000,
             "proj_points": 135.89,
             "ceiling": 213.9,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 74.4
+            "ownership": 74.4,
+            "actual": 106.7
           }
-        ]
+        ],
+        "hindsight": {
+          "metric": "actual",
+          "label": "Best possible (actual)",
+          "players": [
+            {
+              "slot": "QB",
+              "name": "Spencer Rattler",
+              "position": "QB",
+              "team": "NO",
+              "opponent": "ARI",
+              "roster_slot": "",
+              "salary": 5300,
+              "game_info": "ARI @ NO",
+              "dk_draftable_id": 45465796,
+              "actual": 24.52
+            },
+            {
+              "slot": "RB",
+              "name": "Ashton Jeanty",
+              "position": "RB",
+              "team": "LV",
+              "opponent": "TEN",
+              "roster_slot": "",
+              "salary": 6400,
+              "game_info": "TEN @ LV",
+              "dk_draftable_id": 45465869,
+              "actual": 29.7
+            },
+            {
+              "slot": "RB",
+              "name": "Sean Tucker",
+              "position": "RB",
+              "team": "TB",
+              "opponent": "ATL",
+              "roster_slot": "",
+              "salary": 5900,
+              "game_info": "TB @ ATL",
+              "dk_draftable_id": 45465879,
+              "actual": 24.9
+            },
+            {
+              "slot": "WR",
+              "name": "George Pickens",
+              "position": "WR",
+              "team": "DAL",
+              "opponent": "JAX",
+              "roster_slot": "",
+              "salary": 7500,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45466107,
+              "actual": 31.3
+            },
+            {
+              "slot": "WR",
+              "name": "Tetairoa McMillan",
+              "position": "WR",
+              "team": "CAR",
+              "opponent": "PIT",
+              "roster_slot": "",
+              "salary": 7400,
+              "game_info": "CAR @ PIT",
+              "dk_draftable_id": 45466109,
+              "actual": 24.7
+            },
+            {
+              "slot": "WR",
+              "name": "Garrett Wilson",
+              "position": "WR",
+              "team": "NYJ",
+              "opponent": "NE",
+              "roster_slot": "",
+              "salary": 6000,
+              "game_info": "NE @ NYJ",
+              "dk_draftable_id": 45466123,
+              "actual": 28.6
+            },
+            {
+              "slot": "TE",
+              "name": "Brevyn Spann-Ford",
+              "position": "TE",
+              "team": "DAL",
+              "opponent": "JAX",
+              "roster_slot": "",
+              "salary": 2800,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45466545,
+              "actual": 21.3
+            },
+            {
+              "slot": "FLEX",
+              "name": "Caleb Douglas",
+              "position": "WR",
+              "team": "MIA",
+              "opponent": "LAC",
+              "roster_slot": "",
+              "salary": 4400,
+              "game_info": "LAC @ MIA",
+              "dk_draftable_id": 45466171,
+              "actual": 29.0
+            },
+            {
+              "slot": "DST",
+              "name": "Panthers",
+              "position": "DST",
+              "team": "CAR",
+              "opponent": "PIT",
+              "roster_slot": "",
+              "salary": 2600,
+              "game_info": "CAR @ PIT",
+              "dk_draftable_id": 45466740,
+              "actual": 18.0
+            }
+          ],
+          "salary": 48300,
+          "actual": 232.02,
+          "no_box_score": [
+            "Mack Hollins"
+          ]
+        },
+        "results_at": "2026-12-28T12:13:11+00:00"
       },
       "classic_sun_early_only": {
         "saved_at": "2026-12-27T16:38:27+00:00",
@@ -37308,7 +37727,7 @@
         "results_at": "2026-12-27T23:58:18+00:00"
       },
       "classic_sun_mon": {
-        "saved_at": "2026-12-27T23:58:18+00:00",
+        "saved_at": "2026-12-28T12:13:12+00:00",
         "draft_group_id": 158535,
         "lineups": [
           {
@@ -37340,9 +37759,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.54,
-                "ceiling": 46.1,
-                "sleeper_proj": 27.37,
+                "proj_points": 28.7,
+                "ceiling": 46.4,
+                "sleeper_proj": 27.44,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466817,
@@ -37379,7 +37798,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45467083,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -37429,7 +37849,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45467479,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -37467,8 +37888,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 148.82,
-            "ceiling": 235.3
+            "proj_points": 148.98,
+            "ceiling": 235.6
           },
           {
             "metric": "tournament",
@@ -37499,9 +37920,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.54,
-                "ceiling": 46.1,
-                "sleeper_proj": 27.37,
+                "proj_points": 28.7,
+                "ceiling": 46.4,
+                "sleeper_proj": 27.44,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45466817,
@@ -37589,7 +38010,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45467479,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -37627,15 +38049,15 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 143.26,
-            "ceiling": 225.7,
+            "proj_points": 143.42,
+            "ceiling": 226.0,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 84.4
+            "ownership": 85.7
           }
         ]
       },
       "classic_primetime": {
-        "saved_at": "2026-12-27T23:58:23+00:00",
+        "saved_at": "2026-12-28T12:13:24+00:00",
         "draft_group_id": 158537,
         "lineups": [
           {
@@ -37656,7 +38078,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482024,
-                "dk_fppg": 18.9
+                "dk_fppg": 18.9,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -37666,9 +38089,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.54,
-                "ceiling": 46.1,
-                "sleeper_proj": 27.37,
+                "proj_points": 28.7,
+                "ceiling": 46.4,
+                "sleeper_proj": 27.44,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482035,
@@ -37688,7 +38111,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482037,
-                "dk_fppg": 15.6
+                "dk_fppg": 15.6,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -37698,9 +38122,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 6700,
-                "proj_points": 16.86,
-                "ceiling": 27.6,
-                "sleeper_proj": 14.09,
+                "proj_points": 16.93,
+                "ceiling": 27.7,
+                "sleeper_proj": 14.14,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482091,
@@ -37720,7 +38144,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482093,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -37736,7 +38161,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482101,
-                "dk_fppg": 8.6
+                "dk_fppg": 8.6,
+                "locked": true
               },
               {
                 "slot": "TE",
@@ -37752,7 +38178,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482161,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -37768,7 +38195,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482165,
-                "dk_fppg": 3.6
+                "dk_fppg": 3.6,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -37778,9 +38206,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 3200,
-                "proj_points": 6.13,
-                "ceiling": 14.1,
-                "sleeper_proj": 6.13,
+                "proj_points": 6.22,
+                "ceiling": 14.2,
+                "sleeper_proj": 6.14,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482201,
@@ -37788,8 +38216,8 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 137.85,
-            "ceiling": 223.6
+            "proj_points": 138.17,
+            "ceiling": 224.1
           },
           {
             "metric": "tournament",
@@ -37809,7 +38237,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482024,
-                "dk_fppg": 18.9
+                "dk_fppg": 18.9,
+                "locked": true
               },
               {
                 "slot": "RB",
@@ -37819,9 +38248,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 9800,
-                "proj_points": 28.54,
-                "ceiling": 46.1,
-                "sleeper_proj": 27.37,
+                "proj_points": 28.7,
+                "ceiling": 46.4,
+                "sleeper_proj": 27.44,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482035,
@@ -37841,7 +38270,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482037,
-                "dk_fppg": 15.6
+                "dk_fppg": 15.6,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -37851,9 +38281,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 6700,
-                "proj_points": 16.86,
-                "ceiling": 27.6,
-                "sleeper_proj": 14.09,
+                "proj_points": 16.93,
+                "ceiling": 27.7,
+                "sleeper_proj": 14.14,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482091,
@@ -37873,7 +38303,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482093,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "locked": true
               },
               {
                 "slot": "WR",
@@ -37889,7 +38320,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482101,
-                "dk_fppg": 8.6
+                "dk_fppg": 8.6,
+                "locked": true
               },
               {
                 "slot": "TE",
@@ -37905,7 +38337,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482161,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "locked": true
               },
               {
                 "slot": "FLEX",
@@ -37921,7 +38354,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482165,
-                "dk_fppg": 3.6
+                "dk_fppg": 3.6,
+                "locked": true
               },
               {
                 "slot": "DST",
@@ -37931,9 +38365,9 @@
                 "opponent": "NYG",
                 "roster_slot": "",
                 "salary": 3200,
-                "proj_points": 6.13,
-                "ceiling": 14.1,
-                "sleeper_proj": 6.13,
+                "proj_points": 6.22,
+                "ceiling": 14.2,
+                "sleeper_proj": 6.14,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45482201,
@@ -37941,10 +38375,10 @@
               }
             ],
             "salary": 49800,
-            "proj_points": 137.85,
-            "ceiling": 223.6,
+            "proj_points": 138.17,
+            "ceiling": 224.1,
             "note": "Leverage: built on projection x (1 - 0.8 x projected ownership)",
-            "ownership": 237.0
+            "ownership": 238.3
           }
         ]
       },
@@ -37970,7 +38404,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485634,
-                "dk_fppg": 18.9
+                "dk_fppg": 18.9,
+                "actual": 21.96
               },
               {
                 "slot": "FLEX",
@@ -37986,7 +38421,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485580,
-                "dk_fppg": 22.6
+                "dk_fppg": 22.6,
+                "actual": 11.2
               },
               {
                 "slot": "FLEX",
@@ -38002,7 +38438,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485584,
-                "dk_fppg": 15.6
+                "dk_fppg": 15.6,
+                "actual": 11.5
               },
               {
                 "slot": "FLEX",
@@ -38018,7 +38455,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485585,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "actual": 1.4
               },
               {
                 "slot": "FLEX",
@@ -38034,7 +38472,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485595,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "actual": 7.5
               },
               {
                 "slot": "FLEX",
@@ -38050,12 +38489,14 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485609,
-                "dk_fppg": 3.2
+                "dk_fppg": 3.2,
+                "actual": 2.4
               }
             ],
             "salary": 49500,
             "proj_points": 108.04,
-            "ceiling": 167.5
+            "ceiling": 167.5,
+            "actual": 55.96
           },
           {
             "metric": "ceiling",
@@ -38075,7 +38516,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485632,
-                "dk_fppg": 22.6
+                "dk_fppg": 22.6,
+                "actual": 16.8
               },
               {
                 "slot": "FLEX",
@@ -38091,7 +38533,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485582,
-                "dk_fppg": 18.9
+                "dk_fppg": 18.9,
+                "actual": 14.64
               },
               {
                 "slot": "FLEX",
@@ -38107,7 +38550,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485584,
-                "dk_fppg": 15.6
+                "dk_fppg": 15.6,
+                "actual": 11.5
               },
               {
                 "slot": "FLEX",
@@ -38123,7 +38567,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485585,
-                "dk_fppg": 15.8
+                "dk_fppg": 15.8,
+                "actual": 1.4
               },
               {
                 "slot": "FLEX",
@@ -38139,7 +38584,8 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485595,
-                "dk_fppg": 7.7
+                "dk_fppg": 7.7,
+                "actual": 7.5
               },
               {
                 "slot": "FLEX",
@@ -38155,17 +38601,101 @@
                 "game_info": "JAX @ DAL",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485609,
-                "dk_fppg": 3.2
+                "dk_fppg": 3.2,
+                "actual": 2.4
               }
             ],
             "salary": 49900,
             "proj_points": 107.5,
-            "ceiling": 169.0
+            "ceiling": 169.0,
+            "actual": 54.24
           }
-        ]
+        ],
+        "hindsight": {
+          "metric": "actual",
+          "label": "Best possible (actual)",
+          "players": [
+            {
+              "slot": "CPT",
+              "name": "George Pickens",
+              "position": "WR",
+              "team": "DAL",
+              "opponent": "JAX",
+              "roster_slot": "CPT",
+              "salary": 14400,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45485635,
+              "actual": 46.95
+            },
+            {
+              "slot": "FLEX",
+              "name": "Dak Prescott",
+              "position": "QB",
+              "team": "DAL",
+              "opponent": "JAX",
+              "roster_slot": "FLEX",
+              "salary": 10400,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45485581,
+              "actual": 21.88
+            },
+            {
+              "slot": "FLEX",
+              "name": "Bhayshul Tuten",
+              "position": "RB",
+              "team": "JAX",
+              "opponent": "DAL",
+              "roster_slot": "FLEX",
+              "salary": 9000,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45485584,
+              "actual": 11.5
+            },
+            {
+              "slot": "FLEX",
+              "name": "Jakobi Meyers",
+              "position": "WR",
+              "team": "JAX",
+              "opponent": "DAL",
+              "roster_slot": "FLEX",
+              "salary": 7400,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45485588,
+              "actual": 15.6
+            },
+            {
+              "slot": "FLEX",
+              "name": "Cam Little",
+              "position": "K",
+              "team": "JAX",
+              "opponent": "DAL",
+              "roster_slot": "FLEX",
+              "salary": 5400,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45485593,
+              "actual": 18.0
+            },
+            {
+              "slot": "FLEX",
+              "name": "Brevyn Spann-Ford",
+              "position": "TE",
+              "team": "DAL",
+              "opponent": "JAX",
+              "roster_slot": "FLEX",
+              "salary": 2800,
+              "game_info": "JAX @ DAL",
+              "dk_draftable_id": 45485604,
+              "actual": 21.3
+            }
+          ],
+          "salary": 49400,
+          "actual": 135.23,
+          "no_box_score": []
+        },
+        "results_at": "2026-12-28T12:13:31+00:00"
       },
       "showdown_mon_night": {
-        "saved_at": "2026-12-27T19:43:27+00:00",
+        "saved_at": "2026-12-28T12:13:31+00:00",
         "draft_group_id": 158553,
         "lineups": [
           {
@@ -38174,19 +38704,19 @@
             "players": [
               {
                 "slot": "CPT",
-                "name": "J.J. McCarthy",
+                "name": "Jared Goff",
                 "position": "QB",
-                "team": "NYG",
-                "opponent": "DET",
+                "team": "DET",
+                "opponent": "NYG",
                 "roster_slot": "CPT",
-                "salary": 13500,
-                "proj_points": 29.78,
-                "ceiling": 41.8,
-                "sleeper_proj": 25.59,
+                "salary": 15600,
+                "proj_points": 31.52,
+                "ceiling": 44.2,
+                "sleeper_proj": 27.75,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
-                "dk_draftable_id": 45485742,
-                "dk_fppg": 11.9
+                "dk_draftable_id": 45485739,
+                "dk_fppg": 19.5
               },
               {
                 "slot": "FLEX",
@@ -38196,9 +38726,9 @@
                 "opponent": "NYG",
                 "roster_slot": "FLEX",
                 "salary": 12800,
-                "proj_points": 28.54,
-                "ceiling": 46.1,
-                "sleeper_proj": 27.37,
+                "proj_points": 28.7,
+                "ceiling": 46.4,
+                "sleeper_proj": 27.44,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485684,
@@ -38206,35 +38736,19 @@
               },
               {
                 "slot": "FLEX",
-                "name": "Isaiah Likely",
-                "position": "TE",
+                "name": "J.J. McCarthy",
+                "position": "QB",
                 "team": "NYG",
                 "opponent": "DET",
                 "roster_slot": "FLEX",
-                "salary": 8800,
-                "proj_points": 15.81,
-                "ceiling": 26.0,
-                "sleeper_proj": 14.95,
+                "salary": 9000,
+                "proj_points": 19.72,
+                "ceiling": 27.7,
+                "sleeper_proj": 16.91,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
-                "dk_draftable_id": 45485690,
-                "dk_fppg": 15.0
-              },
-              {
-                "slot": "FLEX",
-                "name": "Sam LaPorta",
-                "position": "TE",
-                "team": "DET",
-                "opponent": "NYG",
-                "roster_slot": "FLEX",
-                "salary": 6800,
-                "proj_points": 11.84,
-                "ceiling": 20.1,
-                "sleeper_proj": 10.8,
-                "game_info": "NYG @ DET",
-                "injury": "Healthy",
-                "dk_draftable_id": 45485693,
-                "dk_fppg": 9.8
+                "dk_draftable_id": 45485689,
+                "dk_fppg": 11.9
               },
               {
                 "slot": "FLEX",
@@ -38244,7 +38758,7 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 4800,
-                "proj_points": 8.95,
+                "proj_points": 8.94,
                 "ceiling": 16.9,
                 "sleeper_proj": 8.8,
                 "game_info": "NYG @ DET",
@@ -38254,24 +38768,40 @@
               },
               {
                 "slot": "FLEX",
+                "name": "Lions",
+                "position": "DST",
+                "team": "DET",
+                "opponent": "NYG",
+                "roster_slot": "FLEX",
+                "salary": 4200,
+                "proj_points": 6.22,
+                "ceiling": 14.2,
+                "sleeper_proj": 6.14,
+                "game_info": "NYG @ DET",
+                "injury": "Healthy",
+                "dk_draftable_id": 45485704,
+                "dk_fppg": 6.7
+              },
+              {
+                "slot": "FLEX",
                 "name": "Giants",
                 "position": "DST",
                 "team": "NYG",
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 3200,
-                "proj_points": 3.2,
-                "ceiling": 9.2,
-                "sleeper_proj": 3.28,
+                "proj_points": 3.08,
+                "ceiling": 9.1,
+                "sleeper_proj": 3.27,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485707,
                 "dk_fppg": 5.9
               }
             ],
-            "salary": 49900,
-            "proj_points": 98.12,
-            "ceiling": 160.1
+            "salary": 49600,
+            "proj_points": 98.18,
+            "ceiling": 158.5
           },
           {
             "metric": "ceiling",
@@ -38285,9 +38815,9 @@
                 "opponent": "NYG",
                 "roster_slot": "CPT",
                 "salary": 19200,
-                "proj_points": 42.81,
-                "ceiling": 69.2,
-                "sleeper_proj": 41.05,
+                "proj_points": 43.05,
+                "ceiling": 69.6,
+                "sleeper_proj": 41.16,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485737,
@@ -38301,9 +38831,9 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 9000,
-                "proj_points": 19.85,
-                "ceiling": 27.9,
-                "sleeper_proj": 17.06,
+                "proj_points": 19.72,
+                "ceiling": 27.7,
+                "sleeper_proj": 16.91,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485689,
@@ -38317,9 +38847,9 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 8800,
-                "proj_points": 15.81,
-                "ceiling": 26.0,
-                "sleeper_proj": 14.95,
+                "proj_points": 15.75,
+                "ceiling": 25.9,
+                "sleeper_proj": 14.88,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485690,
@@ -38333,8 +38863,8 @@
                 "opponent": "NYG",
                 "roster_slot": "FLEX",
                 "salary": 5000,
-                "proj_points": 6.5,
-                "ceiling": 17.4,
+                "proj_points": 6.55,
+                "ceiling": 17.5,
                 "sleeper_proj": null,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
@@ -38349,7 +38879,7 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 4800,
-                "proj_points": 8.95,
+                "proj_points": 8.94,
                 "ceiling": 16.9,
                 "sleeper_proj": 8.8,
                 "game_info": "NYG @ DET",
@@ -38365,9 +38895,9 @@
                 "opponent": "DET",
                 "roster_slot": "FLEX",
                 "salary": 3200,
-                "proj_points": 3.2,
-                "ceiling": 9.2,
-                "sleeper_proj": 3.28,
+                "proj_points": 3.08,
+                "ceiling": 9.1,
+                "sleeper_proj": 3.27,
                 "game_info": "NYG @ DET",
                 "injury": "Healthy",
                 "dk_draftable_id": 45485707,
@@ -38375,8 +38905,8 @@
               }
             ],
             "salary": 50000,
-            "proj_points": 97.12,
-            "ceiling": 166.6
+            "proj_points": 97.09,
+            "ceiling": 166.7
           }
         ]
       }
