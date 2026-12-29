@@ -581,6 +581,32 @@
           "last_kickoff": "2026-12-29T01:15:00+00:00"
         }
       }
+    },
+    "17": {
+      "classic_sunday": {
+        "draft_group_id": 155989,
+        "label": "Classic - Sunday Main (11 games)",
+        "first_kickoff": "2027-01-03T18:00:00+00:00",
+        "last_kickoff": "2027-01-03T21:25:00+00:00"
+      },
+      "classic": {
+        "draft_group_id": 158864,
+        "label": "Full Week 17 Slate (16 games)"
+      },
+      "classic_extra": {
+        "classic_sat": {
+          "draft_group_id": 158903,
+          "label": "Classic - Sat (2 games)",
+          "first_kickoff": "2027-01-02T21:30:00+00:00",
+          "last_kickoff": "2027-01-03T01:00:00+00:00"
+        }
+      },
+      "showdown": {
+        "THU_NIGHT": {
+          "draft_group_id": 158870,
+          "label": "Showdown - Thu Night (BAL @ CIN)"
+        }
+      }
     }
   }
 }
