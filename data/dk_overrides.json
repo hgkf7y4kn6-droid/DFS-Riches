@@ -599,13 +599,65 @@
           "label": "Classic - Sat (2 games)",
           "first_kickoff": "2027-01-02T21:30:00+00:00",
           "last_kickoff": "2027-01-03T01:00:00+00:00"
+        },
+        "classic_primetime": {
+          "draft_group_id": 158869,
+          "label": "Classic - Primetime (2 games)",
+          "first_kickoff": "2027-01-04T01:20:00+00:00",
+          "last_kickoff": "2027-01-05T01:15:00+00:00"
+        },
+        "classic_sat_sun": {
+          "draft_group_id": 158904,
+          "label": "Classic - Sat-Sun (13 games)",
+          "first_kickoff": "2027-01-03T01:00:00+00:00",
+          "last_kickoff": "2027-01-04T01:20:00+00:00"
+        },
+        "classic_sun_afternoon_turbo": {
+          "draft_group_id": 158868,
+          "label": "Classic - Sun Afternoon Turbo (2 games)",
+          "first_kickoff": "2027-01-03T21:25:00+00:00",
+          "last_kickoff": "2027-01-03T21:25:00+00:00"
+        },
+        "classic_sun_early_only": {
+          "draft_group_id": 158865,
+          "label": "Classic - Sun Early Only (8 games)",
+          "first_kickoff": "2027-01-03T18:00:00+00:00",
+          "last_kickoff": "2027-01-03T18:00:00+00:00"
+        },
+        "classic_sun_mon": {
+          "draft_group_id": 158866,
+          "label": "Classic - Sun-Mon (13 games)",
+          "first_kickoff": "2027-01-03T18:00:00+00:00",
+          "last_kickoff": "2027-01-05T01:15:00+00:00"
         }
       },
       "showdown": {
         "THU_NIGHT": {
           "draft_group_id": 158870,
           "label": "Showdown - Thu Night (BAL @ CIN)"
+        },
+        "MON_NIGHT": {
+          "draft_group_id": 158885,
+          "label": "Showdown - Mon Night (HOU @ GB)"
+        },
+        "SAT_LATE": {
+          "draft_group_id": 158871,
+          "label": "Showdown - Sat Late (WAS @ JAX)"
+        },
+        "SAT_NIGHT": {
+          "draft_group_id": 158872,
+          "label": "Showdown - Sat Night (KC @ LAC)"
+        },
+        "SUN_NIGHT": {
+          "draft_group_id": 158884,
+          "label": "Showdown - Sun Night (DEN @ NE)"
         }
+      },
+      "classic_afternoon": {
+        "draft_group_id": 158867,
+        "label": "Classic - Sunday Afternoon Only (3 games)",
+        "first_kickoff": "2027-01-03T21:05:00+00:00",
+        "last_kickoff": "2027-01-03T21:25:00+00:00"
       }
     }
   }
